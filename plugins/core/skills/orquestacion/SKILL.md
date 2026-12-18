@@ -57,7 +57,7 @@ El usuario habla solo contigo y no tiene por qué conocer el banco. Que lo aprov
 4. **Aprobación del usuario** del plan.
 5. **Implementar.** Por defecto, en la sesión principal. Usa `dev:implementador` solo para tareas del plan marcadas como paralelizables.
 6. **Verificar y revisar.** El workflow `dev:revisar-cambios` con `{ base, plan, nivel }` o, si no hay workflows, a mano en paralelo: `dev:verificador` + `dev:revisor-codigo` en `correccion` (+ `calidad` si no es `ligero`) + `dev:revisor-ux` si toca UI.
-7. **Corregir** lo que bloquea y volver a verificar.
+7. **Corregir** lo que bloquea y lo marcado *ahora* (incluidos los duplicados en ficheros tocados), y volver a verificar. Si la corrección cambia código más allá de una línea, vuelve a pasar el revisor que lo encontró (y `calidad` si tocaste UI o añadiste piezas nuevas): un arreglo sin revisar es código sin revisar.
 8. **Commit** según la política del `CLAUDE.md` del proyecto, incluida la de autoría (si prohíbe mencionar herramientas de IA, nada de atribuciones en commits, código ni ramas). Los subagentes nunca hacen commit.
 9. **Pausa:** `/core:traspaso` deja nota, hallazgos y decisiones listos para otro chat. **Cierre de la feature:** `/core:retro`, que incluye el traspaso.
 
