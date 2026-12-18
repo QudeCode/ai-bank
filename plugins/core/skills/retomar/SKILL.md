@@ -33,3 +33,9 @@ Sigue la skill `core:memoria` para saber dónde vive cada cosa. `<docs>` es la c
 5. Si la nota está desfasada, propone el texto corregido. Escríbelo solo si el usuario lo aprueba.
 
 No empieces a implementar: espera a que el usuario confirme el siguiente paso.
+
+## Gotchas
+
+- El usuario no suele dar el nombre del ticket («sigamos con lo de los préstamos»): busca en `<docs>/notas/` la nota cuyo nombre o título encaje y, si hay varias, pregunta cuál.
+- Si la nota y git no coinciden, manda git: la nota se escribió antes de lo último que pasó.
+- Tras retomar, di en qué paso del flujo de `core:orquestacion` estáis («Paso N de 7»): es lo que el usuario necesita para decidir.

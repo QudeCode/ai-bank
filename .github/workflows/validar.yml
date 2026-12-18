@@ -1,0 +1,36 @@
+name: validar
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobaciones del banco (conventions.md)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node scripts/comprobar.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node scripts/comprobar.mjs --base HEAD~1
+          fi
+      - name: Hook de inicio arranca sin errores
+        run: |
+          echo '{"source":"startup"}' | CLAUDE_PROJECT_DIR="$PWD/plugins/core/templates/project" node plugins/core/hooks/inicio.mjs | node -e 'JSON.parse(require("fs").readFileSync(0,"utf8")).hookSpecificOutput.additionalContext || process.exit(1)'
+      - name: Instalar Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: claude plugin validate
+        run: |
+          claude plugin validate .
+          for p in plugins/*/; do claude plugin validate "$p"; done

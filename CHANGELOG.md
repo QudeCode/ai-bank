@@ -1,0 +1,36 @@
+# Cambios
+
+Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
+la más reciente arriba.
+
+## 2026-12-18
+
+### core 0.4.0
+- **Hook de inicio** (`SessionStart`, solo informa): al abrir Claude Code muestra que ai-bank está activo, el
+  modo de trabajo en 7 pasos, el trabajo a medias en `docs/notas/` y avisos de configuración; inyecta al
+  coordinador las reglas para guiar al usuario (decisión A10).
+- `orquestacion`: sección «Guiar al usuario» («Paso N de 7», tabla de objeciones en el mensaje final, «sigue»
+  solo autoriza el paso propuesto). Volver a pasar el revisor tras arreglos no triviales.
+- `traspaso` y `retomar` se lanzan con lenguaje normal («lo dejo aquí», «sigamos con…»).
+- `init-context`: rellena `permissions.allow` con los comandos de verificación, avisa de los permisos de
+  `.claude/` y termina explicando el modo de trabajo.
+- Plantillas dentro del plugin (antes, enlace simbólico que en Windows no funcionaba). La plantilla de
+  `CLAUDE.md` trae «Modo de trabajo (ai-bank)» y el aviso si faltan los plugins.
+
+### dev 0.5.1
+- `revisar-cambios`: incluye los ficheros nuevos sin seguir en el diff; `args.solo` para pasar revisores
+  sueltos con el diff preparado; menos agentes con pocos informes o nivel `completo` dado.
+- `revisar-plan`: cuatro roles también en `normal`; tabla de objeciones para el usuario; informe en código con
+  ≤5 hallazgos.
+- `verificador`: ejecuta los comandos del `CLAUDE.md` tal cual y, si se deniegan, dice qué regla permitir.
+- `arquitecto` y `revisor-codigo`: un duplicado en un fichero que el cambio ya toca se arregla en el mismo
+  cambio. Los planes no escriben en `.claude/` como parte de «hecho».
+
+**Para los proyectos existentes:** `autoUpdate` trae los plugins, pero no toca su `CLAUDE.md` ni su
+`.claude/settings.json`. Ejecuta `/core:init-context` para añadir la sección «Modo de trabajo (ai-bank)» y
+`permissions.allow`.
+
+## 2026-11 · core, dev, meta 0.3.0
+
+Coste proporcional (modelo fijado por agente, niveles de revisión), lanzar workflows, `auditar-proyecto`
+agrupado. Historial completo: `git log`.

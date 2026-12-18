@@ -120,7 +120,8 @@ Solo hooks **informativos** (decisión A10, que sustituye en parte a A3):
 
 - `version` solo en `plugins/<p>/.claude-plugin/plugin.json`, nunca en `marketplace.json`.
 - **patch** para aclaraciones, **minor** para comportamiento o componentes nuevos, **major** para renombrar o quitar (con `renames` en `marketplace.json`).
-- Sin subir la versión, los proyectos no reciben el cambio.
+- Sin subir la versión, los proyectos no reciben el cambio. `scripts/comprobar.mjs --base <rama>` (y la CI) lo comprueba.
+- Cada versión, una entrada en `CHANGELOG.md`: qué recibe el proyecto y si tiene que hacer algo (p. ej. `/core:init-context`).
 
 ## Idioma
 

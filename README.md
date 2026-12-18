@@ -132,11 +132,14 @@ Preparación del repo del banco (una vez): `gh label create propuesta --repo Qud
 ## Desarrollar el banco
 
 ```bash
+node scripts/comprobar.mjs --base main           # reglas de conventions.md y versiones (lo mismo que la CI)
 claude plugin validate .                         # marketplace
 claude plugin validate plugins/<plugin>          # cada plugin
 claude --plugin-dir plugins/core --plugin-dir plugins/dev --plugin-dir plugins/meta   # probar sin instalar
 claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit Workflow Bash   # evals (consumen tokens)
 ```
+
+La CI (`.github/workflows/validar.yml`) ejecuta el comprobador y `claude plugin validate` en cada PR. Qué cambia en cada versión: [`CHANGELOG.md`](CHANGELOG.md).
 
 Las reglas para escribir agentes, skills, workflows y evals están en [`docs/conventions.md`](docs/conventions.md). Cómo se llegó a este diseño: [`docs/analysis.md`](docs/analysis.md) y [`docs/comparativa.md`](docs/comparativa.md).
 
