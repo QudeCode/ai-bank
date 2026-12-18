@@ -47,17 +47,17 @@ La diferencia principal es de **imposición**. En los proyectos de origen todo d
 - **A7 · Gotchas** al final de cada skill y de cada contexto.
 - **A8 · Criterio de promoción.** Solo se promociona lo visto en ≥2 proyectos o un fallo real documentado.
 - **A9 · Workflows predeterminados:** `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` y `/meta:auditar-proyecto`.
-- **A10 · Hook informativo de inicio (2026-12-18, sustituye en parte a A3).** Un lab con usuario simulado comparó el banco con el sistema de origen (codriver): con los plugins instalados el flujo era el mismo, pero el usuario no lo veía, porque las reglas de guía vivían en una skill que el coordinador solo carga si quiere. `core` trae un hook `SessionStart` que solo informa (modo de trabajo, trabajo a medias, avisos de configuración) e inyecta esas reglas. Los hooks que bloquean o modifican siguen yendo al proyecto. Reglas en `docs/conventions.md`, «Hooks del banco».
+- **A10 · Hook informativo de inicio (2026-12-18, sustituye en parte a A3).** Un lab con usuario simulado comparó el banco con el sistema de agentes del que salió: con los plugins instalados el flujo era el mismo, pero el usuario no lo veía, porque las reglas de guía vivían en una skill que el coordinador solo carga si quiere. `core` trae un hook `SessionStart` que solo informa (modo de trabajo, trabajo a medias, avisos de configuración) e inyecta esas reglas. Los hooks que bloquean o modifican siguen yendo al proyecto. Reglas en `docs/conventions.md`, «Hooks del banco».
 
 ## Lab frente al sistema de origen (2026-12)
 
-Se comparó el banco con el sistema de agentes del que salió (codriver: `CLAUDE.md` con el flujo y 6 agentes
+Se comparó el banco con el sistema de agentes del que salió (un `CLAUDE.md` con el flujo y 6 agentes
 propios) sobre la misma app de prueba, con un usuario novato simulado que nunca nombra agentes. Escenarios:
 primer contacto, feature con permisos (con pausa y vuelta en otra sesión) y retoque de UI.
 
 | Sistema | Guía al usuario (0-12) | Fidelidad al flujo (0-14) | Coste feature grande |
 |---|---|---|---|
-| Origen (codriver) | 11 | 14 | $9,6 |
+| Sistema de origen | 11 | 14 | $9,6 |
 | Banco 0.3 con plugins activados pero sin instalar | 5 | 1 | — |
 | Banco 0.3 instalado | 7 | 12 | $10,8 |
 | Banco 0.4-0.5 | 12 | 13-14 | $12,6-12,7 |
