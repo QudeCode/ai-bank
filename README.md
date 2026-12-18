@@ -10,7 +10,7 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 
 | Plugin | Tipo | Componentes |
 |---|---|---|
-| `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar` |
+| `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar`. Hook de inicio (modo de trabajo). Plantilla de proyecto |
 | `dev` | Desarrollo | Agentes: `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo` (modos `correccion` y `calidad`), `revisor-ux`. Skills: `diseno-codigo`, `modelo-dominio`. Workflows: `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` |
 | `meta` | Meta | Agentes: `guardian`, `arquitecto-agentes`, `investigador`. Workflow: `/meta:auditar-proyecto` |
 | `stack-nestjs` | Stack | Skills: `nestjs-backend`, `typeorm-datos` |
@@ -160,3 +160,7 @@ docs/                     analysis.md, comparativa.md, conventions.md
 - las skills públicas `codebase-design`, `domain-modeling` e `improve-codebase-architecture` (vocabulario de módulos profundos, glosario y ADR).
 
 No se copia su texto.
+
+## Licencia
+
+[MIT](LICENSE).
