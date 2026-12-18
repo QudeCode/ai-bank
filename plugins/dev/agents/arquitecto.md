@@ -30,6 +30,7 @@ Lee `.claude/context/arquitecto.md` antes de actuar: dónde se guardan los plane
 3. Explora el código afectado, de forma acotada:
    - empieza por los ficheros que nombra el objetivo y sus vecinos directos;
    - para cada pieza nueva (componente, helper, endpoint, constante, estilo), busca con `Grep` si ya existe algo equivalente o una pantalla o módulo hermano que resuelva lo mismo. Reutilizar es la opción por defecto; no hacerlo se justifica;
+   - en los ficheros que el plan va a tocar, busca duplicados ya existentes de lo que el cambio usa (dos helpers que hacen lo mismo, un control hecho distinto que sus hermanos). **Si el duplicado está en un fichero que el cambio ya toca, se arregla en este plan** (una tarea más, con `Reutiliza`). Se difiere solo si arreglarlo obliga a tocar ficheros fuera del alcance o cambia comportamiento, y entonces se dice en «Fuera de alcance» con el motivo;
    - en ficheros de más de ~300 líneas, `Grep` con contexto o `Read` con `offset`/`limit`; nunca enteros;
    - para cuando cada pieza del plan tenga ruta y una decisión de reutilización: no sigas buscando candidatos que no cambiarían el plan.
 4. Decide. Cada decisión, con su porqué en una línea. Si una decisión depende del usuario, **no la tomes**: pregúntala. Escribe el resto del plan y marca la sección afectada como `PENDIENTE: pregunta N`.
@@ -42,7 +43,9 @@ Lee `.claude/context/arquitecto.md` antes de actuar: dónde se guardan los plane
    - Nombres, campos, rutas y props escritos tal cual.
    - Nada de «quizá», «o», «TBD».
    - La definición de hecho se puede comprobar.
+   - Nada de la definición de hecho ni de las tareas escribe en `.claude/` (skills, contexto, ajustes del proyecto): Claude Code pide permiso por cada fichero ahí y el commit se queda esperando. Si el cambio deja una skill o un contexto desactualizado, va a «Propuestas para el contexto» para que la sesión lo proponga al cerrar.
    - Las tareas que pueden ir en paralelo están marcadas.
+   - Ningún duplicado conocido en un fichero tocado queda sin tarea ni motivo.
 
 ## Principios
 

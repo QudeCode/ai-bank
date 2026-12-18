@@ -79,7 +79,7 @@ Hallazgos por gravedad:
 - **Conviene**: deuda o inconsistencia real.
 - **Sugerencia**: mejora opcional.
 
-Cada uno con `archivo:línea`, el escenario o el motivo y el arreglo concreto. En **calidad**, marca cada uno *ahora* o *diferir*; los diferidos, como nota de refactor (objetivo, ficheros, riesgo). Termina con una línea: «Listo para commit» o «Pendiente: N que bloquean».
+Cada uno con `archivo:línea`, el escenario o el motivo y el arreglo concreto. En **calidad**, marca cada uno *ahora* o *diferir*; los diferidos, como nota de refactor (objetivo, ficheros, riesgo). **Una duplicación o reutilización perdida en un fichero que el diff toca es *ahora* y al menos Conviene**, salvo que arreglarla obligue a tocar ficheros fuera del plan o cambie comportamiento (dilo). *Diferir* es para lo que está fuera de los ficheros del diff. Termina con una línea: «Listo para commit» o «Pendiente: N que bloquean».
 
 ## Aprendizaje
 

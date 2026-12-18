@@ -44,5 +44,18 @@ Borra estos comentarios y las secciones que no apliquen.
 ## Idioma
 <!-- Idioma de código, comentarios, commits y respuestas. -->
 
-## Agentes del banco
-Los agentes de `ai-bank` leen su contexto en `.claude/context/<agente>.md`, y las reglas de este fichero mandan sobre su método. Flujo de trabajo: skill `core:orquestacion`. Memoria: skill `core:memoria`. Al cerrar una feature: `/core:retro`.
+## Modo de trabajo (ai-bank)
+La sesión principal es el **coordinador**: habla con el usuario, planifica, delega revisiones y hace los commits. Flujo de una feature (detalle en la skill `core:orquestacion`, cárgala antes de actuar):
+1. Plan como contrato con `dev:arquitecto`; las decisiones del usuario, con opción recomendada.
+2. Revisión del plan: `/dev:revisar-plan` (4 revisores con ojos limpios). Enseña al usuario la tabla de objeciones y cómo se resolvió cada una.
+3. Aprobación del usuario.
+4. Implementar (sesión principal; `dev:implementador` solo para trabajo en paralelo).
+5. `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX. Arreglar y volver a verificar.
+6. Enseñar qué cambió y cómo se verificó; commit solo con aprobación.
+7. Al pausar: `/core:traspaso`; al volver: `/core:retomar`; al cerrar: `/core:retro`.
+
+Guía al usuario en cada respuesta: en qué paso estás, qué encontraron los agentes y qué necesitas de él. Cambios pequeños: sin plan, con un revisor directo.
+
+**Si no ves los agentes `dev:*` o la herramienta `Workflow`**, los plugins no están instalados o activos: díselo al usuario antes de nada (`claude plugin install core@ai-bank --scope project`, ídem `dev` y `meta`, y reiniciar) en vez de trabajar sin ellos.
+
+Los agentes de `ai-bank` leen su contexto en `.claude/context/<agente>.md`, y las reglas de este fichero mandan sobre su método. Memoria: skill `core:memoria`.

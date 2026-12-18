@@ -10,7 +10,7 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 
 | Plugin | Tipo | Componentes |
 |---|---|---|
-| `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar` |
+| `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar`. Hook de inicio (modo de trabajo). Plantilla de proyecto |
 | `dev` | Desarrollo | Agentes: `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo` (modos `correccion` y `calidad`), `revisor-ux`. Skills: `diseno-codigo`, `modelo-dominio`. Workflows: `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` |
 | `meta` | Meta | Agentes: `guardian`, `arquitecto-agentes`, `investigador`. Workflow: `/meta:auditar-proyecto` |
 | `stack-nestjs` | Stack | Skills: `nestjs-backend`, `typeorm-datos` |
@@ -45,13 +45,13 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
 1. Copia la plantilla en la raíz del proyecto, sin pisar lo que ya exista:
 
    ```bash
-   cp -rn <ruta-a-ai-bank>/templates/project/. .
+   cp -rn <ruta-a-ai-bank>/plugins/core/templates/project/. .
    ```
 
-   Si no tienes el banco clonado, crea a mano `.claude/settings.json` con el contenido de `templates/project/.claude/settings.json`.
+   Si no tienes el banco clonado, crea a mano `.claude/settings.json` con el contenido de `plugins/core/templates/project/.claude/settings.json`. Con los plugins ya instalados, `/core:init-context` crea lo que falte.
 2. Ajusta `enabledPlugins` en `.claude/settings.json`. Activa `stack-nestjs` o `stack-react` si el proyecto los usa. Mantén `"enableWorkflows": true`: en algunos planes (p. ej. Pro) los workflows vienen desactivados y, sin ese ajuste, los workflows del banco no existen. Añade un `deny` de lectura por cada `.env` real si no están en la raíz (`Read(./app/.env)`).
 3. Abre Claude Code en el proyecto y **acepta la confianza de la carpeta**: sin ella, el marketplace del proyecto se ignora.
-4. Instala los plugins una vez por persona (`enabledPlugins` los activa, pero no los instala):
+4. **Instala los plugins en cada máquina.** `enabledPlugins` los activa, pero no los instala: sin este paso no hay agentes, y Claude trabaja solo, sin plan ni revisores. Hay que repetirlo en cada ordenador y por cada persona:
 
    ```bash
    claude plugin install core@ai-bank --scope project
@@ -62,6 +62,46 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
    Si el marketplace no aparece, añádelo a mano: `/plugin marketplace add QudeCode/ai-bank`. Para un repo privado necesitas credenciales de git ya guardadas (`gh auth login && gh auth setup-git`). Sin clave SSH de GitHub, exporta `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 5. Rellena el contexto: `/core:init-context`. Analiza el repo, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir.
 6. Haz commit de `CLAUDE.md` y `.claude/` (`settings.json` y `context/`).
+
+### Comprobar que funciona
+
+- `claude plugin list` muestra `core@ai-bank`, `dev@ai-bank` y `meta@ai-bank` como instalados y activos.
+- Al abrir Claude Code en el proyecto aparece un mensaje como este (lo da el hook de inicio de `core`):
+
+  ```
+  ai-bank activo (core, dev, meta). Modo de trabajo: 1 plan → 2 revisión del plan → 3 tu aprobación →
+  4 implementar → 5 verificar y revisar → 6 tu aprobación del commit → 7 cierre (traspaso/retro).
+  Dime qué quieres hacer en lenguaje normal: yo te iré diciendo en qué paso estamos y qué necesito de ti.
+  ```
+
+- Pregunta «¿cómo trabajamos?»: debe explicarte el flujo con la tabla de agentes. Después pide cualquier cambio en lenguaje normal; cada respuesta dirá en qué paso estáis («Paso N de 7»).
+
+## Cómo se trabaja
+
+No hace falta conocer los agentes: hablas con la sesión principal (el **coordinador**) y ella los lanza.
+
+| Paso | Qué pasa | Qué haces tú |
+|---|---|---|
+| 1 Plan | `dev:arquitecto` escribe el plan como contrato | Respondes las preguntas que solo tú puedes decidir |
+| 2 Revisión del plan | `/dev:revisar-plan`: 4 revisores buscan huecos (explicar, adversario, reutilización, concreción) | Ves la tabla de objeciones y cómo se resolvió cada una |
+| 3 Aprobación | — | Apruebas el plan |
+| 4 Implementar | La sesión principal (o `dev:implementador` en paralelo) | — |
+| 5 Verificar y revisar | `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX | Ves qué cambió, cómo se verificó y qué dijeron los revisores |
+| 6 Commit | Solo con tu aprobación | Lo apruebas |
+| 7 Cierre | «Lo dejo aquí» → `/core:traspaso`; «sigamos con…» → `/core:retomar`; al terminar, `/core:retro` | — |
+
+Los cambios pequeños se saltan el plan y pasan un revisor directo; el coordinador lo dice. «Sigue» o «vale» autorizan solo el paso que te propuso.
+
+## Problemas frecuentes
+
+| Síntoma | Causa | Arreglo |
+|---|---|---|
+| No sale el mensaje de inicio y Claude implementa sin plan | Plugins activados pero no instalados en esta máquina | Paso 4. La plantilla de `CLAUDE.md` hace que el coordinador te lo diga |
+| El marketplace no aparece | No aceptaste la confianza de la carpeta | Reabre Claude Code y acéptala, o `/plugin marketplace add QudeCode/ai-bank` |
+| «No existe el workflow `dev:revisar-plan`» | Falta `"enableWorkflows": true` | Añádelo en `.claude/settings.json` |
+| El verificador dice «Bloqueado: sin permiso para ejecutar…» | Los agentes de un workflow no pueden pedir permiso | Añade el comando a `permissions.allow` (lo hace `/core:init-context`) |
+| Muchos avisos de permiso al rellenar el contexto | Claude Code protege `.claude/`: un aviso por fichero | Acéptalos; es una vez por proyecto |
+| Error del hook de inicio | No hay `node` en el `PATH` | Instala Node.js (el hook es un script `.mjs`) |
 
 ### Actualizar
 
@@ -92,11 +132,14 @@ Preparación del repo del banco (una vez): `gh label create propuesta --repo Qud
 ## Desarrollar el banco
 
 ```bash
+node scripts/comprobar.mjs --base main           # reglas de conventions.md y versiones (lo mismo que la CI)
 claude plugin validate .                         # marketplace
 claude plugin validate plugins/<plugin>          # cada plugin
 claude --plugin-dir plugins/core --plugin-dir plugins/dev --plugin-dir plugins/meta   # probar sin instalar
-claude plugin eval plugins/<plugin> --runs 1 --scaffold --allow-tools Write Edit   # evals (consumen tokens)
+claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit Workflow Bash   # evals (consumen tokens)
 ```
+
+La CI (`.github/workflows/validar.yml`) ejecuta el comprobador y `claude plugin validate` en cada PR. Qué cambia en cada versión: [`CHANGELOG.md`](CHANGELOG.md).
 
 Las reglas para escribir agentes, skills, workflows y evals están en [`docs/conventions.md`](docs/conventions.md). Cómo se llegó a este diseño: [`docs/analysis.md`](docs/analysis.md) y [`docs/comparativa.md`](docs/comparativa.md).
 
@@ -104,8 +147,8 @@ Las reglas para escribir agentes, skills, workflows y evals están en [`docs/con
 
 ```
 .claude-plugin/marketplace.json
-plugins/<plugin>/.claude-plugin/plugin.json  agents/  skills/  workflows/  templates/  evals/
-templates/project/        CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md
+plugins/<plugin>/.claude-plugin/plugin.json  agents/  skills/  workflows/  hooks/  templates/  evals/
+plugins/core/templates/project/   plantilla de proyecto: CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md, docs/
 docs/                     analysis.md, comparativa.md, conventions.md
 .github/ISSUE_TEMPLATE/   propuesta.md
 ```
@@ -120,3 +163,7 @@ docs/                     analysis.md, comparativa.md, conventions.md
 - las skills públicas `codebase-design`, `domain-modeling` e `improve-codebase-architecture` (vocabulario de módulos profundos, glosario y ADR).
 
 No se copia su texto.
+
+## Licencia
+
+[MIT](LICENSE).

@@ -25,6 +25,29 @@ No delegues:
 
 **Un solo escritor.** Por defecto implementa la sesión principal. Si hay varios implementadores en paralelo, cada uno tiene ficheros disjuntos.
 
+## Guiar al usuario
+
+El usuario habla solo contigo y no tiene por qué conocer el banco. Que lo aproveche depende de que tú lo hagas visible:
+
+- **Primer contacto o «¿cómo trabajamos?»**: el flujo en 3-5 líneas y una tabla corta de quién hace qué:
+
+  | Paso | Quién |
+  |---|---|
+  | Plan como contrato | `dev:arquitecto` (te hará las preguntas que solo tú puedes decidir) |
+  | Revisión del plan | `/dev:revisar-plan`: 4 revisores con ojos limpios (explicar, adversario, reutilización, concreción) |
+  | Implementar | la sesión principal; `dev:implementador` para trabajo paralelo |
+  | Verificar y revisar | `/dev:revisar-cambios`: verificador + revisor de corrección + revisor de calidad (+ UX si hay interfaz) |
+  | Pausar / retomar | `/core:traspaso` / `/core:retomar` (o «lo dejo aquí» / «sigamos con …») |
+
+- **En cada respuesta de una feature**: empieza con el paso del flujo en el que estás («Paso 2 de 7 · revisión del plan»), di qué agentes o workflows corrieron y qué encontraron, y termina con el siguiente paso y **una** pregunta con lo que necesitas.
+- **Tras revisar el plan**: tabla «objeción → quién la vio → cómo se resolvió (o por qué se rechazó)» **en tu mensaje final al usuario** (no basta con dejarla en el plan ni en un mensaje intermedio). Es lo que permite al usuario confiar en el plan sin leerlo entero.
+- **Numeración para el usuario**: «Paso N de 7», siempre la misma: 1 plan (pasos 0-2 de «Flujo de una feature») · 2 revisión del plan (3) · 3 aprobación (4) · 4 implementar (5) · 5 verificar y revisar (6-7) · 6 commit (8) · 7 cierre (9).
+- **«Sigue», «vale», «adelante»** autorizan solo el siguiente paso que propusiste. No abras trabajo nuevo (otro arreglo, otra feature) sin preguntar, aunque lo hayas mencionado como pendiente.
+- **Tras implementar**: qué cambió (por fichero, una línea), cómo se verificó (comandos y resultado) y qué dijeron los revisores, antes de pedir el commit.
+- **Cambio pequeño**: dilo («cambio pequeño: sin plan; lo reviso con un revisor directo») para que el usuario sepa por qué se salta pasos.
+- **Si falta algo del banco** (agentes `dev:*` que no aparecen, `Workflow` no disponible, contexto vacío): díselo al usuario en la primera respuesta con el comando exacto para arreglarlo, antes de seguir a mano.
+- **Propuestas para el contexto**: no interrumpas el flujo con ellas; júntalas y ofrécelas al cerrar (`/core:retro`), salvo que bloqueen.
+
 ## Flujo de una feature
 
 0. **Retomar o empezar.** Si el trabajo viene de otra sesión: `/core:retomar <ticket>`. Las decisiones vigentes y los hallazgos (`core:memoria`) son parte del contexto de cualquier plan.
@@ -34,7 +57,7 @@ No delegues:
 4. **Aprobación del usuario** del plan.
 5. **Implementar.** Por defecto, en la sesión principal. Usa `dev:implementador` solo para tareas del plan marcadas como paralelizables.
 6. **Verificar y revisar.** El workflow `dev:revisar-cambios` con `{ base, plan, nivel }` o, si no hay workflows, a mano en paralelo: `dev:verificador` + `dev:revisor-codigo` en `correccion` (+ `calidad` si no es `ligero`) + `dev:revisor-ux` si toca UI.
-7. **Corregir** lo que bloquea y volver a verificar.
+7. **Corregir** lo que bloquea y lo marcado *ahora* (incluidos los duplicados en ficheros tocados), y volver a verificar. Si la corrección cambia código más allá de una línea, vuelve a pasar el revisor que lo encontró (y `calidad` si tocaste UI o añadiste piezas nuevas): un arreglo sin revisar es código sin revisar.
 8. **Commit** según la política del `CLAUDE.md` del proyecto, incluida la de autoría (si prohíbe mencionar herramientas de IA, nada de atribuciones en commits, código ni ramas). Los subagentes nunca hacen commit.
 9. **Pausa:** `/core:traspaso` deja nota, hallazgos y decisiones listos para otro chat. **Cierre de la feature:** `/core:retro`, que incluye el traspaso.
 
@@ -50,12 +73,13 @@ Un workflow no puede pararse a preguntar: úsalo para tramos automáticos (revis
 ## Coste
 
 Cada agente paga su propia lectura del código. Antes de delegar:
-- **Niveles** de los workflows de revisión (fuente única; los workflows la copian):
+- **Niveles** de los workflows de revisión (fuente única; los workflows la copian). En `revisar-plan`, `normal` y `completo` usan los cuatro roles; `ligero`, uno:
   - `completo`: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;
   - `ligero`: hasta ~150 líneas en una sola capa y nada de lo anterior;
   - `normal`: el resto.
-- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja.
+- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja. Si el plan ya dice `Nivel: completo`, pásalo: el workflow se ahorra el agente que clasifica.
 - **Cambio `ligero`**: basta un revisor directo (`dev:revisor-codigo` en `correccion`; para un plan, `dev:revisor-plan` en rol «adversario, incluyendo concrecion»), o el workflow con `nivel: "ligero"`.
+- **Un solo revisor sobre el código** (cambio pequeño, comprobar un arreglo): el workflow `dev:revisar-cambios` con `solo: ["correccion"]` (o `calidad`, `ux`, `verificador`). Prepara él el diff, ficheros nuevos incluidos, y no consolida con otro agente.
 - **Encargos con entradas**: pasa rutas, el plan y su «Mapa del código» para que el agente no reexplore.
 - No relances un workflow entero para comprobar un arreglo puntual: un revisor directo en el modo que lo detectó.
 
@@ -73,10 +97,15 @@ No copies el `CLAUDE.md` ni el contexto del proyecto: el agente ya los lee.
 
 ### Diff para revisores (no tienen Bash)
 
+Mejor el workflow `dev:revisar-cambios` con `solo` (arriba). A mano:
+
 ```bash
-git diff <base>...HEAD > "$D/diff.patch"; git diff >> "$D/diff.patch"
+git diff <base>...HEAD > "$D/diff.patch"; git diff >> "$D/diff.patch"; git diff --cached >> "$D/diff.patch"
+git ls-files --others --exclude-standard   # ficheros nuevos: por cada uno, git diff --no-index /dev/null <fichero> >> "$D/diff.patch"
 git diff --stat <base>...HEAD > "$D/diff.stat"
 ```
+
+`git diff` no ve los ficheros nuevos sin seguir, que suelen ser el núcleo del cambio: no te los saltes.
 
 `$D`, por orden: el scratchpad de la sesión; un directorio de `mktemp -d`; o, si no se puede escribir fuera, `.revisar-cambios/` en el directorio de trabajo (bórralo después y no lo incluyas en el commit). Nunca dentro de `.git/` ni de `.claude/`: son rutas protegidas. La rama base está en el contexto del proyecto; si no, pregúntala. Pasa las rutas en el encargo. Para revisar la salida de validadores o tests, guárdala igual en un fichero.
 
