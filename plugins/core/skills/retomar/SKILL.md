@@ -1,7 +1,6 @@
 ---
 name: retomar
 description: Al empezar una sesión sobre un trabajo ya empezado, reconstruye dónde se quedó — nota de trabajo del ticket o la rama, plan, decisiones relacionadas, git log y git status — y propone el siguiente paso. Úsala al abrir un chat nuevo para continuar un ticket.
-disable-model-invocation: true
 argument-hint: "[ticket o rama]"
 ---
 

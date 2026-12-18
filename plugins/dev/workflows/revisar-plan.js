@@ -1,6 +1,6 @@
 export const meta = {
   name: 'revisar-plan',
-  description: 'Revisa un plan de implementación con los roles de dev:revisor-plan que pida su nivel (ligero: adversario; normal: + reutilizacion y concrecion; completo: los cuatro) y une los hallazgos en un solo informe',
+  description: 'Revisa un plan de implementación con los roles de dev:revisor-plan que pida su nivel (ligero: adversario; normal y completo: los cuatro) y une los hallazgos en un solo informe',
   whenToUse: 'Tras redactar un plan con dev:arquitecto y antes de pedir su aprobación. args: { plan: "<ruta del plan>", nivel: "ligero"|"normal"|"completo" } o la ruta como texto. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-plan", args }; la herramienta Skill solo devuelve esta instrucción.',
   phases: [
     { title: 'Nivel', detail: 'nivel del plan si no viene dado' },
@@ -71,6 +71,7 @@ const ROLES = {
     { rol: 'adversario', encargo: 'adversario', model: 'opus' },
     { rol: 'reutilizacion', encargo: 'reutilizacion', model: 'sonnet' },
     { rol: 'concrecion', encargo: 'concrecion', model: 'sonnet' },
+    { rol: 'explicar', encargo: 'explicar', model: 'sonnet' },
   ],
   completo: [
     { rol: 'adversario', encargo: 'adversario', model: 'opus' },
@@ -99,6 +100,7 @@ const informe = await agent(
 - Primera línea: «Nivel ${nivel}» y los roles que revisaron.
 - Fusiona los duplicados (mismo problema visto por varios roles), conservando la gravedad más alta y citando los roles que lo vieron.
 - Ordena: Bloquea, Conviene, Sugerencia. Cada hallazgo: sección, archivo:línea si lo hay, problema y resolución.
+- Después, una tabla para enseñar al usuario: | Objeción (una línea, sin jerga) | Quién la vio (roles) | Gravedad | Resolución propuesta |. La sesión principal añadirá la columna «Cómo se resolvió».
 - Si hay reformulación del rol explicar, empieza con ella en 3 líneas como máximo.
 - Termina con una línea: «Plan listo para aprobar» o «Pendiente: N hallazgos que bloquean».
 - No añadas hallazgos propios y omite los que no piden ningún cambio.

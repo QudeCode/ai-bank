@@ -64,6 +64,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
    - `permissions.deny`: `Read(./.env)` y `Read(./.env.*)`.
 
    Lo que la plantilla no sabe:
+   - `permissions.allow` con los comandos de verificación del `CLAUDE.md` (tipos, lint, tests, build), uno por regla y escritos igual (`Bash(npm test:*)`, `Bash(npm run lint:*)`…). Los agentes que lanza un workflow **no pueden pedir permiso**: sin estas reglas, el verificador de `/dev:revisar-cambios` no ejecuta nada;
    - el `deny` de la plantilla solo cubre la raíz: busca con Glob `**/.env*` (fuera de `node_modules`) sin leerlos y añade `Read(./<carpeta>/.env)` y `Read(./<carpeta>/.env.*)` por cada carpeta que tenga uno;
 
    Si hay un `.claude/settings.local.json` que contradice las reglas duras del `CLAUDE.md`, señálalo.

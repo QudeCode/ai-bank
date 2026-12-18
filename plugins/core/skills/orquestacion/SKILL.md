@@ -25,6 +25,29 @@ No delegues:
 
 **Un solo escritor.** Por defecto implementa la sesión principal. Si hay varios implementadores en paralelo, cada uno tiene ficheros disjuntos.
 
+## Guiar al usuario
+
+El usuario habla solo contigo y no tiene por qué conocer el banco. Que lo aproveche depende de que tú lo hagas visible:
+
+- **Primer contacto o «¿cómo trabajamos?»**: el flujo en 3-5 líneas y una tabla corta de quién hace qué:
+
+  | Paso | Quién |
+  |---|---|
+  | Plan como contrato | `dev:arquitecto` (te hará las preguntas que solo tú puedes decidir) |
+  | Revisión del plan | `/dev:revisar-plan`: 4 revisores con ojos limpios (explicar, adversario, reutilización, concreción) |
+  | Implementar | la sesión principal; `dev:implementador` para trabajo paralelo |
+  | Verificar y revisar | `/dev:revisar-cambios`: verificador + revisor de corrección + revisor de calidad (+ UX si hay interfaz) |
+  | Pausar / retomar | `/core:traspaso` / `/core:retomar` (o «lo dejo aquí» / «sigamos con …») |
+
+- **En cada respuesta de una feature**: empieza con el paso del flujo en el que estás («Paso 2 de 7 · revisión del plan»), di qué agentes o workflows corrieron y qué encontraron, y termina con el siguiente paso y **una** pregunta con lo que necesitas.
+- **Tras revisar el plan**: tabla «objeción → quién la vio → cómo se resolvió (o por qué se rechazó)» **en tu mensaje final al usuario** (no basta con dejarla en el plan ni en un mensaje intermedio). Es lo que permite al usuario confiar en el plan sin leerlo entero.
+- **Numeración para el usuario**: «Paso N de 7», siempre la misma: 1 plan (pasos 0-2 de «Flujo de una feature») · 2 revisión del plan (3) · 3 aprobación (4) · 4 implementar (5) · 5 verificar y revisar (6-7) · 6 commit (8) · 7 cierre (9).
+- **«Sigue», «vale», «adelante»** autorizan solo el siguiente paso que propusiste. No abras trabajo nuevo (otro arreglo, otra feature) sin preguntar, aunque lo hayas mencionado como pendiente.
+- **Tras implementar**: qué cambió (por fichero, una línea), cómo se verificó (comandos y resultado) y qué dijeron los revisores, antes de pedir el commit.
+- **Cambio pequeño**: dilo («cambio pequeño: sin plan; lo reviso con un revisor directo») para que el usuario sepa por qué se salta pasos.
+- **Si falta algo del banco** (agentes `dev:*` que no aparecen, `Workflow` no disponible, contexto vacío): díselo al usuario en la primera respuesta con el comando exacto para arreglarlo, antes de seguir a mano.
+- **Propuestas para el contexto**: no interrumpas el flujo con ellas; júntalas y ofrécelas al cerrar (`/core:retro`), salvo que bloqueen.
+
 ## Flujo de una feature
 
 0. **Retomar o empezar.** Si el trabajo viene de otra sesión: `/core:retomar <ticket>`. Las decisiones vigentes y los hallazgos (`core:memoria`) son parte del contexto de cualquier plan.
@@ -50,7 +73,7 @@ Un workflow no puede pararse a preguntar: úsalo para tramos automáticos (revis
 ## Coste
 
 Cada agente paga su propia lectura del código. Antes de delegar:
-- **Niveles** de los workflows de revisión (fuente única; los workflows la copian):
+- **Niveles** de los workflows de revisión (fuente única; los workflows la copian). En `revisar-plan`, `normal` y `completo` usan los cuatro roles; `ligero`, uno:
   - `completo`: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;
   - `ligero`: hasta ~150 líneas en una sola capa y nada de lo anterior;
   - `normal`: el resto.

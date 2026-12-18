@@ -54,8 +54,9 @@ ${clasificar}`,
 1. Repo: ${entrada.repo ? `"${entrada.repo}"` : 'el directorio actual o, si no es un repo git, la subcarpeta que lo sea (busca .git a un nivel)'}. Ejecuta git siempre con git -C <repo>.
 2. Rama base: ${entrada.base ? `"${entrada.base}"` : 'la que indique .claude/context/verificador.md o .claude/context/revisor-codigo.md; si no, la rama por defecto del remoto (git symbolic-ref refs/remotes/origin/HEAD) o main/master'}.
 3. Elige dónde escribir, en este orden: el scratchpad de la sesión si tus instrucciones nombran uno; si no, un directorio de mktemp -d; si no puedes escribir fuera, <directorio de trabajo>/.revisar-cambios/ (nunca dentro de .git ni de .claude) y en_trabajo=true. Usa comandos simples, uno por llamada, sin variables ni &&. Escribe, sobrescribiendo lo que haya:
-   - diff.patch: git diff <base>...HEAD seguido de git diff (cambios sin commit) y git diff --cached.
-   - diff.stat: git diff --stat <base>...HEAD y git diff --stat.
+   - diff.patch: git diff <base>...HEAD seguido de git diff (cambios sin commit), git diff --cached y, por cada fichero nuevo sin seguir (git ls-files --others --exclude-standard), git diff --no-index /dev/null <fichero> (sale con código 1: es normal). Los ficheros nuevos suelen ser el núcleo del cambio: no los omitas.
+   - diff.stat: git diff --stat <base>...HEAD, git diff --stat y la lista de ficheros nuevos sin seguir.
+   Escribe con git diff --output=<ruta> (no hace falta redirección).
    Comprueba con wc -c el tamaño de diff.patch y devuélvelo en bytes. Si no pudiste escribirlo, bytes=0 y el motivo en error. vacio=true solo si git no muestra ningún cambio.
 4. ${clasificar}`,
     { label: 'preparar-diff', phase: 'Preparar', schema: PREPARADO, model: 'haiku', effort: 'low' },
