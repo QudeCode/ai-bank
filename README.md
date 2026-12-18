@@ -135,7 +135,7 @@ Preparación del repo del banco (una vez): `gh label create propuesta --repo Qud
 claude plugin validate .                         # marketplace
 claude plugin validate plugins/<plugin>          # cada plugin
 claude --plugin-dir plugins/core --plugin-dir plugins/dev --plugin-dir plugins/meta   # probar sin instalar
-claude plugin eval plugins/<plugin> --runs 1 --scaffold --allow-tools Write Edit   # evals (consumen tokens)
+claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit Workflow Bash   # evals (consumen tokens)
 ```
 
 Las reglas para escribir agentes, skills, workflows y evals están en [`docs/conventions.md`](docs/conventions.md). Cómo se llegó a este diseño: [`docs/analysis.md`](docs/analysis.md) y [`docs/comparativa.md`](docs/comparativa.md).
