@@ -43,6 +43,7 @@ Lee `.claude/context/arquitecto.md` antes de actuar: dónde se guardan los plane
    - Nombres, campos, rutas y props escritos tal cual.
    - Nada de «quizá», «o», «TBD».
    - La definición de hecho se puede comprobar.
+   - Nada de la definición de hecho ni de las tareas escribe en `.claude/` (skills, contexto, ajustes del proyecto): Claude Code pide permiso por cada fichero ahí y el commit se queda esperando. Si el cambio deja una skill o un contexto desactualizado, va a «Propuestas para el contexto» para que la sesión lo proponga al cerrar.
    - Las tareas que pueden ir en paralelo están marcadas.
    - Ningún duplicado conocido en un fichero tocado queda sin tarea ni motivo.
 
