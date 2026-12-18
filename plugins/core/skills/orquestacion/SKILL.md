@@ -77,8 +77,9 @@ Cada agente paga su propia lectura del código. Antes de delegar:
   - `completo`: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;
   - `ligero`: hasta ~150 líneas en una sola capa y nada de lo anterior;
   - `normal`: el resto.
-- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja.
+- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja. Si el plan ya dice `Nivel: completo`, pásalo: el workflow se ahorra el agente que clasifica.
 - **Cambio `ligero`**: basta un revisor directo (`dev:revisor-codigo` en `correccion`; para un plan, `dev:revisor-plan` en rol «adversario, incluyendo concrecion»), o el workflow con `nivel: "ligero"`.
+- **Un solo revisor sobre el código** (cambio pequeño, comprobar un arreglo): el workflow `dev:revisar-cambios` con `solo: ["correccion"]` (o `calidad`, `ux`, `verificador`). Prepara él el diff, ficheros nuevos incluidos, y no consolida con otro agente.
 - **Encargos con entradas**: pasa rutas, el plan y su «Mapa del código» para que el agente no reexplore.
 - No relances un workflow entero para comprobar un arreglo puntual: un revisor directo en el modo que lo detectó.
 
@@ -96,10 +97,15 @@ No copies el `CLAUDE.md` ni el contexto del proyecto: el agente ya los lee.
 
 ### Diff para revisores (no tienen Bash)
 
+Mejor el workflow `dev:revisar-cambios` con `solo` (arriba). A mano:
+
 ```bash
-git diff <base>...HEAD > "$D/diff.patch"; git diff >> "$D/diff.patch"
+git diff <base>...HEAD > "$D/diff.patch"; git diff >> "$D/diff.patch"; git diff --cached >> "$D/diff.patch"
+git ls-files --others --exclude-standard   # ficheros nuevos: por cada uno, git diff --no-index /dev/null <fichero> >> "$D/diff.patch"
 git diff --stat <base>...HEAD > "$D/diff.stat"
 ```
+
+`git diff` no ve los ficheros nuevos sin seguir, que suelen ser el núcleo del cambio: no te los saltes.
 
 `$D`, por orden: el scratchpad de la sesión; un directorio de `mktemp -d`; o, si no se puede escribir fuera, `.revisar-cambios/` en el directorio de trabajo (bórralo después y no lo incluyas en el commit). Nunca dentro de `.git/` ni de `.claude/`: son rutas protegidas. La rama base está en el contexto del proyecto; si no, pregúntala. Pasa las rutas en el encargo. Para revisar la salida de validadores o tests, guárdala igual en un fichero.
 

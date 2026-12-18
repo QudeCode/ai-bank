@@ -52,7 +52,8 @@ const NIVEL = {
 }
 
 phase('Nivel')
-const r = await agent(
+// completo no se puede subir: si la sesión ya lo da, no hace falta clasificar.
+const r = entrada.nivel === 'completo' ? { nivel: 'completo', motivos_completo: [] } : await agent(
   `Lee solo el plan ${plan} (no el código) y clasifica su nivel de revisión con esta definición:
 ${DEF_NIVELES}
 Para «líneas», estima por los cambios del plan. Si el plan declara un único «Nivel: …», tenlo en cuenta, pero lista igualmente en motivos_completo todo lo que cumpla la definición de completo.`,
@@ -95,6 +96,27 @@ const caidos = ROLES.map(r => r.rol).filter(rol => !validos.some(v => v.rol === 
 if (caidos.length) log(`Sin resultado de: ${caidos.join(', ')}`)
 
 phase('Consolidar')
+const GRAVEDADES = ['Bloquea', 'Conviene', 'Sugerencia']
+const todos = validos.flatMap(v => (v.hallazgos || []).map(h => ({ ...h, rol: v.rol })))
+if (todos.length <= 5) {
+  // Pocos hallazgos: el informe se monta en código, sin agente de consolidación (no se deduplica: cada uno lleva su rol).
+  log(`${todos.length} hallazgos: informe sin agente de consolidación`)
+  const orden = todos.slice().sort((a, b) => GRAVEDADES.indexOf(a.gravedad) - GRAVEDADES.indexOf(b.gravedad))
+  const explicar = validos.find(v => v.rol === 'explicar')
+  const celda = t => String(t || '').replace(/\|/g, '/').replace(/\n/g, ' ')
+  const bloquean = orden.filter(h => h.gravedad === 'Bloquea').length
+  return [
+    explicar && explicar.resumen ? `Reformulación (explicar): ${explicar.resumen}` : '',
+    `Nivel ${nivel} · roles: ${ROLES.map(x => x.rol).join(', ')}`,
+    ...GRAVEDADES.filter(g => orden.some(h => h.gravedad === g)).map(g => `## ${g}\n` +
+      orden.filter(h => h.gravedad === g).map((h, i) => `${i + 1}. (${h.rol}) ${h.seccion}${h.codigo ? ` · ${h.codigo}` : ''}: ${h.problema} Resolución: ${h.resolucion}`).join('\n')),
+    orden.length ? `| Objeción | Quién la vio | Gravedad | Resolución propuesta |\n|---|---|---|---|\n` +
+      orden.map(h => `| ${celda(h.problema)} | ${h.rol} | ${h.gravedad} | ${celda(h.resolucion)} |`).join('\n') +
+      '\n\nLa sesión principal añade la columna «Cómo se resolvió» al enseñarla al usuario.' : 'Ningún rol encontró nada que cambie el plan.',
+    caidos.length ? `Aviso: estos roles no devolvieron resultado: ${caidos.join(', ')}.` : '',
+    bloquean ? `Pendiente: ${bloquean} hallazgos que bloquean` : 'Plan listo para aprobar',
+  ].filter(Boolean).join('\n\n')
+}
 const informe = await agent(
   `Une estos hallazgos de revisión del plan ${plan} en un solo informe en español.
 - Primera línea: «Nivel ${nivel}» y los roles que revisaron.
