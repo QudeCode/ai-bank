@@ -45,10 +45,10 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
 1. Copia la plantilla en la raíz del proyecto, sin pisar lo que ya exista:
 
    ```bash
-   cp -rn <ruta-a-ai-bank>/templates/project/. .
+   cp -rn <ruta-a-ai-bank>/plugins/core/templates/project/. .
    ```
 
-   Si no tienes el banco clonado, crea a mano `.claude/settings.json` con el contenido de `templates/project/.claude/settings.json`.
+   Si no tienes el banco clonado, crea a mano `.claude/settings.json` con el contenido de `plugins/core/templates/project/.claude/settings.json`. Con los plugins ya instalados, `/core:init-context` crea lo que falte.
 2. Ajusta `enabledPlugins` en `.claude/settings.json`. Activa `stack-nestjs` o `stack-react` si el proyecto los usa. Mantén `"enableWorkflows": true`: en algunos planes (p. ej. Pro) los workflows vienen desactivados y, sin ese ajuste, los workflows del banco no existen. Añade un `deny` de lectura por cada `.env` real si no están en la raíz (`Read(./app/.env)`).
 3. Abre Claude Code en el proyecto y **acepta la confianza de la carpeta**: sin ella, el marketplace del proyecto se ignora.
 4. Instala los plugins una vez por persona (`enabledPlugins` los activa, pero no los instala):
@@ -104,8 +104,8 @@ Las reglas para escribir agentes, skills, workflows y evals están en [`docs/con
 
 ```
 .claude-plugin/marketplace.json
-plugins/<plugin>/.claude-plugin/plugin.json  agents/  skills/  workflows/  templates/  evals/
-templates/project/        CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md
+plugins/<plugin>/.claude-plugin/plugin.json  agents/  skills/  workflows/  hooks/  templates/  evals/
+plugins/core/templates/project/   plantilla de proyecto: CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md, docs/
 docs/                     analysis.md, comparativa.md, conventions.md
 .github/ISSUE_TEMPLATE/   propuesta.md
 ```

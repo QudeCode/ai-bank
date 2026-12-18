@@ -13,7 +13,7 @@ Cómo se escribe cada pieza de `ai-bank`. `meta:guardian` revisa contra este doc
 
 | Plugin | Tipo | Contiene |
 |---|---|---|
-| `core` | Base y gestión | Skills de orquestación y del ciclo de mejora. Plantilla de proyecto (enlace) |
+| `core` | Base y gestión | Skills de orquestación y del ciclo de mejora. Plantilla de proyecto. Hook informativo de inicio |
 | `dev` | Desarrollo | Agentes de plan, implementación, verificación y revisión; skills de diseño; workflows de revisión |
 | `meta` | Meta | Agentes sobre el propio sistema de agentes |
 | `stack-*` | Conocimiento de stack | Solo skills. Las cargan los agentes de `dev` según el contexto del proyecto |
@@ -86,9 +86,9 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 - Los ficheros de partida, con `case.yaml` + `fixture.sh` (se ejecuta con `--scaffold`).
 - `claude plugin eval plugins/<p> --runs 1 --scaffold --allow-tools Write Edit` antes de subir la versión (las herramientas de escritura solo si algún caso las necesita).
 
-## Plantillas (`templates/project/`)
+## Plantillas (`plugins/core/templates/project/`)
 
-- Es la fuente única de las plantillas. `plugins/core/templates/project` es un enlace simbólico para que `init-context` las encuentre una vez instalado.
+- Es la fuente única de las plantillas y vive dentro de `core`, que es lo que se instala: `init-context` la lee en `${CLAUDE_PLUGIN_ROOT}/templates/project`. Sin enlaces simbólicos: git en Windows los guarda como ficheros de texto y la plantilla desaparece.
 - Las secciones van vacías, con un comentario breve de qué poner, y terminan con **Gotchas**.
 - `CLAUDE.md` del proyecto: corto (<200 líneas). Lleva los comandos, las reglas duras, las reglas sin excepción (candidatas a hook), git e idioma.
 

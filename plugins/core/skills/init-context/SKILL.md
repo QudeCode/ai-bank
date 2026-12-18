@@ -72,10 +72,14 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
    - una tabla por fichero, nuevo o diff;
    - las migraciones de documentación propuestas;
    - las skills que propones quitar;
-   - las preguntas, numeradas.
+   - las preguntas, numeradas;
+   - un aviso de permisos: Claude Code trata `.claude/` como carpeta sensible y pide confirmación por **cada** fichero que se escribe ahí. Di cuántos avisos verá («vas a ver N avisos de permiso para `.claude/`: acéptalos»).
 
-   Escribe solo lo aprobado.
-11. **Cierre.** Lista lo que queda `PENDIENTE` y recuerda el ciclo: los agentes proponen ampliaciones del contexto; `/core:traspaso` y `/core:retomar` mantienen la memoria entre sesiones; `/core:retro` consolida.
+   Escribe solo lo aprobado: primero `CLAUDE.md` y la documentación, y todas las escrituras en `.claude/` juntas al final.
+11. **Cierre.** Lista lo que queda `PENDIENTE` y termina con el **modo de trabajo**, que es lo que el usuario necesita para aprovechar el banco:
+   - en 3-5 líneas, el flujo de `core:orquestacion` («Guiar al usuario»): plan con `dev:arquitecto` → revisión del plan → su aprobación → implementar → verificar y revisar → commit con su aprobación → `/core:traspaso` al pausar y `/core:retro` al cerrar;
+   - que puede pedir las cosas en lenguaje normal: tú le dirás en qué paso estáis y qué necesitas;
+   - si faltan plugins por instalar (agentes `dev:*` no disponibles), los comandos exactos.
 
 ## Gotchas
 
@@ -84,4 +88,5 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 - Un contexto largo se ignora. Cada `context/<agente>.md` debería caber en una pantalla o dos. Sigue las secciones de la plantilla del agente (las que no apliquen se borran) y termina siempre con **Gotchas**, aunque quede vacía.
 - Los agentes propios que duplican a los del banco (revisor, verificador, planificador…) se tratan como las skills duplicadas: tabla de equivalencias, su contenido específico pasa a `.claude/context/` y se propone archivarlos (`.claude/agents-archive/`), no borrarlos.
 - Si el repo git es una subcarpeta del workspace, declara su ruta en `CLAUDE.md` y en los contextos que usan git, y la carpeta de documentación junto al workspace si así lo quiere el proyecto.
+- Si `CLAUDE.md` no tiene la sección «Modo de trabajo (ai-bank)» de la plantilla, propónla: es lo que hace que el coordinador use el banco aunque no cargue `core:orquestacion`.
 - Un `CLAUDE.md` largo y valioso (Gotchas, flujos) no se recorta por norma: propón mover a una skill o a la documentación solo lo que no hace falta en cada sesión.
