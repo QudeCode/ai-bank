@@ -49,6 +49,30 @@ La diferencia principal es de **imposición**. En los proyectos de origen todo d
 - **A9 · Workflows predeterminados:** `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` y `/meta:auditar-proyecto`.
 - **A10 · Hook informativo de inicio (2026-12-18, sustituye en parte a A3).** Un lab con usuario simulado comparó el banco con el sistema de origen (codriver): con los plugins instalados el flujo era el mismo, pero el usuario no lo veía, porque las reglas de guía vivían en una skill que el coordinador solo carga si quiere. `core` trae un hook `SessionStart` que solo informa (modo de trabajo, trabajo a medias, avisos de configuración) e inyecta esas reglas. Los hooks que bloquean o modifican siguen yendo al proyecto. Reglas en `docs/conventions.md`, «Hooks del banco».
 
+## Lab frente al sistema de origen (2026-12)
+
+Se comparó el banco con el sistema de agentes del que salió (codriver: `CLAUDE.md` con el flujo y 6 agentes
+propios) sobre la misma app de prueba, con un usuario novato simulado que nunca nombra agentes. Escenarios:
+primer contacto, feature con permisos (con pausa y vuelta en otra sesión) y retoque de UI.
+
+| Sistema | Guía al usuario (0-12) | Fidelidad al flujo (0-14) | Coste feature grande |
+|---|---|---|---|
+| Origen (codriver) | 11 | 14 | $9,6 |
+| Banco 0.3 con plugins activados pero sin instalar | 5 | 1 | — |
+| Banco 0.3 instalado | 7 | 12 | $10,8 |
+| Banco 0.4-0.5 | 12 | 13-14 | $12,6-12,7 |
+
+Qué se aprendió:
+- **Instalar no es activar**: sin los plugins instalados, el coordinador trabaja solo y no avisa. La plantilla
+  de `CLAUDE.md` le obliga a decirlo.
+- **El flujo existía pero no se veía**: las reglas de guía en una skill opcional no bastan; van en el hook de
+  inicio (A10) y en el `CLAUDE.md` del proyecto.
+- **Fallos silenciosos** que el usuario no podía ver: ficheros nuevos fuera del diff, verificador sin permisos
+  dentro de los workflows, plantillas en Windows.
+- **No copiar del origen**: delegar siempre la implementación (A1 sigue) ni dar Bash a los revisores (A2 sigue).
+- **Coste**: el banco revisa más (más objeciones y hallazgos) y cuesta algo más en cambios grandes. Bajarlo es
+  revisar menos: decisión de calidad, no un arreglo.
+
 ## Ciclo de mejora en dos capas
 
 ```
