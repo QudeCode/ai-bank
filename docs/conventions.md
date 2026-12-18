@@ -43,7 +43,7 @@ El criterio vive en las skills: un agente carga la skill, no copia su método. U
 ## Skills (`plugins/<p>/skills/<nombre>/SKILL.md`)
 
 - `description`: un disparador. Qué hace, cuándo usarla y, si hay riesgo de confusión, cuándo no.
-- Las que tienen efectos o son flujos que lanza el usuario llevan `disable-model-invocation: true` (`init-context`, `retro`, `promocionar`).
+- Las que tienen efectos amplios o son flujos que lanza el usuario a propósito llevan `disable-model-invocation: true` (`init-context`, `retro`, `promocionar`). Las que el usuario pide con lenguaje normal («lo dejo aquí», «sigamos con…») no lo llevan (`traspaso`, `retomar`): si no, el coordinador no puede lanzarlas y acaba pidiendo al usuario que escriba el comando.
 - No digas lo obvio: solo lo que saca a Claude de su comportamiento por defecto.
 - Menos de 500 líneas. El detalle va en `references/` y se enlaza desde el SKILL.
 - Termina con **Gotchas**: la sección de más valor, que crece con fallos reales.
@@ -105,7 +105,16 @@ Una instrucción es una orientación. Lo que no admite excepción va a:
 - `permissions.deny`;
 - un validador.
 
-Los plugins del banco no traen hooks globales, porque se ejecutarían en todos los proyectos. Los hooks se proponen en el `.claude/settings.json` de cada proyecto, vía `retro`.
+Los hooks que bloquean o modifican van en el `.claude/settings.json` de cada proyecto, vía `retro`: los de un plugin se ejecutarían en todos los proyectos que lo activan.
+
+## Hooks del banco (`plugins/<p>/hooks/`)
+
+Solo hooks **informativos** (decisión A10, que sustituye en parte a A3):
+- Solo `SessionStart`, y solo en `core`. Muestran el estado (`systemMessage`) e inyectan las reglas de guía (`additionalContext`).
+- Nunca bloquean, piden permiso, escriben ficheros ni llaman a la red.
+- Cualquier error → salida vacía y código 0. Rápidos (<200 ms): solo leen `.claude/settings*.json`, `.claude/context/` y la carpeta de notas.
+- Mensaje visible corto: completo al empezar, una línea al reanudar, nada tras compactar.
+- Lo que el coordinador debe saber aunque el plugin no esté instalado va además en la plantilla de `CLAUDE.md`: un hook de un plugin ausente no se ejecuta.
 
 ## Versionado
 

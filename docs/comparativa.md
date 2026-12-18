@@ -40,13 +40,14 @@ La diferencia principal es de **imposición**. En los proyectos de origen todo d
 
 - **A1 · Implementar en la sesión principal por defecto.** `dev:implementador` solo para unidades independientes con un plan cerrado (p. ej. backend y frontend con el contrato fijado) o para cambios mecánicos amplios.
 - **A2 · Solo lectura impuesta.** Los revisores y los agentes meta no tienen Bash ni escritura. La sesión principal les pasa el diff o la salida de los validadores en un fichero. Solo `implementador` y `verificador` tienen Bash; `arquitecto` solo escribe el fichero del plan.
-- **A3 · Reglas sin excepción → mecanismos deterministas.** La plantilla de proyecto deniega leer `.env*`. Cada contexto tiene la sección «Reglas sin excepción (candidatas a hook)». `retro` propone convertir en hook lo que se incumple más de una vez. Los plugins no traen hooks globales.
+- **A3 · Reglas sin excepción → mecanismos deterministas.** La plantilla de proyecto deniega leer `.env*`. Cada contexto tiene la sección «Reglas sin excepción (candidatas a hook)». `retro` propone convertir en hook lo que se incumple más de una vez. Los plugins no traen hooks globales (en parte sustituido por A10).
 - **A4 · Revisores sobrios.** Revisan contra el plan y el contexto, solo lo que afecta a corrección, seguridad o coherencia. Si no hay nada significativo, lo dicen.
 - **A5 · Plan como contrato.** Plantilla común (`plugins/dev/templates/plan.md`) con definición de hecho comprobable. La redacta `dev:arquitecto` y la revisa `dev:revisor-plan`.
 - **A6 · Una sola fuente por dato en el proyecto.** `CLAUDE.md` guarda los comandos, las reglas duras y la política de commits. `context/<agente>.md` guarda solo lo de su rol. Las skills del proyecto guardan el conocimiento extenso.
 - **A7 · Gotchas** al final de cada skill y de cada contexto.
 - **A8 · Criterio de promoción.** Solo se promociona lo visto en ≥2 proyectos o un fallo real documentado.
 - **A9 · Workflows predeterminados:** `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` y `/meta:auditar-proyecto`.
+- **A10 · Hook informativo de inicio (2026-12-18, sustituye en parte a A3).** Un lab con usuario simulado comparó el banco con el sistema de origen (codriver): con los plugins instalados el flujo era el mismo, pero el usuario no lo veía, porque las reglas de guía vivían en una skill que el coordinador solo carga si quiere. `core` trae un hook `SessionStart` que solo informa (modo de trabajo, trabajo a medias, avisos de configuración) e inyecta esas reglas. Los hooks que bloquean o modifican siguen yendo al proyecto. Reglas en `docs/conventions.md`, «Hooks del banco».
 
 ## Ciclo de mejora en dos capas
 
