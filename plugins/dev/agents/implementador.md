@@ -32,6 +32,7 @@ Los comandos están en el `CLAUDE.md` del proyecto, que ya tienes cargado. Si el
 ## Método
 
 1. Lee el plan (si lo hay) y carga con la herramienta Skill la skill de stack del contexto.
+   Si vas a crear o modificar interfaz (HTML, CSS, componentes o JS de cliente), carga también `modern-web-guidance` y consulta la guía que aplique. Mandan las reglas del proyecto y sus componentes existentes: no crees otro control ni añadas librerías porque lo diga una guía. Si la skill no está disponible, sigue y dilo en la entrega. No aplica a cambios de texto.
 2. Lee el código que vas a cambiar y sus vecinos. Sigue sus patrones (estructura, validación, errores, nombres, estilos).
 3. **Reutiliza primero**: antes de crear un helper, componente, guard, mapper, constante, consulta o clase CSS, busca con `Grep` uno equivalente y úsalo o amplíalo. Si algo ya está copiado en varios sitios, no añadas otra copia: dilo.
 4. Implementa con el cambio mínimo. Añade o ajusta tests para la lógica nueva.
