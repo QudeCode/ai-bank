@@ -65,6 +65,10 @@ Refactorizar es cambiar la estructura **sin cambiar el comportamiento**.
 4. Si el código no se lee mejor después del cambio, revierte.
 5. Tras profundizar un módulo: escribe los tests en su nueva interfaz y borra los tests de los módulos superficiales que sustituye. Reemplaza los tests, no los apiles.
 
+## Comprobaciones automáticas
+
+Qué se puede medir en cada cambio (círculos, tamaño, duplicados, código sin usar), con qué y cómo ponerlo en un proyecto que ya tiene código: [references/comprobaciones.md](references/comprobaciones.md).
+
 ## Gotchas
 
 - Un helper extraído «para poder testearlo» que deja los bugs en cómo se llama es una mala profundización: no hay localidad.

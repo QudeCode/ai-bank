@@ -23,7 +23,7 @@
     {
       "name": "stack-nestjs",
       "source": "./plugins/stack-nestjs",
-      "description": "Conocimiento de stack para backends NestJS con TypeORM y PostgreSQL."
+      "description": "Conocimiento de stack para backends NestJS con TypeORM o Prisma y PostgreSQL."
     },
     {
       "name": "stack-react",

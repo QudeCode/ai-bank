@@ -63,4 +63,4 @@ Las columnas se tipan con el tipo derivado, y su `default` referencia la constan
 
 - Registrar `RolesGuard` antes que el de autenticación hace que `request.user` llegue vacío y que **todo** falle como 403.
 - Con `whitelist: true`, una propiedad sin decorador desaparece en silencio: si un campo «no llega», revisa el DTO.
-- Para datos y migraciones, carga `stack-nestjs:typeorm-datos`.
+- Para datos y migraciones, carga `stack-nestjs:typeorm-datos` o `stack-nestjs:prisma-datos`, según el ORM del proyecto.

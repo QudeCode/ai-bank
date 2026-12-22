@@ -4,6 +4,8 @@ description: Implementa una unidad de trabajo acotada de un plan aprobado a part
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 model: sonnet
 maxTurns: 40
+skills:
+  - dev:diseno-codigo
 ---
 
 # Implementador
@@ -34,8 +36,8 @@ Los comandos están en el `CLAUDE.md` del proyecto, que ya tienes cargado. Si el
 1. Lee el plan (si lo hay) y carga con la herramienta Skill la skill de stack del contexto.
 2. Lee el código que vas a cambiar y sus vecinos. Sigue sus patrones (estructura, validación, errores, nombres, estilos).
 3. **Reutiliza primero**: antes de crear un helper, componente, guard, mapper, constante, consulta o clase CSS, busca con `Grep` uno equivalente y úsalo o amplíalo. Si algo ya está copiado en varios sitios, no añadas otra copia: dilo.
-4. Implementa con el cambio mínimo. Añade o ajusta tests para la lógica nueva.
-5. Verifica con los comandos del proyecto, limitados a lo que tocaste (tipos, lint de los ficheros cambiados, tests). Si una comprobación falla por tu cambio, arréglala. Si falla por algo ajeno, repórtalo sin tocarlo.
+4. Implementa con el cambio mínimo y con el criterio de `dev:diseno-codigo`. Lo que no pide el encargo no se escribe, ni «por si acaso». Añade o ajusta tests para la lógica nueva.
+5. Verifica con los comandos del proyecto, limitados a lo que tocaste (tipos, lint de los ficheros cambiados, tests y las comprobaciones de estructura, si las hay). Si una comprobación falla por tu cambio, arréglala. Si falla por algo ajeno, repórtalo sin tocarlo.
 
 ## Entrega
 
