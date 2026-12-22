@@ -13,7 +13,7 @@ Cómo se escribe cada pieza de `ai-bank`. `meta:guardian` revisa contra este doc
 
 | Plugin | Tipo | Contiene |
 |---|---|---|
-| `core` | Base y gestión | Skills de orquestación y del ciclo de mejora. Plantilla de proyecto (enlace) |
+| `core` | Base y gestión | Skills de orquestación y del ciclo de mejora. Plantilla de proyecto. Hook informativo de inicio |
 | `dev` | Desarrollo | Agentes de plan, implementación, verificación y revisión; skills de diseño; workflows de revisión |
 | `meta` | Meta | Agentes sobre el propio sistema de agentes |
 | `stack-*` | Conocimiento de stack | Solo skills. Las cargan los agentes de `dev` según el contexto del proyecto |
@@ -43,7 +43,7 @@ El criterio vive en las skills: un agente carga la skill, no copia su método. U
 ## Skills (`plugins/<p>/skills/<nombre>/SKILL.md`)
 
 - `description`: un disparador. Qué hace, cuándo usarla y, si hay riesgo de confusión, cuándo no.
-- Las que tienen efectos o son flujos que lanza el usuario llevan `disable-model-invocation: true` (`init-context`, `retro`, `promocionar`).
+- Las que tienen efectos amplios o son flujos que lanza el usuario a propósito llevan `disable-model-invocation: true` (`init-context`, `retro`, `promocionar`). Las que el usuario pide con lenguaje normal («lo dejo aquí», «sigamos con…») no lo llevan (`traspaso`, `retomar`): si no, el coordinador no puede lanzarlas y acaba pidiendo al usuario que escriba el comando.
 - No digas lo obvio: solo lo que saca a Claude de su comportamiento por defecto.
 - Menos de 500 líneas. El detalle va en `references/` y se enlaza desde el SKILL.
 - Termina con **Gotchas**: la sección de más valor, que crece con fallos reales.
@@ -86,9 +86,9 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 - Los ficheros de partida, con `case.yaml` + `fixture.sh` (se ejecuta con `--scaffold`).
 - `claude plugin eval plugins/<p> --runs 1 --scaffold --allow-tools Write Edit` antes de subir la versión (las herramientas de escritura solo si algún caso las necesita).
 
-## Plantillas (`templates/project/`)
+## Plantillas (`plugins/core/templates/project/`)
 
-- Es la fuente única de las plantillas. `plugins/core/templates/project` es un enlace simbólico para que `init-context` las encuentre una vez instalado.
+- Es la fuente única de las plantillas y vive dentro de `core`, que es lo que se instala: `init-context` la lee en `${CLAUDE_PLUGIN_ROOT}/templates/project`. Sin enlaces simbólicos: git en Windows los guarda como ficheros de texto y la plantilla desaparece.
 - Las secciones van vacías, con un comentario breve de qué poner, y terminan con **Gotchas**.
 - `CLAUDE.md` del proyecto: corto (<200 líneas). Lleva los comandos, las reglas duras, las reglas sin excepción (candidatas a hook), git e idioma.
 
@@ -105,13 +105,23 @@ Una instrucción es una orientación. Lo que no admite excepción va a:
 - `permissions.deny`;
 - un validador.
 
-Los plugins del banco no traen hooks globales, porque se ejecutarían en todos los proyectos. Los hooks se proponen en el `.claude/settings.json` de cada proyecto, vía `retro`.
+Los hooks que bloquean o modifican van en el `.claude/settings.json` de cada proyecto, vía `retro`: los de un plugin se ejecutarían en todos los proyectos que lo activan.
+
+## Hooks del banco (`plugins/<p>/hooks/`)
+
+Solo hooks **informativos** (decisión A10, que sustituye en parte a A3):
+- Solo `SessionStart`, y solo en `core`. Muestran el estado (`systemMessage`) e inyectan las reglas de guía (`additionalContext`).
+- Nunca bloquean, piden permiso, escriben ficheros ni llaman a la red.
+- Cualquier error → salida vacía y código 0. Rápidos (<200 ms): solo leen `.claude/settings*.json`, `.claude/context/` y la carpeta de notas.
+- Mensaje visible corto: completo al empezar, una línea al reanudar, nada tras compactar.
+- Lo que el coordinador debe saber aunque el plugin no esté instalado va además en la plantilla de `CLAUDE.md`: un hook de un plugin ausente no se ejecuta.
 
 ## Versionado
 
 - `version` solo en `plugins/<p>/.claude-plugin/plugin.json`, nunca en `marketplace.json`.
 - **patch** para aclaraciones, **minor** para comportamiento o componentes nuevos, **major** para renombrar o quitar (con `renames` en `marketplace.json`).
-- Sin subir la versión, los proyectos no reciben el cambio.
+- Sin subir la versión, los proyectos no reciben el cambio. `scripts/comprobar.mjs --base <rama>` (y la CI) lo comprueba.
+- Cada versión, una entrada en `CHANGELOG.md`: qué recibe el proyecto y si tiene que hacer algo (p. ej. `/core:init-context`).
 
 ## Idioma
 

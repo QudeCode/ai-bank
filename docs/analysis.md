@@ -1,5 +1,7 @@
 # Análisis de `myagents/` — Fase 1
 
+> **Histórico.** Documento de diseño de noviembre de 2026; se conserva para ver de dónde salen las decisiones. Lo vigente está en `docs/conventions.md`, en los ajustes A1-A10 de `docs/comparativa.md` y en `CHANGELOG.md`. Algunas rutas ya no existen (p. ej. `templates/project/`, hoy `plugins/core/templates/project/`).
+
 Fecha: 2026-11-12 · Estado: **aprobado con cambios** (ver «Decisiones» abajo y `docs/comparativa.md`)
 
 ## Decisiones (2026-11-12)

@@ -8,7 +8,7 @@ Estado: borrador | revisado | aprobado · Fecha: AAAA-MM-DD · Rama: <rama> · N
 <!-- 1-3 frases: qué se consigue y para quién. -->
 
 ## Fuera de alcance
-<!-- Lo que deliberadamente no se hace ahora. Evita que los revisores pidan ampliarlo. -->
+<!-- Lo que deliberadamente no se hace ahora. Evita que los revisores pidan ampliarlo. Un duplicado en un fichero que el plan toca solo se difiere aquí, con motivo. -->
 
 ## Decisiones
 <!-- Cada decisión tomada, con su porqué en una línea y la alternativa descartada si la hubo. Sin "quizá", "o", "TBD". -->

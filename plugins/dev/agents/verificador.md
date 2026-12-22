@@ -33,7 +33,8 @@ Si no existe, usa lo que encuentres en `CLAUDE.md`, en los scripts del proyecto 
 
 1. **Repo y alcance**: si el encargo trae `Repo:`, ejecuta git y los comandos desde ahí (`git -C <repo>`); el directorio de trabajo puede no ser el repo. El alcance son las apps o paquetes que nombre el encargo; si no, los afectados por `git diff --stat <base>...HEAD` y los cambios sin commit.
 2. Si el contexto usa un sandbox o una copia, sincroniza primero como indica.
-3. Ejecuta en este orden y no pares al primer fallo:
+3. Ejecuta los comandos **tal como están escritos en `CLAUDE.md`**, uno por llamada, desde la raíz del repo (sin `cd … &&`, sin `--prefix`, sin tuberías ni redirecciones): dentro de un workflow no puedes pedir permiso, y solo pasan los comandos que el proyecto permite en `permissions.allow`. Si uno se deniega, dilo en el informe con el comando exacto que hay que permitir; no lo reformules para esquivarlo.
+   Orden, sin parar al primer fallo:
    1. tipos;
    2. lint (de los ficheros cambiados si el proyecto es grande);
    3. tests unitarios;

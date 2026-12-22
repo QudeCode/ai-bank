@@ -1,7 +1,6 @@
 ---
 name: traspaso
 description: Al pausar o terminar una sesión, deja el trabajo listo para retomarlo en otro chat — reescribe la nota de trabajo del ticket, registra los hallazgos verificados y propone las decisiones tomadas en la sesión — y comprueba que la documentación sigue al código. Úsala antes de cerrar un chat con trabajo a medias o al terminar un ticket.
-disable-model-invocation: true
 argument-hint: "[ticket o rama]"
 ---
 

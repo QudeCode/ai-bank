@@ -40,13 +40,38 @@ La diferencia principal es de **imposición**. En los proyectos de origen todo d
 
 - **A1 · Implementar en la sesión principal por defecto.** `dev:implementador` solo para unidades independientes con un plan cerrado (p. ej. backend y frontend con el contrato fijado) o para cambios mecánicos amplios.
 - **A2 · Solo lectura impuesta.** Los revisores y los agentes meta no tienen Bash ni escritura. La sesión principal les pasa el diff o la salida de los validadores en un fichero. Solo `implementador` y `verificador` tienen Bash; `arquitecto` solo escribe el fichero del plan.
-- **A3 · Reglas sin excepción → mecanismos deterministas.** La plantilla de proyecto deniega leer `.env*`. Cada contexto tiene la sección «Reglas sin excepción (candidatas a hook)». `retro` propone convertir en hook lo que se incumple más de una vez. Los plugins no traen hooks globales.
+- **A3 · Reglas sin excepción → mecanismos deterministas.** La plantilla de proyecto deniega leer `.env*`. Cada contexto tiene la sección «Reglas sin excepción (candidatas a hook)». `retro` propone convertir en hook lo que se incumple más de una vez. Los plugins no traen hooks globales (en parte sustituido por A10).
 - **A4 · Revisores sobrios.** Revisan contra el plan y el contexto, solo lo que afecta a corrección, seguridad o coherencia. Si no hay nada significativo, lo dicen.
 - **A5 · Plan como contrato.** Plantilla común (`plugins/dev/templates/plan.md`) con definición de hecho comprobable. La redacta `dev:arquitecto` y la revisa `dev:revisor-plan`.
 - **A6 · Una sola fuente por dato en el proyecto.** `CLAUDE.md` guarda los comandos, las reglas duras y la política de commits. `context/<agente>.md` guarda solo lo de su rol. Las skills del proyecto guardan el conocimiento extenso.
 - **A7 · Gotchas** al final de cada skill y de cada contexto.
 - **A8 · Criterio de promoción.** Solo se promociona lo visto en ≥2 proyectos o un fallo real documentado.
 - **A9 · Workflows predeterminados:** `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` y `/meta:auditar-proyecto`.
+- **A10 · Hook informativo de inicio (2026-12-18, sustituye en parte a A3).** Un lab con usuario simulado comparó el banco con el sistema de agentes del que salió: con los plugins instalados el flujo era el mismo, pero el usuario no lo veía, porque las reglas de guía vivían en una skill que el coordinador solo carga si quiere. `core` trae un hook `SessionStart` que solo informa (modo de trabajo, trabajo a medias, avisos de configuración) e inyecta esas reglas. Los hooks que bloquean o modifican siguen yendo al proyecto. Reglas en `docs/conventions.md`, «Hooks del banco».
+
+## Lab frente al sistema de origen (2026-12)
+
+Se comparó el banco con el sistema de agentes del que salió (un `CLAUDE.md` con el flujo y 6 agentes
+propios) sobre la misma app de prueba, con un usuario novato simulado que nunca nombra agentes. Escenarios:
+primer contacto, feature con permisos (con pausa y vuelta en otra sesión) y retoque de UI.
+
+| Sistema | Guía al usuario (0-12) | Fidelidad al flujo (0-14) | Coste feature grande |
+|---|---|---|---|
+| Sistema de origen | 11 | 14 | $9,6 |
+| Banco 0.3 con plugins activados pero sin instalar | 5 | 1 | — |
+| Banco 0.3 instalado | 7 | 12 | $10,8 |
+| Banco 0.4-0.5 | 12 | 13-14 | $12,6-12,7 |
+
+Qué se aprendió:
+- **Instalar no es activar**: sin los plugins instalados, el coordinador trabaja solo y no avisa. La plantilla
+  de `CLAUDE.md` le obliga a decirlo.
+- **El flujo existía pero no se veía**: las reglas de guía en una skill opcional no bastan; van en el hook de
+  inicio (A10) y en el `CLAUDE.md` del proyecto.
+- **Fallos silenciosos** que el usuario no podía ver: ficheros nuevos fuera del diff, verificador sin permisos
+  dentro de los workflows, plantillas en Windows.
+- **No copiar del origen**: delegar siempre la implementación (A1 sigue) ni dar Bash a los revisores (A2 sigue).
+- **Coste**: el banco revisa más (más objeciones y hallazgos) y cuesta algo más en cambios grandes. Bajarlo es
+  revisar menos: decisión de calidad, no un arreglo.
 
 ## Ciclo de mejora en dos capas
 

@@ -1,7 +1,7 @@
 export const meta = {
   name: 'revisar-cambios',
   description: 'Verifica y revisa los cambios de la rama en paralelo (verificador, revisor-codigo en correccion y, según el nivel, calidad, y revisor-ux si toca UI) y devuelve un informe único',
-  whenToUse: 'Tras implementar y antes de pedir aprobación para el commit. args opcionales: { base, plan, nivel: "ligero"|"normal"|"completo", ui, repo, diff, stat }. Sin diff, se genera contra la rama base. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-cambios", args }; la herramienta Skill solo devuelve esta instrucción.',
+  whenToUse: 'Tras implementar y antes de pedir aprobación para el commit, o para pasar un solo revisor con el diff ya preparado (args.solo). args opcionales: { base, plan, nivel: "ligero"|"normal"|"completo", ui, repo, diff, stat, solo: ["verificador"|"correccion"|"calidad"|"ux"] }. Sin diff, se genera contra la rama base (incluidos los ficheros nuevos sin seguir). Con nivel "completo", diff y ui ya dados, no se clasifica. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-cambios", args }; la herramienta Skill solo devuelve esta instrucción.',
   phases: [
     { title: 'Preparar', detail: 'diff de la rama en un fichero temporal y nivel de revisión' },
     { title: 'Revisar', detail: 'verificador y revisores en paralelo, según el nivel' },
@@ -11,6 +11,9 @@ export const meta = {
 
 const entrada = (args && typeof args === 'object') ? args : {}
 const NIVELES = ['ligero', 'normal', 'completo']
+const CLAVES = ['verificador', 'correccion', 'calidad', 'ux']
+const solo = Array.isArray(entrada.solo) ? entrada.solo.filter(c => CLAVES.includes(c)) : []
+if (Array.isArray(entrada.solo) && solo.length !== entrada.solo.length) log(`args.solo: se ignoran ${entrada.solo.filter(c => !CLAVES.includes(c)).join(', ')} (válidos: ${CLAVES.join(', ')})`)
 // Niveles: copia literal de core:orquestacion «Coste»
 const DEF_NIVELES = `- completo: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;
 - ligero: hasta ~150 líneas en una sola capa y nada de lo anterior;
@@ -40,7 +43,11 @@ const clasificar = `Mide: lineas (añadidas + borradas), toca_ui (vistas, compon
 ${DEF_NIVELES}
 No leas el código más allá de lo necesario para clasificar.`
 let prep = null
-if (entrada.diff) {
+if (entrada.diff && entrada.nivel === 'completo' && entrada.ui !== undefined) {
+  // Nada que clasificar: completo no se puede subir y la sesión ya dio diff y ui.
+  prep = { diff: entrada.diff, stat: entrada.stat || '', base: entrada.base || '', repo: entrada.repo || '', toca_ui: Boolean(entrada.ui), vacio: false, bytes: 1, lineas: 0, motivos_completo: [], nivel: 'completo' }
+  log('Diff y nivel completo dados: sin agente de clasificación')
+} else if (entrada.diff) {
   prep = await agent(
     `Clasifica un diff ya preparado sin modificar nada. Diff: ${entrada.diff}.${entrada.stat ? ` Stat: ${entrada.stat}.` : ''}
 Devuelve diff y stat tal cual, base "${entrada.base || ''}", repo "${entrada.repo || ''}", vacio=false y bytes (wc -c del diff).
@@ -54,8 +61,9 @@ ${clasificar}`,
 1. Repo: ${entrada.repo ? `"${entrada.repo}"` : 'el directorio actual o, si no es un repo git, la subcarpeta que lo sea (busca .git a un nivel)'}. Ejecuta git siempre con git -C <repo>.
 2. Rama base: ${entrada.base ? `"${entrada.base}"` : 'la que indique .claude/context/verificador.md o .claude/context/revisor-codigo.md; si no, la rama por defecto del remoto (git symbolic-ref refs/remotes/origin/HEAD) o main/master'}.
 3. Elige dónde escribir, en este orden: el scratchpad de la sesión si tus instrucciones nombran uno; si no, un directorio de mktemp -d; si no puedes escribir fuera, <directorio de trabajo>/.revisar-cambios/ (nunca dentro de .git ni de .claude) y en_trabajo=true. Usa comandos simples, uno por llamada, sin variables ni &&. Escribe, sobrescribiendo lo que haya:
-   - diff.patch: git diff <base>...HEAD seguido de git diff (cambios sin commit) y git diff --cached.
-   - diff.stat: git diff --stat <base>...HEAD y git diff --stat.
+   - diff.patch: git diff <base>...HEAD seguido de git diff (cambios sin commit), git diff --cached y, por cada fichero nuevo sin seguir (git ls-files --others --exclude-standard), git diff --no-index /dev/null <fichero> (sale con código 1: es normal). Los ficheros nuevos suelen ser el núcleo del cambio: no los omitas.
+   - diff.stat: git diff --stat <base>...HEAD, git diff --stat y la lista de ficheros nuevos sin seguir.
+   Escribe con git diff --output=<ruta> (no hace falta redirección).
    Comprueba con wc -c el tamaño de diff.patch y devuélvelo en bytes. Si no pudiste escribirlo, bytes=0 y el motivo en error. vacio=true solo si git no muestra ningún cambio.
 4. ${clasificar}`,
     { label: 'preparar-diff', phase: 'Preparar', schema: PREPARADO, model: 'haiku', effort: 'low' },
@@ -78,14 +86,23 @@ const repoTxt = prep.repo ? ` Repo: ${prep.repo}.` : ''
 const ficheros = `Diff: ${prep.diff}.${prep.stat ? ` Stat: ${prep.stat}.` : ''}${repoTxt}${planTxt} Parte del diff y del plan; abre otros ficheros solo para confirmar o refutar un hallazgo.`
 const alto = nivel === 'completo' ? { effort: 'high' } : {}
 
-const tareas = [
-  { clave: 'verificador', tipo: 'dev:verificador', prompt: `Verifica la rama actual (base: ${prep.base || 'la del contexto'}).${repoTxt} Alcance: lo que cambia en ${prep.stat || prep.diff}.`, opts: {} },
-  { clave: 'correccion', tipo: 'dev:revisor-codigo', prompt: `Modo: correccion. ${ficheros}`, opts: { model: 'opus', ...alto } },
-]
-if (nivel !== 'ligero') tareas.push({ clave: 'calidad', tipo: 'dev:revisor-codigo', prompt: `Modo: calidad. ${ficheros}`, opts: { model: 'sonnet' } })
-else log('Nivel ligero: se omite revisor-codigo en modo calidad')
-if (prep.toca_ui) tareas.push({ clave: 'ux', tipo: 'dev:revisor-ux', prompt: `Revisa la UX y la accesibilidad de los cambios de interfaz. ${ficheros}`, opts: { model: 'sonnet' } })
-else log('El diff no toca UI: se omite dev:revisor-ux')
+const TAREAS = {
+  verificador: { clave: 'verificador', tipo: 'dev:verificador', prompt: `Verifica la rama actual (base: ${prep.base || 'la del contexto'}).${repoTxt} Alcance: lo que cambia en ${prep.stat || prep.diff}.`, opts: {} },
+  correccion: { clave: 'correccion', tipo: 'dev:revisor-codigo', prompt: `Modo: correccion. ${ficheros}`, opts: { model: 'opus', ...alto } },
+  calidad: { clave: 'calidad', tipo: 'dev:revisor-codigo', prompt: `Modo: calidad. ${ficheros}`, opts: { model: 'sonnet' } },
+  ux: { clave: 'ux', tipo: 'dev:revisor-ux', prompt: `Revisa la UX y la accesibilidad de los cambios de interfaz. ${ficheros}`, opts: { model: 'sonnet' } },
+}
+let tareas
+if (solo.length) {
+  tareas = solo.map(c => TAREAS[c])
+  log(`Solo: ${solo.join(', ')} (lo pidió la sesión; el resto no corre)`)
+} else {
+  tareas = [TAREAS.verificador, TAREAS.correccion]
+  if (nivel !== 'ligero') tareas.push(TAREAS.calidad)
+  else log('Nivel ligero: se omite revisor-codigo en modo calidad')
+  if (prep.toca_ui) tareas.push(TAREAS.ux)
+  else log('El diff no toca UI: se omite dev:revisor-ux')
+}
 
 phase('Revisar')
 const informes = await parallel(tareas.map(t => () =>
@@ -97,6 +114,17 @@ const faltan = tareas.map(t => t.clave).filter(c => !recibidos.some(r => r.de ==
 if (faltan.length) log(`Sin resultado de: ${faltan.join(', ')}`)
 
 phase('Consolidar')
+const avisoTrabajo = prep.en_trabajo ? `El diff quedó en ${prep.diff.replace(/\/[^/]*$/, '')}, dentro del directorio de trabajo: bórralo y no lo incluyas en el commit.` : ''
+if (recibidos.length <= 2) {
+  // Con uno o dos informes no hay nada que deduplicar: se unen en código, sin otro agente.
+  log('Dos informes o menos: se unen sin agente de consolidación')
+  return [
+    `Nivel ${nivel} · revisores: ${tareas.map(t => t.clave).join(', ')}`,
+    ...recibidos.map(r => `### ${r.de}\n${r.informe}`),
+    faltan.length ? `Aviso: no hubo resultado de ${faltan.join(', ')}.` : '',
+    avisoTrabajo,
+  ].filter(Boolean).join('\n\n')
+}
 return await agent(
   `Une estos informes en uno solo, en español, sin añadir hallazgos propios y omitiendo los puntos que no piden ningún cambio.
 0. Primera línea: «Nivel ${nivel}» y qué revisores corrieron (${tareas.map(t => t.clave).join(', ')}).
@@ -105,7 +133,7 @@ return await agent(
 3. Las «Propuestas para el contexto» de todos los agentes, juntas al final, sin perder ninguna ni su marca (generalizable).
 4. Veredicto final en una línea: «Listo para commit» o «Pendiente: N que bloquean / verificación en rojo».
 ${faltan.length ? `Avisa de que no hubo resultado de: ${faltan.join(', ')}.` : ''}
-${prep.en_trabajo ? `5. Avisa al final: el diff quedó en ${prep.diff.replace(/\/[^/]*$/, '')}, dentro del directorio de trabajo; bórralo y no lo incluyas en el commit.` : ''}
+${avisoTrabajo ? `5. Avisa al final: ${avisoTrabajo}` : ''}
 
 Informes:
 ${recibidos.map(r => `### ${r.de}\n${r.informe}`).join('\n\n')}`,
