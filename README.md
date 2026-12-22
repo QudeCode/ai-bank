@@ -13,7 +13,7 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 | `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar`. Hook de inicio (modo de trabajo). Plantilla de proyecto |
 | `dev` | Desarrollo | Agentes: `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo` (modos `correccion` y `calidad`), `revisor-ux`. Skills: `diseno-codigo`, `modelo-dominio`. Workflows: `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` |
 | `meta` | Meta | Agentes: `guardian`, `arquitecto-agentes`, `investigador`. Workflow: `/meta:auditar-proyecto` |
-| `stack-nestjs` | Stack | Skills: `nestjs-backend`, `typeorm-datos` |
+| `stack-nestjs` | Stack | Skills: `nestjs-backend`, `typeorm-datos`, `prisma-datos` |
 | `stack-react` | Stack | Skill: `react-frontend` |
 
 `dev` y `meta` no declaran dependencia de `core` (rompería los evals aislados), pero lo usan: actívalos juntos, como hace la plantilla. Los agentes se invocan con prefijo (`dev:revisor-codigo`, o `@agent-dev:revisor-codigo`).
