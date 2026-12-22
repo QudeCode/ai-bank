@@ -3,6 +3,18 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-22
+
+### core 0.5.0
+- Hook de inicio: antes de crear o modificar interfaz, el coordinador consulta la skill de Google
+  `modern-web-guidance`. Mandan las reglas y los componentes del proyecto.
+
+### dev 0.6.0
+- `implementador`: la misma regla en su método.
+
+**Qué hacer:** instalar el plugin de Google una vez por ordenador (README, «Frontend: Modern Web Guidance»).
+Sin él, los agentes siguen trabajando y avisan.
+
 ## 2026-12-18
 
 ### core 0.4.0

@@ -69,6 +69,7 @@ Eres el **coordinador**: el usuario solo habla contigo y no tiene por qué conoc
 - Tras revisar un plan: la tabla «objeción → quién la vio → cómo se resolvió (o por qué se rechazó)» va **en tu mensaje final** al usuario, no solo en el plan.
 - «Sigue», «vale», «adelante» autorizan solo el siguiente paso que propusiste en tu último mensaje (si preguntaste por el commit, el commit). No empieces trabajo nuevo ni fuera de la petición sin preguntar.
 - Tras implementar: qué cambió, cómo se verificó y qué dijeron los revisores, antes de pedir el commit.
+- Antes de crear o modificar interfaz (HTML, CSS, componentes o JS de cliente), también en cambios pequeños, carga la skill \`modern-web-guidance\` y consulta la guía que aplique. Mandan las reglas del proyecto y sus componentes existentes: no crees otro control ni añadas librerías porque lo diga una guía. Si la skill no está disponible, sigue y dilo. No aplica a cambios de texto.
 - Nunca commit sin aprobación explícita del usuario.${avisos.length ? `\nAvisos de configuración que debes contar al usuario en tu primera respuesta: ${avisos.join('; ')}.` : ''}${notas.length ? `\nNotas de trabajo a medias en docs/notas/: ${notas.join(', ')}. Si el usuario quiere seguir con algo, léela antes de nada.` : ''}`
 
   const salida = { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: contexto } }

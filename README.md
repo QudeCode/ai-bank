@@ -63,6 +63,21 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
 5. Rellena el contexto: `/core:init-context`. Analiza el repo, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir.
 6. Haz commit de `CLAUDE.md` y `.claude/` (`settings.json` y `context/`).
 
+### Frontend: Modern Web Guidance (una vez por ordenador)
+
+Al crear o modificar interfaz, la sesión principal y `dev:implementador` consultan la skill de Google [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance). Mandan las reglas y los componentes del proyecto. Necesita Node 22 o superior y red. Se instala para tu usuario y sirve en todos los proyectos:
+
+```bash
+claude plugin marketplace add GoogleChrome/modern-web-guidance
+claude plugin install modern-web-guidance@googlechrome --scope user
+```
+
+- **Permiso**: añade `Bash(npx -y modern-web-guidance@latest *)` a `permissions.allow` de `~/.claude/settings.json`. En Windows, también `PowerShell(npx -y modern-web-guidance@latest *)` y `PowerShell(npx.cmd -y modern-web-guidance@latest *)`.
+- **Telemetría**: envía a Google las búsquedas y las guías consultadas. Para desactivarla, crea `~/.mwgrc` con `{ "telemetry": false }`.
+- **Actualizaciones**: activa AutoUpdate del marketplace `googlechrome` en `/plugin`.
+
+Sin ella, los agentes siguen trabajando y avisan de que falta.
+
 ### Comprobar que funciona
 
 - `claude plugin list` muestra `core@ai-bank`, `dev@ai-bank` y `meta@ai-bank` como instalados y activos.
