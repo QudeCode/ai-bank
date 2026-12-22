@@ -3,6 +3,22 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-23
+
+### core 0.5.1
+- `init-context` propone `stack-nestjs` también al detectar Prisma. Las plantillas de contexto nombran `prisma-datos`.
+
+### dev 0.7.0
+- `implementador` carga `dev:diseno-codigo` y no escribe lo que el encargo no pide. `revisor-codigo` la carga en
+  modo `calidad`.
+- `diseno-codigo`: referencia de comprobaciones automáticas (complejidad, duplicados, código sin usar…).
+
+### stack-nestjs 0.2.0
+- Skill `prisma-datos`: modelo, migraciones, consultas, transacciones y semillas con Prisma 7 y PostgreSQL.
+
+**Qué hacer:** en proyectos con Prisma, activar `stack-nestjs@ai-bank` y nombrar `stack-nestjs:prisma-datos` en los
+contextos de `arquitecto`, `implementador` y `revisor-codigo`.
+
 ## 2026-12-22
 
 ### core 0.5.0

@@ -56,7 +56,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 
    Indica qué se perdería, si algo, y conserva lo propio del proyecto. Si `.claude/` está fuera de git, propón archivarlas (p. ej. `.claude/skills-archive/`) en lugar de borrarlas.
 7. **Rellena cada plantilla** solo con lo que puedas comprobar, citando de dónde sale (`(de package.json)`). Lo que no sepas, déjalo como `<!-- PENDIENTE: … -->` y apúntalo como pregunta. Borra las secciones que no apliquen. Los comandos van al `CLAUDE.md`; los contextos los enlazan.
-8. **Stack.** Si detectas NestJS/TypeORM o React, propón activar `stack-nestjs@ai-bank` o `stack-react@ai-bank` y dilo en los contextos de `implementador` y `revisor-codigo`.
+8. **Stack.** Si detectas NestJS, TypeORM, Prisma o React, propón activar `stack-nestjs@ai-bank` o `stack-react@ai-bank` y dilo en los contextos de `implementador` y `revisor-codigo`.
 9. **`.claude/settings.json`**. Diff contra el existente partiendo de la plantilla. Si no puedes leerla, dilo y usa este mínimo (copia de la plantilla; si cambia allí, cambia aquí):
    - `"enableWorkflows": true` (sin él, los workflows del banco no existen en algunos planes);
    - `extraKnownMarketplaces.ai-bank`: `{ "source": { "source": "github", "repo": "QudeCode/ai-bank" }, "autoUpdate": true }`;
