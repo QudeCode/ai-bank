@@ -20,7 +20,7 @@ Borra las secciones que no apliquen. Debe caber en una o dos pantallas.
 <!-- Ficheros o áreas que un plan no debe proponer cambiar sin pedirlo (p. ej. bypass de auth en desarrollo, código generado). -->
 
 ## Skills de stack
-<!-- Qué skills cargar: p. ej. stack-nestjs:nestjs-backend, stack-nestjs:typeorm-datos, stack-react:react-frontend. -->
+<!-- Qué skills cargar: p. ej. stack-nestjs:nestjs-backend, stack-nestjs:typeorm-datos o prisma-datos, stack-react:react-frontend. -->
 
 ## Gotchas
 <!-- Trampas que un plan suele pasar por alto en este proyecto. -->
