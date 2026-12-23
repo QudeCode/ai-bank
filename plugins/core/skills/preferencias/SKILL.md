@@ -19,7 +19,7 @@ Fuente única de las preguntas y sus valores por defecto, que valen para un proy
 | | **Backlog y documentación** | Inglés: títulos y contenido | Español · solo los títulos en inglés |
 | | **Interfaz** | Ninguno: pregúntalo. Propón el que ya use la interfaz. Sin interfaz, quita la línea | Español · inglés · varios idiomas |
 | Commits y ramas | **Commits** | Sin preguntar, en la rama de la tarea y con la verificación en verde | Preguntar en cada commit · autorizar los del plan al aprobarlo |
-| | **Fusión** | La aprueba el usuario. Commit de fusión (`--no-ff`), sin squash | Squash · rebase |
+| | **Fusión** | A la rama principal real del repositorio. La aprueba el usuario. Commit de fusión (`--no-ff`), sin squash | Squash · rebase |
 | | **Firma** | Se permite `Co-Authored-By` de Claude | Sin ninguna mención a herramientas de IA |
 | Autonomía | **Ante una duda** | Preguntar en la tarea y seguir con otra aprobada e independiente | Parar y esperar · elegir la opción conservadora y anotarla |
 | | **Encadenar tareas** | Sí, si están aprobadas | No: parar al acabar cada una |
@@ -37,7 +37,7 @@ Mira cómo está hecho de verdad, no solo lo que dice el `CLAUDE.md`. Solo lectu
 | Nombres de carpetas y archivos (`git ls-files`), identificadores, rutas, tablas y columnas, comentarios | Un idioma claro: ese. Dominio en uno y lo técnico en otro, de forma constante: esa mezcla. Sin patrón o con muy poco código: inglés para lo nuevo |
 | Mensajes de los últimos commits (`git log --oneline -40`) | El idioma que predomine |
 | Títulos del tablero, `docs/` y textos de la interfaz | El idioma que predomine en cada uno |
-| Fusiones y firmas (`git log --merges --oneline -10`, `git log -40 --format=%b`) | Lo que ya se haga, si hay un patrón |
+| Fusiones y firmas (`git log --merges --oneline -10`, `git log -40 --format=%b`) | Lo que ya se haga, si es un patrón claro. Trabajar directamente en la rama principal no lo es: recomienda rama por tarea. Que falte la firma de Claude no significa que esté prohibida |
 | Tamaño de los commits (`git log -20 --shortstat --format=%h`) | Si son enormes, dilo. Es un problema que corregir, no una costumbre que copiar |
 
 - **Cada recomendación lleva su motivo**, con algo comprobable: «Código: español. Los 14 módulos y las 22 tablas están en español». Cuenta de verdad; si es una muestra, dilo.
@@ -47,16 +47,18 @@ Mira cómo está hecho de verdad, no solo lo que dice el `CLAUDE.md`. Solo lectu
 
 ## Pasos
 
-1. **Lee lo que hay**: el `CLAUDE.md` y las señales de la sección anterior. Una regla escrita por el proyecto es su valor actual, aunque esté en otra sección («Git», «Idioma»). La sección recién copiada de la plantilla **no cuenta como elegida**: se nota porque **Interfaz** sigue `PENDIENTE`.
-2. **Si `$ARGUMENTS` o el usuario piden un cambio concreto**, propón solo ese y ve al paso 5.
-3. **Enseña la tabla**: línea, valor actual, recomendado y motivo. Señala las que cambiarían. Pregunta con `AskUserQuestion` si acepta lo recomendado, conserva lo actual, personaliza o lo deja para otro momento. Si solo hay valores por defecto, bastan aceptar, personalizar y dejarlo. Si hay interfaz y no se sabe su idioma, pregúntalo en la misma llamada.
+1. **Lee lo que hay**: el `CLAUDE.md` y las señales de la sección anterior. Una regla escrita por el proyecto es su valor actual, aunque esté en otra sección («Git», «Idioma»). La sección recién copiada de la plantilla **no cuenta como elegida**: se nota porque conserva la marca `<!-- SIN ELEGIR … -->`. Mientras la tenga, sus líneas no autorizan nada: los commits, solo con aprobación.
+2. **Si piden un cambio concreto** (`$ARGUMENTS` o el mensaje) y la sección **ya está elegida**, propón solo ese, enseña el diff y escríbelo cuando lo apruebe. Si no está elegida, ese cambio es una respuesta ya dada: haz la encuesta completa con ella puesta. Escribir solo una línea daría la sección por elegida.
+3. **Enseña la tabla** (línea, valor actual, recomendado y motivo; señala las que cambiarían) y el diff del `CLAUDE.md` que saldría de aceptarla. Pregunta con `AskUserQuestion` si acepta lo recomendado, conserva lo actual, personaliza o lo deja para otro momento. Si solo hay valores por defecto, bastan aceptar, personalizar y dejarlo. Si hay interfaz y no se sabe su idioma, pregúntalo en la misma llamada.
 4. **Si personaliza**, pregunta por bloques con `AskUserQuestion`: como mucho cuatro preguntas por llamada, el valor recomendado primero y marcado «(Recomendado)», y cada opción con su consecuencia en una línea. No repitas lo ya contestado.
-5. **Enseña el diff** del `CLAUDE.md` y escríbelo cuando lo apruebe. Si te ha llamado `core:init-context`, no escribas: pasa el resultado a su borrador.
-6. **Cierra** en dos o tres líneas: qué queda elegido y que se cambia cuando quiera con `/core:preferencias`. Si el usuario había pedido otra cosa, retómala ahora.
+5. **Escribe la sección**, sin la marca `SIN ELEGIR`. Aceptar lo recomendado aprueba el diff que ya vio; si personalizó o conserva lo actual, enseña antes el diff nuevo y espera su aprobación. Si te ha llamado `core:init-context`, no escribas: pasa el resultado a su borrador.
+6. **Cierra** en dos o tres líneas: qué queda elegido y que se cambia cuando quiera con `/core:preferencias`. Propón guardar el `CLAUDE.md` en un commit propio, según la política elegida: hasta que llegue a la rama principal, otras ramas y otras personas volverán a ver la encuesta. Si el usuario había pedido otra cosa, retómala ahora.
 
 Conservar lo actual también se escribe en la sección: así no se vuelve a preguntar. Si lo deja para otro momento, no escribas nada; se le preguntará en la próxima sesión.
 
-Sin usuario que conteste (sesión autónoma o sin `AskUserQuestion`): enseña la tabla y las preguntas en tu mensaje final. No des por elegido un valor por defecto ni escribas nada.
+Sin `AskUserQuestion` pero con el usuario delante, haz las mismas preguntas en tu mensaje y espera.
+
+En una sesión autónoma, donde nadie va a contestar: enseña la tabla y las preguntas en tu mensaje final. No des por elegido un valor por defecto ni escribas nada.
 
 ## En un proyecto que ya existe
 
@@ -67,7 +69,8 @@ Sin usuario que conteste (sesión autónoma o sin `AskUserQuestion`): enseña la
 
 ## Gotchas
 
-- El título de la sección es literal: `## Preferencias (ai-bank)`. Lo busca el hook de inicio.
+- El título de la sección es literal: `## Preferencias (ai-bank)`. Lo busca el hook de inicio en `CLAUDE.md` y `.claude/CLAUDE.md`: escribe la sección en uno de los dos, no en un fichero importado con `@`.
+- En modo `docs/` no hay tablero: donde una línea diga «tarea», escribe «ticket» o «plan», y las dudas van a su nota.
 - El idioma de «Backlog y documentación» no cambia el título «Seguimiento (Backlog.md)» del `CLAUDE.md`, que activa el modo tablero, ni los nombres que pone el CLI (`tasks/`, `decisions/`, estados).
 - `CLAUDE.md` y `.claude/context/` pueden seguir en español: son instrucciones para los agentes, no documentación del producto.
 - «Sin preguntar» en **Commits** no autoriza fusionar ni hacer push.
