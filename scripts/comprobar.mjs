@@ -132,6 +132,14 @@ if (iBase !== -1) {
   }
 }
 
+// 8. Preferencias: la plantilla y core:preferencias nombran las mismas líneas (una da el formato, la otra las preguntas).
+const seccion = (leer('plugins/core/templates/project/CLAUDE.md').match(/^## Preferencias \(ai-bank\)\n([\s\S]*?)^## /m) || [])[1] || ''
+const lineasPlantilla = [...seccion.matchAll(/^- \*\*(.+?)\*\*/gm)].map(m => m[1])
+const lineasSkill = [...leer('plugins/core/skills/preferencias/SKILL.md').matchAll(/^\|[^|]*\| \*\*(.+?)\*\* \|/gm)].map(m => m[1])
+if (!lineasPlantilla.length || lineasPlantilla.join('|') !== lineasSkill.join('|')) {
+  fallo('core:preferencias', `las líneas no coinciden con la plantilla (plantilla: ${lineasPlantilla.join(', ') || 'ninguna'}; skill: ${lineasSkill.join(', ') || 'ninguna'})`)
+}
+
 if (errores.length) {
   console.error(`✘ ${errores.length} problema(s):\n` + errores.map(e => `  - ${e}`).join('\n'))
   process.exit(1)
