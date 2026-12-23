@@ -27,6 +27,7 @@ El tablero (`backlog/`, Markdown en git) es donde el usuario ve el progreso y re
 
 ## Qué es una tarea
 
+- **Idioma**: el de la línea «Backlog y documentación» de «Preferencias (ai-bank)» en el `CLAUDE.md`, en títulos (dan nombre al fichero) y contenido, también en decisiones y documentos. Los ejemplos de esta skill están en español; no los imites en un proyecto en inglés. Sin esa línea, el idioma que ya use el tablero.
 - **Un incremento que el usuario puede probar y revisar de una vez.** Lo grande se divide en subtareas (`-p <id>`) con sus dependencias (`--dep`). Las fases son milestones (`-m`).
 - Lleva tarea todo lo que necesite plan, decisiones o revisión. No la llevan las preguntas, la exploración ni los cambios triviales.
 - Busca antes de crear: `backlog search "<tema>"`.

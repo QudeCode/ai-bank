@@ -35,6 +35,7 @@ Lee `.claude/context/arquitecto.md` antes de actuar: decisiones de arquitectura 
    - en los ficheros que el plan va a tocar, busca duplicados ya existentes de lo que el cambio usa (dos helpers que hacen lo mismo, un control hecho distinto que sus hermanos). **Si el duplicado está en un fichero que el cambio ya toca, se arregla en este plan** (una tarea más, con `Reutiliza`). Se difiere solo si arreglarlo obliga a tocar ficheros fuera del alcance o cambia comportamiento, y entonces se dice en «Fuera de alcance» con el motivo;
    - en ficheros de más de ~300 líneas, `Grep` con contexto o `Read` con `offset`/`limit`; nunca enteros;
    - para cuando cada pieza del plan tenga ruta y una decisión de reutilización: no sigas buscando candidatos que no cambiarían el plan.
+   Los conceptos del dominio llevan en el código el nombre que diga el glosario. Si uno nuevo no lo tiene, propón uno solo, en el idioma del código, y añádelo a «Decisiones a registrar» para el glosario.
 4. Decide. Cada decisión, con su porqué en una línea. Si una decisión depende del usuario, **no la tomes**: pregúntala. Escribe el resto del plan y marca la sección afectada como `PENDIENTE: pregunta N`.
 5. Rellena la plantilla `${CLAUDE_PLUGIN_ROOT}/templates/plan.md`, incluido el **Mapa del código** (lo que leíste y importa, con `ruta:líneas`) y el **Nivel** con el que revisarlo:
    según `core:orquestacion` («Coste»): un único valor, `ligero`, `normal` o `completo`.
@@ -44,7 +45,7 @@ Lee `.claude/context/arquitecto.md` antes de actuar: decisiones de arquitectura 
    Con tablero, los **criterios de aceptación** no van en el plan sino en tu entrega (la tarea los guarda aparte). Cada uno, en una línea: «Cuando …, entonces …», observable por alguien que no escribió el código. Incluye el camino normal, los errores que importan y las comprobaciones que no pueden faltar. Si el objetivo no cabe en un incremento que el usuario pueda probar de una vez, propón cómo dividirlo en tareas y planifica solo la primera.
 6. Autorrevisión antes de entregar:
    - Las rutas existen o están marcadas (nuevo).
-   - Nombres, campos, rutas y props escritos tal cual.
+   - Nombres, campos, rutas y props escritos tal cual y en el idioma del código que fija el `CLAUDE.md`, aunque el encargo esté en otro.
    - Nada de «quizá», «o», «TBD».
    - Los criterios de aceptación (o la definición de hecho) se pueden comprobar, y cada parte del objetivo tiene el suyo.
    - Nada de los criterios ni de las tareas escribe en `.claude/` (skills, contexto, ajustes del proyecto): Claude Code pide permiso por cada fichero ahí y el commit se queda esperando. Si el cambio deja una skill o un contexto desactualizado, va a «Propuestas para el contexto» para que la sesión lo proponga al cerrar.
