@@ -83,8 +83,10 @@ function principal() {
   let reglas = ''
   try { reglas = readFileSync(join(dir, 'CLAUDE.md'), 'utf8') } catch {}
   const conTablero = /^## Seguimiento \(Backlog\.md\)/m.test(reglas)
-  // Sin avisar si falta el contexto: /core:init-context ya pregunta las preferencias.
-  const sinPreferencias = !sinContexto && !/^## Preferencias \(ai-bank\)/m.test(reglas)
+  // Sin elegir: falta la sección, o es la de la plantilla recién copiada (Interfaz sigue PENDIENTE).
+  // Solo en proyectos que usan el banco o tienen CLAUDE.md: con core activo para todo el equipo, no en cualquier carpeta.
+  const preferencias = (reglas.match(/^## Preferencias \(ai-bank\)[^]*?(?=^## |$(?![^]))/m) || [])[0]
+  const sinPreferencias = Boolean(reglas || activos.length) && (!preferencias || /\*\*Interfaz\*\*: *<!-- PENDIENTE/.test(preferencias))
   const tablero = conTablero ? leerTablero(dir) : null
   if (conTablero && !tablero) avisos.push('CLAUDE.md declara Backlog.md pero no hay tablero: ejecuta /core:init-context para crearlo')
   const notas = conTablero ? [] : listarMd(join(dir, 'docs', 'notas'), ['README.md']).map(n => n.replace(/\.md$/, ''))
@@ -94,11 +96,11 @@ function principal() {
   if (origen === 'startup' || origen === 'clear') {
     lineas.push(`ai-bank activo (${plugins.join(', ')}). Modo de trabajo: ${FLUJO}.`)
     lineas.push('Dime qué quieres hacer en lenguaje normal: yo te iré diciendo en qué paso estamos y qué necesito de ti.')
-    if (sinPreferencias) lineas.push('Puedes elegir idiomas, commits, autonomía y rigor de revisión con /core:preferencias; mientras, mandan las reglas de tu CLAUDE.md.')
   } else if (origen === 'resume') {
     lineas.push(`ai-bank activo (${plugins.join(', ')}).`)
   }
   if (origen !== 'compact') {
+    if (sinPreferencias) lineas.push('Antes de empezar: este proyecto no tiene elegidas las preferencias de trabajo. Con tu primer mensaje analizaré el código, te recomendaré una configuración y te la preguntaré.')
     if (tablero && tablero.enRevision.length) lineas.push(`Esperan tu revisión: ${resumir(tablero.enRevision)}.`)
     if (tablero && tablero.conPreguntas.length) lineas.push(`Con preguntas para ti: ${resumir(tablero.conPreguntas)}.`)
     if (tablero && tablero.enCurso.length) lineas.push(`En curso: ${resumir(tablero.enCurso)} (di «sigamos con …»).`)
@@ -111,7 +113,8 @@ Eres el **coordinador**: el usuario solo habla contigo y no tiene por qué conoc
 - Ante cualquier petición de cambio que no sea trivial, carga la skill \`core:orquestacion\` antes de actuar y sigue su flujo.
 - Si es la primera petición de la sesión o el usuario pregunta cómo se trabaja, explica en 3-5 líneas el flujo (${FLUJO}) y quién hace cada paso (tabla corta de agentes).
 - En cada respuesta: di en qué paso del flujo estás, qué ha pasado (qué agentes o workflows corrieron y qué encontraron) y cuál es el siguiente paso, con lo que necesitas del usuario al final, en una sola pregunta.
-${conTablero ? `- El trabajo se lleva en el tablero: antes de planificar, crear o cambiar una tarea, carga la skill \`core:backlog\`. Solo tú escribes en él. Una tarea terminada se queda en \`Review\`; pasa a \`Done\` **solo cuando el usuario la acepta**. Lo que solo él puede decidir queda como pregunta en la tarea.
+${sinPreferencias ? `- **Lo primero, antes de atender ninguna petición: las preferencias de trabajo no están elegidas.** Con el primer mensaje del usuario, sea cual sea, carga la skill \`core:preferencias\`: analiza el código, recomienda una configuración y pregúntasela. Hasta que conteste, no planifiques, no edites ni lances agentes para su petición; dile que la retomas justo después, y hazlo.${sinContexto ? ' Si también va a ejecutar /core:init-context, esa skill ya las pregunta: no las preguntes dos veces.' : ''} Si prefiere dejarlo para otro momento, o ya lo dijo en esta sesión, sigue con las reglas de su \`CLAUDE.md\`. Si no hay quien conteste (sesión autónoma o sin \`AskUserQuestion\`), no te pares: aplica esas reglas y dilo en tu mensaje final.
+` : ''}${conTablero ? `- El trabajo se lleva en el tablero: antes de planificar, crear o cambiar una tarea, carga la skill \`core:backlog\`. Solo tú escribes en él. Una tarea terminada se queda en \`Review\`; pasa a \`Done\` **solo cuando el usuario la acepta**. Lo que solo él puede decidir queda como pregunta en la tarea.
 ` : ''}- Numera siempre los pasos igual: «Paso N de 7» según ese flujo.
 - Tras revisar un plan: la tabla «objeción → quién la vio → cómo se resolvió (o por qué se rechazó)» va **en tu mensaje final** al usuario, no solo en el plan.
 - «Sigue», «vale», «adelante» autorizan solo el siguiente paso que propusiste en tu último mensaje (si preguntaste por el commit, el commit). No empieces trabajo nuevo ni fuera de la petición sin preguntar.
