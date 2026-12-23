@@ -1,7 +1,7 @@
 export const meta = {
   name: 'revisar-plan',
   description: 'Revisa un plan de implementación con los roles de dev:revisor-plan que pida su nivel (ligero: adversario; normal y completo: los cuatro) y une los hallazgos en un solo informe',
-  whenToUse: 'Tras redactar un plan con dev:arquitecto y antes de pedir su aprobación. args: { plan: "<ruta del plan>", nivel: "ligero"|"normal"|"completo" } o la ruta como texto. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-plan", args }; la herramienta Skill solo devuelve esta instrucción.',
+  whenToUse: 'Tras redactar un plan con dev:arquitecto y antes de pedir su aprobación. args: { tarea: "<ruta del fichero de la tarea en backlog/tasks/>", nivel: "ligero"|"normal"|"completo" } o, sin tablero, { plan: "<ruta del plan>", nivel }; también vale la ruta como texto. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-plan", args }; la herramienta Skill solo devuelve esta instrucción.',
   phases: [
     { title: 'Nivel', detail: 'nivel del plan si no viene dado' },
     { title: 'Revisar', detail: 'roles del nivel en paralelo' },
@@ -10,10 +10,13 @@ export const meta = {
 }
 
 const entrada = typeof args === 'string' ? { plan: args } : (args || {})
-const plan = entrada.plan
-if (!plan) {
-  throw new Error('Falta la ruta del plan: pasa args { plan: "docs/plans/<slug>.md" }')
+const ruta = entrada.tarea || entrada.plan
+if (!ruta) {
+  throw new Error('Falta la ruta: pasa args { tarea: "backlog/tasks/<fichero>.md" } (o { plan: "docs/plans/<slug>.md" } sin tablero)')
 }
+// Con tablero, el plan vive dentro de la tarea y sus criterios de aceptación son la definición de hecho.
+const esTarea = Boolean(entrada.tarea) || /(^|[\\/])\.?backlog[\\/]tasks[\\/]/.test(ruta)
+const plan = esTarea ? `de la tarea «${ruta}» (secciones Implementation Plan y Acceptance Criteria)` : `«${ruta}»`
 const NIVELES = ['ligero', 'normal', 'completo']
 // Niveles: copia literal de core:orquestacion «Coste»
 const DEF_NIVELES = `- completo: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;

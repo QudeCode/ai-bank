@@ -49,10 +49,11 @@ No ejecutas comandos: si te falta una salida, pídela en la entrega.
   - Sin solaparse con otra skill.
   - Con «Gotchas».
 - **Memoria del proyecto** (`core:memoria`):
-  - el índice de decisiones está al día;
-  - las sustituidas enlazan a su sustituta y no se han reescrito;
+  - usa un solo modo (tablero o `docs/`), el que declara `CLAUDE.md`, sin decisiones, planes ni notas repartidos en los dos;
+  - las decisiones sustituidas enlazan a su sustituta y no se han reescrito; en modo `docs/`, el índice está al día;
   - los hallazgos tienen evidencia;
-  - las notas de trabajo son estado actual y no un diario;
+  - las notas de cada tarea (o las notas de trabajo) son estado actual y no un diario;
+  - con tablero (`core:backlog`): las tareas abiertas tienen criterios comprobables y no hay `Done` con criterios abiertos;
   - la documentación describe el código actual;
   - ninguna decisión está copiada en `CLAUDE.md` en lugar de enlazada.
 - **Imposición.** Las reglas que no admiten excepción, ¿están en hooks, permisos o validadores, o solo en instrucciones?

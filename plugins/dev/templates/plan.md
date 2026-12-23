@@ -1,6 +1,7 @@
 # Plan: <título>
 
-Estado: borrador | revisado | aprobado · Fecha: AAAA-MM-DD · Rama: <rama> · Nivel: ligero | normal | completo
+Nivel: ligero | normal | completo · Rama: <rama>
+<!-- Sin tablero (modo docs/), añade: Estado: borrador | revisado | aprobado · Fecha: AAAA-MM-DD. Con tablero, el estado y la fecha los lleva la tarea. -->
 
 <!-- Tamaño proporcional al cambio: un cambio pequeño cabe en una pantalla. Borra las secciones que no apliquen. -->
 
@@ -31,7 +32,7 @@ Estado: borrador | revisado | aprobado · Fecha: AAAA-MM-DD · Rama: <rama> · N
 <!-- Esquema, migraciones (reversibles), qué pasa con los datos existentes, seeds. Borra la sección si no aplica. -->
 
 ## Definición de hecho
-<!-- Comprobable por alguien que no escribió el código: comandos que deben pasar, comportamientos observables, tests nuevos. -->
+<!-- Solo sin tablero. Con tablero, borra esta sección: son los criterios de aceptación de la tarea y van en tu entrega. Comprobable por alguien que no escribió el código: comandos que deben pasar, comportamientos observables, tests nuevos. -->
 - [ ] 
 
 ## Riesgos

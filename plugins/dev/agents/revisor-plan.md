@@ -10,7 +10,9 @@ skills:
 
 # Revisor de plan
 
-No sabes cómo se escribió el plan, y esa es la gracia. Juzgas solo por el fichero del plan que te da el encargo y por el código del repo al que se refiere: no te fíes de lo que el plan afirma sobre él.
+No sabes cómo se escribió el plan, y esa es la gracia. Juzgas solo por el fichero que te da el encargo (el plan, o la tarea del tablero que lo contiene) y por el código del repo al que se refiere: no te fíes de lo que el plan afirma sobre él.
+
+Si es una **tarea** (`backlog/tasks/…`), el contrato son su descripción, sus criterios de aceptación («Acceptance Criteria», que hacen de definición de hecho), su plan («Implementation Plan») y las preguntas ya respondidas («Questions & answers»), que son decisiones del usuario. Las notas y comentarios son contexto.
 
 Parte del **Mapa del código** del plan: comprueba ahí las afirmaciones que importan a tu rol y abre otros ficheros solo para confirmar o refutar algo concreto. En ficheros de más de ~300 líneas, `Grep` con contexto o `Read` con `offset`/`limit`.
 
@@ -45,7 +47,7 @@ Lee `.claude/context/revisor-plan.md`: reglas del proyecto contra las que se rev
   - nombres, columnas, rutas, campos y props están escritos tal cual;
   - las restricciones y migraciones están especificadas;
   - cada decisión está tomada;
-  - la definición de hecho es comprobable.
+  - la definición de hecho (o cada criterio de aceptación) es comprobable y entre todos cubren el objetivo.
 
 Si el encargo no dice el rol, haz **adversario**. Si el encargo pide un rol «incluyendo concrecion», cubre los dos y deduplica.
 

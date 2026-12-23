@@ -10,7 +10,7 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 
 | Plugin | Tipo | Componentes |
 |---|---|---|
-| `core` | Base y gestión | Skills: `orquestacion`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar`. Hook de inicio (modo de trabajo). Plantilla de proyecto |
+| `core` | Base y gestión | Skills: `orquestacion`, `backlog`, `memoria`, `/core:init-context`, `/core:retomar`, `/core:traspaso`, `/core:retro`, `/core:promocionar`. Hook de inicio (modo de trabajo). Plantilla de proyecto |
 | `dev` | Desarrollo | Agentes: `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo` (modos `correccion` y `calidad`), `revisor-ux`. Skills: `diseno-codigo`, `modelo-dominio`. Workflows: `/dev:revisar-plan`, `/dev:revisar-cambios`, `/dev:mejorar-arquitectura` |
 | `meta` | Meta | Agentes: `guardian`, `arquitecto-agentes`, `investigador`. Workflow: `/meta:auditar-proyecto` |
 | `stack-nestjs` | Stack | Skills: `nestjs-backend`, `typeorm-datos`, `prisma-datos` |
@@ -21,20 +21,41 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 Flujo de una feature (detalle en la skill `core:orquestacion`):
 
 ```
-/core:retomar → dev:arquitecto (plan como contrato) → /dev:revisar-plan → aprobación → implementar (sesión principal;
-dev:implementador solo en paralelo) → /dev:revisar-cambios → commit con aprobación → /core:traspaso | /core:retro
+/core:retomar → tarea + dev:arquitecto (plan como contrato) → /dev:revisar-plan → aprobación → implementar (sesión principal;
+dev:implementador solo en paralelo) → /dev:revisar-cambios → Review → la aceptas (Done y commit) → /core:traspaso | /core:retro
 ```
+
+## Seguimiento con Backlog.md
+
+Por defecto, el trabajo se lleva en un tablero de [Backlog.md](https://github.com/MrLesk/Backlog.md): Markdown en la carpeta `backlog/` del proyecto, con web y terminal para verlo.
+
+```bash
+npm i -g backlog.md@2.0.5   # una vez por ordenador
+backlog browser             # tablero web en tu ordenador; «backlog board» en la terminal
+```
+
+| Columna | Qué significa | Qué haces tú |
+|---|---|---|
+| To Do | Pendiente, con sus criterios de aceptación | Priorizas |
+| In Progress | Un agente trabaja en ella; el plan está dentro | Apruebas el plan y respondes en «Waiting for you» |
+| Review | Terminada y verificada, con evidencia | La pruebas y la aceptas o la devuelves |
+| Done | La aceptaste | — |
+
+- Una tarea es un incremento que puedes probar. **Solo tú la das por hecha.**
+- En el tablero escribe la sesión principal; los agentes leen la tarea y le devuelven resultados.
+- Lo activa la sección «Seguimiento (Backlog.md)» del `CLAUDE.md`, que trae la plantilla. **Un proyecto sin ella sigue en modo `docs/`**, aunque tenga una carpeta `backlog/`.
+- Backlog.md 2.x convierte los datos de la 1.x la primera vez que se usa en cada proyecto.
 
 ## Memoria del proyecto
 
-Para que nada se pierda entre sesiones y las decisiones se mantengan coherentes en el tiempo (skill `core:memoria`), cada proyecto tiene en su carpeta de documentación (por defecto `docs/`; puede estar fuera de git):
+Para que nada se pierda entre sesiones y las decisiones se mantengan coherentes en el tiempo (skill `core:memoria`), cada proyecto tiene en su tablero:
 
 | Qué | Dónde | Regla |
 |---|---|---|
-| Decisiones | `decisiones/NNNN-slug.md` + índice | Una sola serie (las de peso, «Tipo: ADR»). No se reescriben: se **sustituyen**, para ver cómo se afina el criterio |
-| Hallazgos verificados | `hallazgos.md` | Solo se añaden entradas, cada una con evidencia; lo que deja de ser cierto se tacha |
-| Notas de trabajo | `notas/<ticket>.md` | Estado actual para retomar: `/core:traspaso` al pausar, `/core:retomar` al volver |
-| Glosario y planes | `GLOSSARY.md`, `plans/` | `dev:modelo-dominio`, `dev:arquitecto` |
+| Decisiones | `backlog/decisions/` | Las propone el agente y las aceptas tú. No se reescriben: se **sustituyen**, para ver cómo se afina el criterio |
+| Hallazgos verificados | `backlog/docs/hallazgos/` | Uno por documento, con evidencia; lo que deja de ser cierto se archiva |
+| Plan, preguntas y estado del trabajo | La tarea | `/core:traspaso` al pausar, `/core:retomar` al volver |
+| Glosario, diseño, arquitectura | `backlog/docs/` | `dev:modelo-dominio` y la sesión principal |
 
 Las preferencias personales siguen en la auto memory de Claude (local). Los agentes respetan las decisiones vigentes, y `/meta:auditar-proyecto` detecta documentación desfasada.
 
@@ -60,8 +81,8 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
    ```
 
    Si el marketplace no aparece, añádelo a mano: `/plugin marketplace add QudeCode/ai-bank`. Para un repo privado necesitas credenciales de git ya guardadas (`gh auth login && gh auth setup-git`). Sin clave SSH de GitHub, exporta `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
-5. Rellena el contexto: `/core:init-context`. Analiza el repo, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir.
-6. Haz commit de `CLAUDE.md` y `.claude/` (`settings.json` y `context/`).
+5. Rellena el contexto: `/core:init-context`. Analiza el repo, crea el tablero, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir. Si el proyecto ya tiene decisiones o planes en `docs/`, te propone migrarlos y no cambia nada sin preguntar: en ese caso, quita del `CLAUDE.md` copiado la sección «Seguimiento (Backlog.md)» hasta que lo decidas.
+6. Haz commit de `CLAUDE.md`, `backlog/` y `.claude/` (`settings.json` y `context/`).
 
 ### Frontend: Modern Web Guidance (una vez por ordenador)
 
@@ -85,7 +106,7 @@ Sin ella, los agentes siguen trabajando y avisan de que falta.
 
   ```
   ai-bank activo (core, dev, meta). Modo de trabajo: 1 plan → 2 revisión del plan → 3 tu aprobación →
-  4 implementar → 5 verificar y revisar → 6 tu aprobación del commit → 7 cierre (traspaso/retro).
+  4 implementar → 5 verificar y revisar → 6 tu aceptación y el commit → 7 cierre (traspaso/retro).
   Dime qué quieres hacer en lenguaje normal: yo te iré diciendo en qué paso estamos y qué necesito de ti.
   ```
 
@@ -97,12 +118,12 @@ No hace falta conocer los agentes: hablas con la sesión principal (el **coordin
 
 | Paso | Qué pasa | Qué haces tú |
 |---|---|---|
-| 1 Plan | `dev:arquitecto` escribe el plan como contrato | Respondes las preguntas que solo tú puedes decidir |
+| 1 Plan | Se crea la tarea y `dev:arquitecto` escribe el plan y los criterios de aceptación | Respondes las preguntas que solo tú puedes decidir |
 | 2 Revisión del plan | `/dev:revisar-plan`: 4 revisores buscan huecos (explicar, adversario, reutilización, concreción) | Ves la tabla de objeciones y cómo se resolvió cada una |
-| 3 Aprobación | — | Apruebas el plan |
+| 3 Aprobación | — | Apruebas el plan y los criterios |
 | 4 Implementar | La sesión principal (o `dev:implementador` en paralelo) | — |
-| 5 Verificar y revisar | `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX | Ves qué cambió, cómo se verificó y qué dijeron los revisores |
-| 6 Commit | Solo con tu aprobación | Lo apruebas |
+| 5 Verificar y revisar | `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX. La tarea pasa a `Review` | Ves qué cambió, cómo se verificó y qué dijeron los revisores |
+| 6 Aceptación y commit | Con tu «vale», la tarea pasa a `Done` y se hace el commit | Lo pruebas y lo aceptas, o dices qué cambiar |
 | 7 Cierre | «Lo dejo aquí» → `/core:traspaso`; «sigamos con…» → `/core:retomar`; al terminar, `/core:retro` | — |
 
 Los cambios pequeños se saltan el plan y pasan un revisor directo; el coordinador lo dice. «Sigue» o «vale» autorizan solo el paso que te propuso.
@@ -116,6 +137,8 @@ Los cambios pequeños se saltan el plan y pasan un revisor directo; el coordinad
 | «No existe el workflow `dev:revisar-plan`» | Falta `"enableWorkflows": true` | Añádelo en `.claude/settings.json` |
 | El verificador dice «Bloqueado: sin permiso para ejecutar…» | Los agentes de un workflow no pueden pedir permiso | Añade el comando a `permissions.allow` (lo hace `/core:init-context`) |
 | Muchos avisos de permiso al rellenar el contexto | Claude Code protege `.claude/`: un aviso por fichero | Acéptalos; es una vez por proyecto |
+| `InvalidBatchScriptArg` al escribir en el tablero | El lanzador de `backlog` en Windows no admite textos con varias líneas o comillas | El agente usa el envoltorio `scripts/backlog.mjs` de `core`; a mano, usa la web |
+| `task ask` no existe | Backlog.md 1.x | `npm i -g backlog.md@2.0.5` |
 | Error del hook de inicio | No hay `node` en el `PATH` | Instala Node.js (el hook es un script `.mjs`) |
 
 ### Actualizar
@@ -151,7 +174,7 @@ node scripts/comprobar.mjs --base main           # reglas de conventions.md y ve
 claude plugin validate .                         # marketplace
 claude plugin validate plugins/<plugin>          # cada plugin
 claude --plugin-dir plugins/core --plugin-dir plugins/dev --plugin-dir plugins/meta   # probar sin instalar
-claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit Workflow Bash   # evals (consumen tokens)
+claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit   # evals (consumen tokens); los que usan Bash: docs/conventions.md, «Evals»
 ```
 
 La CI (`.github/workflows/validar.yml`) ejecuta el comprobador y `claude plugin validate` en cada PR. Qué cambia en cada versión: [`CHANGELOG.md`](CHANGELOG.md).
@@ -163,7 +186,8 @@ Las reglas para escribir agentes, skills, workflows y evals están en [`docs/con
 ```
 .claude-plugin/marketplace.json
 plugins/<plugin>/.claude-plugin/plugin.json  agents/  skills/  workflows/  hooks/  templates/  evals/
-plugins/core/templates/project/   plantilla de proyecto: CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md, docs/
+plugins/core/templates/project/   plantilla de proyecto: CLAUDE.md, .claude/settings.json, .claude/context/<agente>.md
+backlog/                  tablero del propio banco
 docs/                     analysis.md, comparativa.md, conventions.md
 .github/ISSUE_TEMPLATE/   propuesta.md
 ```

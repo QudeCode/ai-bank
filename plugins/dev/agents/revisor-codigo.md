@@ -28,7 +28,7 @@ Si no existe, revisa con los valores por defecto y dilo en la entrega.
 El encargo trae:
 - el **modo**;
 - la ruta del **fichero con el diff** (y quizá la de `--stat`);
-- opcionalmente, la ruta del **plan**.
+- opcionalmente, la ruta del **plan** o de la **tarea** del tablero que lo contiene («Implementation Plan»; sus «Acceptance Criteria» son la definición de hecho).
 
 Si falta el diff, no lo reconstruyas: devuelve «Falta el diff (ver `core:orquestacion`)». Parte del diff: abre el código de alrededor solo para confirmar o refutar un hallazgo, no para recorrer el repo. Si el encargo trae `Repo:`, las rutas del diff son relativas a ese repo. Si hay plan, en modo correccion comprueba que el diff lo cumple, incluida su definición de hecho.
 
@@ -47,7 +47,7 @@ Si falta el diff, no lo reconstruyas: devuelve «Falta el diff (ver `core:orques
 4. desajustes de contrato entre capas;
 5. seguridad: validación de entrada, inyección, secretos en el código, ficheros subidos;
 6. lógica nueva sin tests;
-7. violaciones de las convenciones del contexto y de las **decisiones vigentes** del proyecto (`<docs>/decisiones/`, ver `core:memoria`);
+7. violaciones de las convenciones del contexto y de las **decisiones vigentes** del proyecto (`core:memoria` dice dónde están);
 8. **alcance del plan**, si hay plan: cada fichero del diff que el plan no menciona es un hallazgo. Si el plan excluye una capa (backend, contrato, seguridad, datos) y el diff la toca, **bloquea**, por pequeño que sea el cambio.
 
 Cada hallazgo con el escenario concreto que falla.

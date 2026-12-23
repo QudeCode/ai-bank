@@ -13,7 +13,7 @@ Cierra el ciclo de mejora en sus dos capas:
 
 ## 0. Traspaso
 
-Si hay trabajo de la sesión sin traspasar, ejecuta primero los pasos de `/core:traspaso`: nota de trabajo, hallazgos, decisiones y documentación al día. La retro se ocupa de aprender; el traspaso, de no perder el estado.
+Si hay trabajo de la sesión sin traspasar, ejecuta primero los pasos de `/core:traspaso`: tarea, hallazgos, decisiones y documentación al día. La retro se ocupa de aprender; el traspaso, de no perder el estado.
 
 ## 1. Recoge
 
@@ -22,6 +22,7 @@ Revisa la sesión (o la feature `$ARGUMENTS`):
 - Hallazgos que se repitieron y fallos de los agentes (los que no siguieron su contexto, inventaron hallazgos, se dejaron algo o pidieron un dato que ya existía).
 - «Propuestas para el contexto» que no se aplicaron.
 - Decisiones tomadas y comandos o trampas que se descubrieron.
+- Con tablero: tareas que volvieron de `Review` a `In Progress` y por qué, y criterios que resultaron ambiguos o no comprobables.
 
 Mira también `git log` y `git diff --stat` de la sesión, y los `.claude/context/*.md` actuales.
 
@@ -29,7 +30,7 @@ Mira también `git log` y `git diff --stat` de la sesión, y los `.claude/contex
 
 | Tipo | Prueba | Destino |
 |---|---|---|
-| **Específico** | Nombra módulos, rutas, decisiones o dominio de este proyecto | `.claude/context/<agente>.md`, `CLAUDE.md`, una skill del proyecto, `<docs>/decisiones/` o `<docs>/hallazgos.md` (un solo sitio; ver `core:memoria`) |
+| **Específico** | Nombra módulos, rutas, decisiones o dominio de este proyecto | `.claude/context/<agente>.md`, `CLAUDE.md`, una skill del proyecto, una decisión o un hallazgo (un solo sitio; ver `core:memoria`) |
 | **Regla sin excepción** | Se incumplió más de una vez y no admite excepciones | Hook o regla de denegación en `.claude/settings.json` (propón el JSON exacto) |
 | **Generalizable** | Tendría sentido en otro proyecto sin cambiar nombres; es método, rol, formato o un fallo del agente común; el banco no lo cubre ya | Issue en el banco |
 | **Ruido** | Puntual o ya cubierto | Se descarta, diciendo por qué |

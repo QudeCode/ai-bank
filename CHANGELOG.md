@@ -3,6 +3,34 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-23 · Backlog.md por defecto
+
+### core 0.6.0
+- **Skill nueva `core:backlog`**: el trabajo se lleva en un tablero de Backlog.md. Una tarea por incremento, con su
+  plan, criterios de aceptación, preguntas y evidencia. Estados `To Do → In Progress → Review → Done`; solo el
+  usuario da una tarea por hecha.
+- `orquestacion`, `memoria`, `traspaso`, `retomar`, `retro`, `promocionar` e `init-context` trabajan con el tablero.
+  Decisiones, hallazgos, glosario y arquitectura viven en `backlog/`; `init-context` lo crea y propone un primer
+  documento de arquitectura y las decisiones ya tomadas.
+- Hook de inicio: muestra lo que espera tu revisión, las preguntas abiertas y lo que está en curso.
+- `scripts/backlog.mjs`: pasa textos largos al CLI desde un fichero. En Windows, algunos lanzadores los rechazan.
+- Plantilla: sección «Seguimiento (Backlog.md)», permisos del CLI, tareas y decisiones protegidas de la edición a
+  mano. Ya no trae `docs/`.
+
+### dev 0.8.0
+- `arquitecto` propone los criterios de aceptación y divide lo que no cabe en una tarea; `verificador` da evidencia
+  de cada criterio; `revisor-plan`, `revisor-codigo` e `implementador` leen la tarea.
+- Workflows `revisar-plan` y `revisar-cambios`: aceptan `tarea`. `plan` sigue funcionando.
+
+### meta 0.4.0
+- `auditar-proyecto` contrasta el tablero con git; `guardian` comprueba que no se mezclen los dos modos.
+
+**Para los proyectos existentes: nada cambia hasta que los migres.** Sin la sección «Seguimiento (Backlog.md)» en su
+`CLAUDE.md` siguen usando `docs/`, aunque ya tengan una carpeta `backlog/`.
+
+**Qué hacer:** instalar Backlog.md 2.x (`npm i -g backlog.md@2.0.5`). Convierte los datos de la 1.x la primera vez
+que se usa en cada proyecto: haz commit antes.
+
 ## 2026-12-23
 
 ### core 0.5.1

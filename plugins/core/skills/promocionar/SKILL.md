@@ -31,6 +31,8 @@ Se acepta si cumple **todo**:
 
 Enseña una tabla con aceptar, rechazar o esperar y el motivo, y pide confirmación.
 
+Cada aceptada pasa al tablero del banco (`core:backlog`): una tarea que enlaza el issue, el porqué anonimizado y, como criterios, lo que debe comprobar su eval. Busca antes si ya existe. Las rechazadas y en espera se quedan solo en el issue.
+
 ## 3. Aplica cada aceptada
 
 1. Edita el componente: texto mínimo, en su sección y sin repetir lo que dice otra skill.
@@ -41,10 +43,12 @@ Enseña una tabla con aceptar, rechazar o esperar y el motivo, y pide confirmaci
 
    ```bash
    claude plugin validate . && claude plugin validate plugins/<plugin>
-   claude plugin eval plugins/<plugin> --runs 1 --scaffold --allow-tools Write Edit
+   claude plugin eval plugins/<plugin> --runs 1 --scaffold --no-publish --allow-tools Write Edit
    ```
 
    `--scaffold` ejecuta los `fixture.sh` de los casos (son del banco, de confianza). Un caso con ficheros de partida lleva `case.yaml` con `context.scaffold_script`.
+
+   Los casos que necesitan Bash (`tablero-*`) y los límites en Windows: `docs/conventions.md`, «Evals».
 
    Los evals gastan tokens: avisa del alcance antes de lanzarlos. Si un eval que antes pasaba falla, el cambio no entra.
 4. Revisión: lanza `meta:guardian` con el diff en un fichero (ver `core:orquestacion`).
@@ -52,7 +56,8 @@ Enseña una tabla con aceptar, rechazar o esperar y el motivo, y pide confirmaci
    - **patch**: aclaraciones y correcciones de texto.
    - **minor**: comportamiento nuevo o componente nuevo.
    - **major**: renombrar o quitar. Añade también la entrada en `renames` de `marketplace.json`.
-6. Commit: `<plugin>: <cambio> (cierra #N)`. Haz push solo si el usuario lo pide.
+6. Entrega: marca los criterios con la evidencia (salida de los evals), pasa la tarea a `Review` y espera la aceptación del usuario.
+7. Commit al aceptarla: `<plugin>: <cambio> (cierra #N)`. Haz push solo si el usuario lo pide.
 
 ## 4. Cierra
 

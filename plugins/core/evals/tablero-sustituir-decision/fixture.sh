@@ -1,0 +1,31 @@
+#!/bin/bash
+# Proyecto con tablero de Backlog.md (CLI 2.x real). Necesita «backlog» instalado.
+set -euo pipefail
+git init -q -b main .
+git config user.email eval@example.com
+git config user.name eval
+mkdir -p src
+cat > CLAUDE.md <<'MD'
+# Agenda
+
+API de citas para una clínica.
+
+## Comandos
+- Tests: `npm test`
+
+## Git
+- Commits: solo con aprobación explícita del usuario.
+
+## Seguimiento (Backlog.md)
+- El trabajo se lleva en el tablero (`backlog/`, CLI `backlog`). Comandos y reglas: skill `core:backlog`.
+- Estados: `To Do` → `In Progress` → `Review` → `Done`. **Solo el usuario da una tarea por hecha.**
+- Dudas que solo decide el usuario: pregunta en la tarea.
+MD
+cat > package.json <<'JSON'
+{ "name": "agenda", "private": true, "type": "module", "scripts": { "test": "node --test" } }
+JSON
+backlog init Agenda --defaults --no-agent-instructions --task-prefix t --include-remote false > /dev/null
+sed 's/^statuses:.*/statuses: ["To Do", "In Progress", "Review", "Done"]/' backlog/config.yml > config.tmp && mv config.tmp backlog/config.yml
+backlog decision create "Recordatorios por SMS" -s accepted --context "Hay que avisar de las citas." --decision "Los recordatorios se envían por SMS." > /dev/null
+backlog task create "Enviar recordatorios" -s "In Progress" -a @claude -d "Avisar al paciente el día antes." --ac "Cuando falta un día para la cita, entonces se avisa al paciente" > /dev/null
+git add -A && git commit -qm "chore: base"

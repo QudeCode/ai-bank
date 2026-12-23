@@ -84,7 +84,8 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 - Cada mejora promocionada deja un caso de regresión creado a partir del caso real anonimizado.
 - `prompt.md` (frontmatter con `max_turns` y `allowed_tools`) y `graders/`, con al menos un grader barato (`regex`, `tool_used`, `file_exists`) más un `llm` con PASS y FAIL concretos si hace falta juicio.
 - Los ficheros de partida, con `case.yaml` + `fixture.sh` (se ejecuta con `--scaffold`).
-- `claude plugin eval plugins/<p> --runs 1 --scaffold --allow-tools Write Edit` antes de subir la versión (las herramientas de escritura solo si algún caso las necesita).
+- `claude plugin eval plugins/<p> --runs 1 --scaffold --no-publish --allow-tools Write Edit` antes de subir la versión (las herramientas de escritura solo si algún caso las necesita).
+- Los casos que usan Bash (los `tablero-*` y `retomar-*` de `core`, que además necesitan `backlog` 2.x instalado) van aparte, con `--case` y `--allow-tools Write Edit Bash`. Exigen un sandbox que Windows no siempre tiene: si el evaluador se niega, ejecuta el `fixture.sh` en una carpeta desechable, lanza ahí el prompt con `claude -p --plugin-dir` y compara a mano con los graders.
 
 ## Plantillas (`plugins/core/templates/project/`)
 
@@ -94,9 +95,18 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 
 ## Memoria del proyecto
 
-Los agentes y skills del banco no inventan sitios para documentar: usan las capas de `core:memoria` (decisiones, hallazgos, notas de trabajo, glosario, planes) en la carpeta de documentación que declare el proyecto. Toda pieza que tome decisiones las contrasta con las vigentes, y toda pieza que descubra algo verificado lo propone como hallazgo.
+Los agentes y skills del banco no inventan sitios para documentar: usan las capas de `core:memoria` (tarea, decisiones, hallazgos, glosario, documentos). Toda pieza que tome decisiones las contrasta con las vigentes, y toda pieza que descubra algo verificado lo propone como hallazgo.
 
 Las reglas del proyecto mandan sobre el método de los agentes: cada agente lo dice en su sección de contexto.
+
+## Tablero (Backlog.md)
+
+- **Los comandos de `backlog` viven solo en `core:backlog`** (y la puesta en marcha, en `core:init-context`). Las demás piezas dicen qué se registra y la enlazan: así, cambiar de versión o de herramienta toca un sitio.
+- **Solo escribe el coordinador.** Un agente que produce algo para el tablero (criterios, evidencia, hallazgos, decisiones) lo devuelve en su entrega. Los workflows reciben la ruta de la tarea y la leen.
+- **`Done` es del usuario**: ninguna pieza cierra una tarea por su cuenta. Lo sostienen las instrucciones, los evals y que el CLI rechaza `Done` con criterios abiertos; saltárselo con `--force` pide permiso. No se pide permiso en cada `Done` porque el usuario ya lo ha dado al aceptar.
+- **Dos modos mientras dure la migración**: con la sección «Seguimiento (Backlog.md)» en `CLAUDE.md`, tablero; sin ella, `docs/`. Lo propio del modo `docs/` va en `core:memoria`, references/modo-docs.md, no repartido.
+- Un proyecto migra solo si el usuario lo decide.
+- Subir la versión probada de Backlog.md obliga a actualizar `core:backlog`, `core:init-context`, `plugins/core/scripts/backlog.mjs` y el README, y a pasar los evals `tablero-*`.
 
 ## Imposición
 
@@ -109,10 +119,10 @@ Los hooks que bloquean o modifican van en el `.claude/settings.json` de cada pro
 
 ## Hooks del banco (`plugins/<p>/hooks/`)
 
-Solo hooks **informativos** (decisión A10, que sustituye en parte a A3):
+Solo hooks **informativos** (`decision-10`, que sustituye en parte a `decision-3`):
 - Solo `SessionStart`, y solo en `core`. Muestran el estado (`systemMessage`) e inyectan las reglas de guía (`additionalContext`).
 - Nunca bloquean, piden permiso, escriben ficheros ni llaman a la red.
-- Cualquier error → salida vacía y código 0. Rápidos (<200 ms): solo leen `.claude/settings*.json`, `.claude/context/` y la carpeta de notas.
+- Cualquier error → salida vacía y código 0. Rápidos (<200 ms): solo leen `.claude/settings*.json`, `CLAUDE.md`, `.claude/context/`, la carpeta de notas y los ficheros del tablero. No llaman al CLI de Backlog.md: la 2.x convierte los datos de la 1.x en su primer uso.
 - Mensaje visible corto: completo al empezar, una línea al reanudar, nada tras compactar.
 - Lo que el coordinador debe saber aunque el plugin no esté instalado va además en la plantilla de `CLAUDE.md`: un hook de un plugin ausente no se ejecuta.
 

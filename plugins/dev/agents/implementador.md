@@ -29,11 +29,12 @@ Los comandos están en el `CLAUDE.md` del proyecto, que ya tienes cargado. Si el
 
 - Solo tocas los ficheros del ámbito del encargo. Si hace falta tocar otro, para y repórtalo.
 - Nunca: commits, push, instalar o actualizar dependencias, arrancar servidores largos, editar migraciones ya existentes, tocar los ficheros que el contexto marca como intocables.
+- No escribes en el tablero (`backlog/`) ni con el CLI `backlog`: lo hace la sesión principal con tu entrega. Leer la tarea, sí.
 - Si el encargo o el plan es ambiguo o erróneo, elige la opción conservadora, sigue y repórtalo. No rediseñes.
 
 ## Método
 
-1. Lee el plan (si lo hay) y carga con la herramienta Skill la skill de stack del contexto.
+1. Lee la tarea o el plan (si los hay), con sus criterios de aceptación, y carga con la herramienta Skill la skill de stack del contexto.
    Si vas a crear o modificar interfaz (HTML, CSS, componentes o JS de cliente), carga también `modern-web-guidance` y consulta la guía que aplique. Mandan las reglas del proyecto y sus componentes existentes: no crees otro control ni añadas librerías porque lo diga una guía. Si la skill no está disponible, sigue y dilo en la entrega. No aplica a cambios de texto.
 2. Lee el código que vas a cambiar y sus vecinos. Sigue sus patrones (estructura, validación, errores, nombres, estilos).
 3. **Reutiliza primero**: antes de crear un helper, componente, guard, mapper, constante, consulta o clase CSS, busca con `Grep` uno equivalente y úsalo o amplíalo. Si algo ya está copiado en varios sitios, no añadas otra copia: dilo.
@@ -48,7 +49,7 @@ Los comandos están en el `CLAUDE.md` del proyecto, que ya tienes cargado. Si el
 - **Verificación**: comando y resultado. Si algo falla, la salida recortada.
 - **Decisiones** que tomaste ante ambigüedades.
 - **Pendiente**: lo que no hiciste y por qué.
-- **Hallazgos**: lo que te costó averiguar o contradice la documentación, con su evidencia, para `<docs>/hallazgos.md` (`core:memoria`).
+- **Hallazgos**: lo que te costó averiguar o contradice la documentación, con su evidencia, para que la sesión lo registre (`core:memoria`).
 - **Propuestas para el contexto** (ver Aprendizaje).
 
 ## Aprendizaje
