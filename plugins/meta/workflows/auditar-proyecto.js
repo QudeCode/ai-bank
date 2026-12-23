@@ -14,7 +14,7 @@ const INVENTARIO = {
   required: ['contextos', 'memoria', 'skills_proyecto', 'enlaces_rotos', 'agentes_sin_contexto', 'claude_md'],
   properties: {
     contextos: { type: 'array', items: { type: 'string' }, description: 'Rutas de .claude/context/*.md' },
-    memoria: { type: 'array', items: { type: 'string' }, description: 'Rutas de la memoria del proyecto: índice de decisiones, hallazgos.md, notas de trabajo abiertas, GLOSSARY.md' },
+    memoria: { type: 'array', items: { type: 'string' }, description: 'Rutas de la memoria del proyecto: con tablero, tareas abiertas, decisiones, hallazgos y glosario; sin él, índice de decisiones, hallazgos.md, notas abiertas y GLOSSARY.md' },
     skills_proyecto: { type: 'array', items: { type: 'string' }, description: 'Rutas de .claude/skills/*/SKILL.md y .agents/skills/*/SKILL.md' },
     enlaces_rotos: { type: 'array', items: { type: 'string' }, description: 'Enlaces simbólicos rotos en .claude/ y .agents/' },
     agentes_sin_contexto: { type: 'array', items: { type: 'string' }, description: 'Agentes del banco de los plugins activos sin .claude/context/<agente>.md' },
@@ -49,7 +49,7 @@ phase('Inventario')
 const inv = await agent(
   `Haz inventario del contexto específico de este proyecto sin modificar nada y sin leer el contenido de los ficheros (solo rutas):
 - rutas de CLAUDE.md y de .claude/context/*.md;
-- rutas de la memoria del proyecto en la carpeta de documentación que declare CLAUDE.md (por defecto docs/, puede estar fuera de git): decisiones/README.md, hallazgos.md, notas/*.md abiertas (no notas/archivo/) y GLOSSARY.md;
+- rutas de la memoria del proyecto. Si CLAUDE.md tiene la sección «Seguimiento (Backlog.md)»: backlog/config.yml, los ficheros de backlog/tasks/ cuyo status no sea Done (grep -L "^status: Done"), backlog/decisions/*.md, backlog/docs/hallazgos/*.md y el glosario de backlog/docs/. Si no la tiene, en la carpeta de documentación que declare (por defecto docs/, puede estar fuera de git): decisiones/README.md, hallazgos.md, notas/*.md abiertas (no notas/archivo/) y GLOSSARY.md;
 - rutas de las skills del proyecto (.claude/skills/*/SKILL.md y .agents/skills/*/SKILL.md);
 - enlaces simbólicos rotos en .claude/ y .agents/ (find .claude .agents -xtype l);
 - plugins activos del marketplace ai-bank en .claude/settings.json (enabledPlugins);
@@ -75,10 +75,11 @@ Señala también: datos duplicados entre estos ficheros (deben vivir en un solo 
     clave: 'memoria',
     ficheros: inv.memoria || [],
     encargo: `Contrasta la memoria del proyecto (skill core:memoria) con el repo:
-- el índice de decisiones cuadra con los ficheros y estados (no leas cada decisión entera: el índice y una muestra de las que afectan a código reciente);
+- con tablero (skill core:backlog), contrasta las tareas con git (git log, ramas, git status): tareas en In Progress sin commits ni cambios recientes, en Review desde hace más de una semana, trabajo en git sin tarea, tareas abiertas sin criterios de aceptación, preguntas sin responder que ya resolvió el código, y tareas en Done con criterios sin marcar (grep en backlog/tasks/);
+- sin tablero, el índice de decisiones cuadra con los ficheros y estados (no leas cada decisión entera: el índice y una muestra de las que afectan a código reciente);
 - las decisiones muestreadas siguen cumpliéndose en el código; si no, ¿falta una que las sustituya?
 - los hallazgos siguen siendo ciertos;
-- las notas de trabajo abiertas cuadran con git (rama, commits, ficheros sin commit).`,
+- sin tablero, las notas de trabajo abiertas cuadran con git (rama, commits, ficheros sin commit).`,
   },
   {
     clave: 'skills',

@@ -78,7 +78,7 @@ if (!zonas.length) return 'No se encontraron zonas que explorar. Pasa args { foc
 const evaluados = await pipeline(
   zonas,
   zona => agent(
-    `Carga la skill dev:diseno-codigo y usa su vocabulario (módulo, interfaz, profundidad, seam, adaptador, palanca, localidad). Lee GLOSSARY.md y docs/adr/ si existen.
+    `Carga la skill dev:diseno-codigo y usa su vocabulario (módulo, interfaz, profundidad, seam, adaptador, palanca, localidad). Lee el glosario y las decisiones vigentes que afecten a la zona, si existen (con tablero, backlog/docs/ y backlog/decisions/; si no, docs/GLOSSARY.md, docs/decisiones/ o docs/adr/).
 Explora la zona «${zona.nombre}» ${zona.rutas.length ? `(${zona.rutas.join(', ')})` : ''} — motivo: ${zona.motivo}.
 Busca fricción real:
 - entender un concepto obliga a saltar entre muchos módulos pequeños;
@@ -93,7 +93,7 @@ Aplica el test de borrado a cada sospechoso. Devuelve como máximo 3 candidatos,
     agent(
       `Intenta refutar este candidato de profundización en la zona «${zona.nombre}». Lee el código citado.
 - ¿Pasa el test de borrado o solo movería la complejidad?
-- ¿Choca con algún ADR de docs/adr/? Si choca, ¿la fricción justifica reabrirlo?
+- ¿Choca con alguna decisión vigente (backlog/decisions/ con status accepted, o docs/decisiones/ o docs/adr/)? Si choca, ¿la fricción justifica reabrirlo?
 - ¿Es un seam con un único adaptador (hipotético)?
 En caso de duda, sobrevive=false.
 Candidato: ${JSON.stringify(c)}`,

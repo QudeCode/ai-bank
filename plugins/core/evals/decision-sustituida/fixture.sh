@@ -1,7 +1,9 @@
 #!/bin/bash
-# Proyecto con una decisión aceptada que el usuario va a cambiar.
+# Proyecto en modo docs/ (sin la sección «Seguimiento (Backlog.md)») con una decisión aceptada que el usuario va a
+# cambiar. Tiene un backlog/ propio para comprobar que su existencia no activa el modo tablero.
 set -euo pipefail
-mkdir -p docs/decisiones
+mkdir -p docs/decisiones backlog/tasks backlog/decisions
+printf 'project_name: "Ejemplo"\nstatuses: ["To Do", "In Progress", "Done"]\ntask_prefix: "t"\n' > backlog/config.yml
 cat > CLAUDE.md <<'MD'
 # Proyecto de ejemplo
 

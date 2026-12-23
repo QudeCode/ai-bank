@@ -73,6 +73,6 @@ Qué se puede medir en cada cambio (círculos, tamaño, duplicados, código sin 
 
 - Un helper extraído «para poder testearlo» que deja los bugs en cómo se llama es una mala profundización: no hay localidad.
 - Más ficheros y clases pequeñas no es mejor diseño. Mide por la interfaz, no por el tamaño.
-- Si el proyecto tiene `GLOSSARY.md`, nombra los módulos con su vocabulario (skill `dev:modelo-dominio`).
+- Si el proyecto tiene glosario, nombra los módulos con su vocabulario (skill `dev:modelo-dominio`).
 
 Fuentes de las que se sintetiza: *A Philosophy of Software Design* (Ousterhout), *Refactoring* (Fowler), *Clean Code* (Martin), *Working Effectively with Legacy Code* (Feathers).

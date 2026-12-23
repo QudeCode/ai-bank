@@ -17,10 +17,23 @@
     "stack-react@ai-bank": false
   },
   "permissions": {
-    "allow": [],
+    "allow": [
+      "Bash(backlog:*)",
+      "Bash(node \"*/scripts/backlog.mjs\" *)"
+    ],
+    "ask": [
+      "Bash(backlog cleanup:*)",
+      "Bash(backlog * delete *)",
+      "Bash(backlog * --force*)",
+      "Bash(node \"*/scripts/backlog.mjs\" * --force*)",
+      "Bash(node \"*/scripts/backlog.mjs\" * delete *)"
+    ],
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./.env.*)",
+      "Edit(./backlog/tasks/**)",
+      "Edit(./backlog/decisions/**)",
+      "Edit(./backlog/milestones/**)"
     ]
   }
 }
