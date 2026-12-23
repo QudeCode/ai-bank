@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:37Z'
-updated_date: '2026-12-23T10:59:14Z'
+updated_date: '2026-12-23T11:57:19Z'
 field_updated_at:
-  content: '2026-12-23T10:59:14.396Z'
+  content: '2026-12-23T11:57:19.699Z'
 labels: []
 dependencies: []
 decisions:
@@ -31,7 +31,8 @@ Los proyectos acaban con código en español porque el banco ni fija un idioma n
 - [ ] #2 Cuando el usuario acepta los valores por defecto, entonces el CLAUDE.md queda con la sección Preferencias (ai-bank) completa
 - [ ] #3 Cuando el proyecto ya tiene reglas propias, entonces se respetan y los cambios se enseñan antes de escribir
 - [ ] #4 Cuando el idioma del código es inglés y se pide algo en español, entonces archivos e identificadores salen en inglés
-- [ ] #5 Cuando falta la sección, entonces el hook de inicio lo sugiere en una línea y no bloquea
+- [ ] #5 Cuando faltan las preferencias, entonces se preguntan con el primer mensaje del usuario antes de atender la petición, y se puede dejar para otro momento
+- [ ] #6 Cuando el proyecto ya tiene código, entonces la configuración recomendada sale de cómo está hecho y explica el motivo
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -40,4 +41,6 @@ Los proyectos acaban con código en español porque el banco ni fija un idioma n
 Plan aprobado por el usuario el 2026-12-23.
 
 Hecho en feat/preferencias: skill, plantilla, init-context, hook, idioma en agentes y tablero, rigor, evals y documentación. Comprobado: comprobar.mjs con versiones, claude plugin validate en el marketplace y los 5 plugins, migrador, y el hook en 4 situaciones por 3 orígenes (JSON válido, código 0). El comprobador falla si la skill y la plantilla dejan de coincidir. Pendiente: ejecutar los evals (consumen tokens, esperan al usuario) y revisión independiente.
+
+Cambio pedido por el usuario el 2026-12-23: la encuesta pasa de sugerencia a primer paso y recomienda según el código. Comprobado: hook en 10 situaciones (también CRLF y plantilla sin elegir) y comprobar.mjs. Eval nuevo preferencias-recomendacion, sin ejecutar.
 <!-- SECTION:NOTES:END -->

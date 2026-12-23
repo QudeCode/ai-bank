@@ -1,4 +1,5 @@
 ---
+updated_date: '2026-12-23T11:57:19Z'
 id: decision-19
 title: >-
   Las preferencias de trabajo se preguntan y viven en el CLAUDE.md de cada
@@ -15,13 +16,13 @@ El banco no fijaba idioma ni política de commits, y cada proyecto acababa con l
 ## Decision
 
 <!-- SECTION:DECISION:BEGIN -->
-La skill core:preferencias pregunta por idiomas, commits y ramas, autonomía y rigor. Lo elegido va en la sección «Preferencias (ai-bank)» del CLAUDE.md. Por defecto, código, commits y backlog/ en inglés.
+La skill core:preferencias pregunta por idiomas, commits y ramas, autonomía y rigor. Lo elegido va en la sección «Preferencias (ai-bank)» del CLAUDE.md. Si falta, se pregunta con el primer mensaje del usuario, antes de atender la petición. En un proyecto nuevo se propone código, commits y backlog/ en inglés; con código escrito, se recomienda según cómo está hecho, con el motivo.
 <!-- SECTION:DECISION:END -->
 
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-Los proyectos existentes conservan sus reglas hasta que el usuario lance la skill. El propio banco sigue en español.
+Los proyectos existentes reciben la encuesta al actualizar y conservan sus reglas hasta contestar. Una sesión sin nadie que conteste no se para. El propio banco sigue en español.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives
