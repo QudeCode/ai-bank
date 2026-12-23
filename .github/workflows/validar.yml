@@ -28,6 +28,8 @@ jobs:
       - name: Hook de inicio arranca sin errores
         run: |
           echo '{"source":"startup"}' | CLAUDE_PROJECT_DIR="$PWD/plugins/core/templates/project" node plugins/core/hooks/inicio.mjs | node -e 'JSON.parse(require("fs").readFileSync(0,"utf8")).hookSpecificOutput.additionalContext || process.exit(1)'
+      - name: Migrador a Backlog.md
+        run: node scripts/probar-migrador.mjs
       - name: Instalar Claude Code
         run: npm install -g @anthropic-ai/claude-code
       - name: claude plugin validate
