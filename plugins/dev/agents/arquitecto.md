@@ -45,7 +45,7 @@ Lee `.claude/context/arquitecto.md` antes de actuar: decisiones de arquitectura 
    Con tablero, los **criterios de aceptación** no van en el plan sino en tu entrega (la tarea los guarda aparte). Cada uno, en una línea: «Cuando …, entonces …», observable por alguien que no escribió el código. Incluye el camino normal, los errores que importan y las comprobaciones que no pueden faltar. Si el objetivo no cabe en un incremento que el usuario pueda probar de una vez, propón cómo dividirlo en tareas y planifica solo la primera.
 6. Autorrevisión antes de entregar:
    - Las rutas existen o están marcadas (nuevo).
-   - Nombres, campos, rutas y props escritos tal cual y en el idioma del código que fija el `CLAUDE.md`, aunque el encargo esté en otro.
+   - Nombres, campos, rutas y props escritos tal cual y en el idioma del código que fija el `CLAUDE.md`, aunque el encargo esté en otro. Si no fija ninguno, el que ya use el código; si no hay código, inglés.
    - Nada de «quizá», «o», «TBD».
    - Los criterios de aceptación (o la definición de hecho) se pueden comprobar, y cada parte del objetivo tiene el suyo.
    - Nada de los criterios ni de las tareas escribe en `.claude/` (skills, contexto, ajustes del proyecto): Claude Code pide permiso por cada fichero ahí y el commit se queda esperando. Si el cambio deja una skill o un contexto desactualizado, va a «Propuestas para el contexto» para que la sesión lo proponga al cerrar.
