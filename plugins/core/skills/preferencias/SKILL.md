@@ -41,17 +41,19 @@ Mira cómo está hecho de verdad, no solo lo que dice el `CLAUDE.md`. Solo lectu
 | Tamaño de los commits (`git log -20 --shortstat --format=%h`) | Si son enormes, dilo. Es un problema que corregir, no una costumbre que copiar |
 
 - **Cada recomendación lleva su motivo**, con algo comprobable: «Código: español. Los 14 módulos y las 22 tablas están en español». Cuenta de verdad; si es una muestra, dilo.
-- Si el código y el `CLAUDE.md` **no coinciden**, enseña los dos y pregunta cuál vale.
-- Si recomiendas un idioma distinto del inglés para el código, ofrece siempre **pasar a inglés** como segunda opción, con su coste: lo nuevo en inglés, mezcla hasta migrar y una tarea aparte para la migración.
+- Si el código y el `CLAUDE.md` **no coinciden**, enseña los dos y pregunta cuál vale. No recomiendes llevar a otro idioma lo que su regla pide en inglés: que no se cumpla no es motivo para ampliar la excepción.
+- Si recomiendas un idioma distinto del inglés para el código, ofrece siempre **pasar a inglés** en una pregunta propia (paso 3), nunca escondido en «personalizar», con su coste: lo nuevo en inglés, mezcla hasta migrar y una tarea aparte para la migración.
 - Autonomía y rigor no se deducen del código: el valor actual del `CLAUDE.md` o, si no hay, el de por defecto.
 
 ## Pasos
 
 1. **Lee lo que hay**: el `CLAUDE.md` y las señales de la sección anterior. Una regla escrita por el proyecto es su valor actual, aunque esté en otra sección («Git», «Idioma»). La sección recién copiada de la plantilla **no cuenta como elegida**: se nota porque conserva la marca `<!-- SIN ELEGIR … -->`. Mientras la tenga, sus líneas no autorizan nada: los commits, solo con aprobación.
 2. **Si piden un cambio concreto** (`$ARGUMENTS` o el mensaje) y la sección **ya está elegida**, propón solo ese, enseña el diff y escríbelo cuando lo apruebe. Si no está elegida, ese cambio es una respuesta ya dada: haz la encuesta completa con ella puesta. Escribir solo una línea daría la sección por elegida.
-3. **Enseña la tabla** (línea, valor actual, recomendado y motivo; señala las que cambiarían) y el diff del `CLAUDE.md` que saldría de aceptarla. Pregunta con `AskUserQuestion` si acepta lo recomendado, conserva lo actual, personaliza o lo deja para otro momento. Si solo hay valores por defecto, bastan aceptar, personalizar y dejarlo. Si hay interfaz y no se sabe su idioma, pregúntalo en la misma llamada.
+3. **Enseña la tabla** (línea, valor actual, recomendado y motivo) solo con las líneas que cambian o se añaden, con motivos de una frase corta: se lee en un terminal. Las que siguen igual, juntas en una línea debajo. Después, el diff del `CLAUDE.md` que saldría de aceptarla. Pregunta con `AskUserQuestion` si acepta lo recomendado, conserva lo actual, personaliza o lo deja para otro momento. Si solo hay valores por defecto, bastan aceptar, personalizar y dejarlo. En la misma llamada, como preguntas aparte:
+   - si el código no está en inglés: «¿En qué idioma escribo el código nuevo?», con el actual y el inglés como opciones, cada una con su consecuencia;
+   - si hay interfaz y no se sabe su idioma: cuál es.
 4. **Si personaliza**, pregunta por bloques con `AskUserQuestion`: como mucho cuatro preguntas por llamada, el valor recomendado primero y marcado «(Recomendado)», y cada opción con su consecuencia en una línea. No repitas lo ya contestado.
-5. **Escribe la sección**, sin la marca `SIN ELEGIR`. Aceptar lo recomendado aprueba el diff que ya vio; si personalizó o conserva lo actual, enseña antes el diff nuevo y espera su aprobación. Si te ha llamado `core:init-context`, no escribas: pasa el resultado a su borrador.
+5. **Escribe la sección**, sin la marca `SIN ELEGIR`. Aceptar lo recomendado aprueba el diff que ya vio; si eligió otro idioma para el código, personalizó o conserva lo actual, enseña antes el diff nuevo y espera su aprobación. Si te ha llamado `core:init-context`, no escribas: pasa el resultado a su borrador.
 6. **Cierra** en dos o tres líneas: qué queda elegido y que se cambia cuando quiera con `/core:preferencias`. Propón guardar el `CLAUDE.md` en un commit propio, según la política elegida: hasta que llegue a la rama principal, otras ramas y otras personas volverán a ver la encuesta. Si el usuario había pedido otra cosa, retómala ahora.
 
 Conservar lo actual también se escribe en la sección: así no se vuelve a preguntar. Si lo deja para otro momento, no escribas nada; se le preguntará en la próxima sesión.
