@@ -36,7 +36,7 @@ Mira cómo está hecho de verdad, no solo lo que dice el `CLAUDE.md`. Solo lectu
 |---|---|
 | Nombres de carpetas y archivos (`git ls-files`), identificadores, rutas, tablas y columnas, comentarios | Un idioma claro: ese. Dominio en uno y lo técnico en otro, de forma constante: esa mezcla. Sin patrón o con muy poco código: inglés para lo nuevo |
 | Mensajes de los últimos commits (`git log --oneline -40`) | El idioma que predomine |
-| Títulos del tablero, `docs/` y textos de la interfaz | El idioma que predomine en cada uno |
+| Títulos del tablero, `docs/` y textos de la interfaz | El idioma que predomine en cada uno. Sin tablero ni `docs/`, el del `README` o el `CLAUDE.md` |
 | Fusiones y firmas (`git log --merges --oneline -10`, `git log -40 --format=%b`) | Lo que ya se haga, si es un patrón claro. Trabajar directamente en la rama principal no lo es: recomienda rama por tarea. Que falte la firma de Claude no significa que esté prohibida |
 | Tamaño de los commits (`git log -20 --shortstat --format=%h`) | Si son enormes, dilo. Es un problema que corregir, no una costumbre que copiar |
 
