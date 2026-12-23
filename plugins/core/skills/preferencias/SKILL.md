@@ -1,6 +1,6 @@
 ---
 name: preferencias
-description: Pregunta al usuario cómo quiere trabajar en un proyecto — idiomas (código, commits, backlog, interfaz), commits y ramas, autonomía y rigor de revisión — y lo guarda en la sección «Preferencias (ai-bank)» de su CLAUDE.md. Úsala al adoptar el banco (la llama core:init-context) y cuando el usuario quiera ver o cambiar una de esas preferencias («los commits en español», «no me preguntes en cada commit», «gasta menos en revisiones»). No hace falta para aplicarlas en el trabajo diario: ya están en el CLAUDE.md.
+description: Analiza el código y el historial de un proyecto, recomienda una configuración y pregunta al usuario cómo quiere trabajar — idiomas (código, commits, backlog, interfaz), commits y ramas, autonomía y rigor de revisión — y lo guarda en la sección «Preferencias (ai-bank)» de su CLAUDE.md. Úsala antes de cualquier otra cosa si el proyecto no tiene esa sección (lo avisa el hook de inicio), al adoptar el banco (la llama core:init-context) y cuando el usuario quiera ver o cambiar una de esas preferencias («los commits en español», «no me preguntes en cada commit», «gasta menos en revisiones»). No hace falta para aplicarlas en el trabajo diario: ya están en el CLAUDE.md.
 argument-hint: "[qué cambiar]"
 ---
 
@@ -10,7 +10,7 @@ El usuario decide cómo se trabaja en cada proyecto. Lo que elige vive **solo** 
 
 ## Qué se pregunta
 
-Fuente única de las preguntas y sus valores por defecto. El formato de la sección es el de `${CLAUDE_PLUGIN_ROOT}/templates/project/CLAUDE.md`: mismas líneas, con el valor elegido.
+Fuente única de las preguntas y sus valores por defecto, que valen para un proyecto nuevo; con código escrito, manda la recomendación de abajo. El formato de la sección es el de `${CLAUDE_PLUGIN_ROOT}/templates/project/CLAUDE.md`: mismas líneas, con el valor elegido.
 
 | Bloque | Línea de la sección | Por defecto | Otras opciones |
 |---|---|---|---|
@@ -28,14 +28,33 @@ Fuente única de las preguntas y sus valores por defecto. El formato de la secci
 
 El idioma de las respuestas no se pregunta: contestas en el que te escribe el usuario.
 
+## Qué se recomienda si ya hay código
+
+Mira cómo está hecho de verdad, no solo lo que dice el `CLAUDE.md`. Solo lectura, sin ficheros generados, dependencias ni `.env*`. En un repo grande, una muestra de cada módulo o un agente de exploración.
+
+| Qué mirar | Qué recomendar |
+|---|---|
+| Nombres de carpetas y archivos (`git ls-files`), identificadores, rutas, tablas y columnas, comentarios | Un idioma claro: ese. Dominio en uno y lo técnico en otro, de forma constante: esa mezcla. Sin patrón o con muy poco código: inglés para lo nuevo |
+| Mensajes de los últimos commits (`git log --oneline -40`) | El idioma que predomine |
+| Títulos del tablero, `docs/` y textos de la interfaz | El idioma que predomine en cada uno |
+| Fusiones y firmas (`git log --merges --oneline -10`, `git log -40 --format=%b`) | Lo que ya se haga, si hay un patrón |
+| Tamaño de los commits (`git log -20 --shortstat --format=%h`) | Si son enormes, dilo. Es un problema que corregir, no una costumbre que copiar |
+
+- **Cada recomendación lleva su motivo**, con algo comprobable: «Código: español. Los 14 módulos y las 22 tablas están en español». Cuenta de verdad; si es una muestra, dilo.
+- Si el código y el `CLAUDE.md` **no coinciden**, enseña los dos y pregunta cuál vale.
+- Si recomiendas un idioma distinto del inglés para el código, ofrece siempre **pasar a inglés** como segunda opción, con su coste: lo nuevo en inglés, mezcla hasta migrar y una tarea aparte para la migración.
+- Autonomía y rigor no se deducen del código: el valor actual del `CLAUDE.md` o, si no hay, el de por defecto.
+
 ## Pasos
 
-1. **Lee lo que hay**: `CLAUDE.md`, `git log --oneline -20` y, por encima, los nombres del código. Una regla escrita por el proyecto es su valor actual, aunque esté en otra sección («Git», «Idioma»). La sección recién copiada de la plantilla **no cuenta como elegida**: se nota porque **Interfaz** sigue `PENDIENTE`.
+1. **Lee lo que hay**: el `CLAUDE.md` y las señales de la sección anterior. Una regla escrita por el proyecto es su valor actual, aunque esté en otra sección («Git», «Idioma»). La sección recién copiada de la plantilla **no cuenta como elegida**: se nota porque **Interfaz** sigue `PENDIENTE`.
 2. **Si `$ARGUMENTS` o el usuario piden un cambio concreto**, propón solo ese y ve al paso 5.
-3. **Enseña la tabla** de valores: los actuales del proyecto y, en lo que no diga nada, los de por defecto. Pregunta con `AskUserQuestion` si los acepta o los personaliza. Si hay interfaz y no se sabe su idioma, pregúntalo en la misma llamada.
-4. **Si personaliza**, pregunta por bloques con `AskUserQuestion`: como mucho cuatro preguntas por llamada, el valor propuesto primero y marcado «(Recomendado)», y cada opción con su consecuencia en una línea. No repitas lo ya contestado.
+3. **Enseña la tabla**: línea, valor actual, recomendado y motivo. Señala las que cambiarían. Pregunta con `AskUserQuestion` si acepta lo recomendado, conserva lo actual, personaliza o lo deja para otro momento. Si solo hay valores por defecto, bastan aceptar, personalizar y dejarlo. Si hay interfaz y no se sabe su idioma, pregúntalo en la misma llamada.
+4. **Si personaliza**, pregunta por bloques con `AskUserQuestion`: como mucho cuatro preguntas por llamada, el valor recomendado primero y marcado «(Recomendado)», y cada opción con su consecuencia en una línea. No repitas lo ya contestado.
 5. **Enseña el diff** del `CLAUDE.md` y escríbelo cuando lo apruebe. Si te ha llamado `core:init-context`, no escribas: pasa el resultado a su borrador.
-6. **Cierra** en dos o tres líneas: qué queda elegido y que se cambia cuando quiera con `/core:preferencias`.
+6. **Cierra** en dos o tres líneas: qué queda elegido y que se cambia cuando quiera con `/core:preferencias`. Si el usuario había pedido otra cosa, retómala ahora.
+
+Conservar lo actual también se escribe en la sección: así no se vuelve a preguntar. Si lo deja para otro momento, no escribas nada; se le preguntará en la próxima sesión.
 
 Sin usuario que conteste (sesión autónoma o sin `AskUserQuestion`): enseña la tabla y las preguntas en tu mensaje final. No des por elegido un valor por defecto ni escribas nada.
 
