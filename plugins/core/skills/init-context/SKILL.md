@@ -11,7 +11,7 @@ Los agentes del banco son comunes y no se editan en el proyecto. Lo específico 
 
 | Qué | Dónde |
 |---|---|
-| Comandos, reglas duras, git y autoría, idioma, seguimiento y documentación | `CLAUDE.md`, corto (<200 líneas) |
+| Comandos, reglas duras, preferencias de trabajo, seguimiento y documentación | `CLAUDE.md`, corto (<200 líneas) |
 | Lo que solo necesita un rol | `.claude/context/<agente>.md` |
 | Tareas con su plan, decisiones, hallazgos, glosario, documentos | El tablero (`backlog/`, skill `core:backlog`) |
 | Conocimiento extenso que se consulta a veces | Skills del proyecto en `.claude/skills/` |
@@ -31,6 +31,8 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 
    Si no hay nada configurado, pregunta.
 2. **Estado actual.** Lee `CLAUDE.md`, `.claude/` (context, skills, agents, settings) y la documentación existente. **Nunca sobrescribas**: lo que ya existe se actualiza con un diff propuesto.
+
+   **Preferencias.** Con ese estado leído y antes de seguir, carga la skill `core:preferencias` y pregunta al usuario cómo quiere trabajar (idiomas, commits y ramas, autonomía, rigor). Va aquí porque el tablero y sus primeros documentos nacen en el idioma elegido. El resultado entra en el borrador del paso 10. Si `$ARGUMENTS` nombra agentes y la sección «Preferencias (ai-bank)» ya existe, sáltatelo. Si no hay quien conteste, no te pares: sigue con el borrador, con los valores marcados como propuestos y sus preguntas.
 3. **Documentación y memoria.**
    - **Proyecto sin documentación de trabajo previa**: tablero de Backlog.md, que es el modo por defecto.
      1. `backlog --version` debe ser 2.x. Si falta o es 1.x, dilo y propone `npm i -g backlog.md@2.0.5`: es global, y la 2.x convierte los datos de los demás proyectos con 1.x en su primer uso.
@@ -46,7 +48,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
    - `README*`, manifiestos y scripts;
    - CI y config de lint, formato y tests;
    - `git log --oneline -40` y la rama principal;
-   - las convenciones de commit (formato y política de autoría);
+   - las convenciones de commit que ya se siguen, para proponerlas en las preferencias;
    - dónde están las piezas reutilizables.
 5. **Reglas que mandan sobre el banco.** Busca en `CLAUDE.md` reglas que contradigan el método por defecto de los agentes (p. ej. «sin tests», «sin atribución de IA», un idioma, una plataforma fuera de alcance). Reflejalas en los contextos de los agentes afectados (implementador, revisor-codigo, revisor-plan, verificador) para que no las incumplan.
 6. **Skills duplicadas.** Si `.claude/skills/` (o `.agents/skills/`) contiene skills que cubren lo mismo que el banco (diseño de código, refactor, clean code, glosario y ADR, mejora de arquitectura), propone quitarlas a favor de los equivalentes del banco:
@@ -71,6 +73,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
    Si hay un `.claude/settings.local.json` que contradice las reglas duras del `CLAUDE.md`, señálalo.
 10. **Enseña el borrador** antes de escribir:
    - una tabla por fichero, nuevo o diff;
+   - la sección «Preferencias (ai-bank)» con lo elegido;
    - las migraciones de documentación propuestas;
    - las skills que propones quitar;
    - las preguntas, numeradas;
