@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:37Z'
-updated_date: '2026-12-23T11:57:19Z'
+updated_date: '2026-12-23T12:09:47Z'
 field_updated_at:
-  content: '2026-12-23T11:57:19.699Z'
+  content: '2026-12-23T12:09:47.532Z'
 labels: []
 dependencies: []
 decisions:
@@ -43,4 +43,6 @@ Plan aprobado por el usuario el 2026-12-23.
 Hecho en feat/preferencias: skill, plantilla, init-context, hook, idioma en agentes y tablero, rigor, evals y documentación. Comprobado: comprobar.mjs con versiones, claude plugin validate en el marketplace y los 5 plugins, migrador, y el hook en 4 situaciones por 3 orígenes (JSON válido, código 0). El comprobador falla si la skill y la plantilla dejan de coincidir. Pendiente: ejecutar los evals (consumen tokens, esperan al usuario) y revisión independiente.
 
 Cambio pedido por el usuario el 2026-12-23: la encuesta pasa de sugerencia a primer paso y recomienda según el código. Comprobado: hook en 10 situaciones (también CRLF y plantilla sin elegir) y comprobar.mjs. Eval nuevo preferencias-recomendacion, sin ejecutar.
+
+Primera ronda de evals: 5 de 5 correctos (preferencias x3, codigo-en-ingles, init-context-settings), a mano con claude -p. La revisión independiente encontró 3 fallos que bloqueaban y varios menores; corregidos los de esta tarea y pasados a T-8 los del flujo de commits. Pendiente: segunda ronda de evals sobre lo corregido.
 <!-- SECTION:NOTES:END -->

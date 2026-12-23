@@ -4,6 +4,9 @@ title: Un commit por paso y aprobación al fusionar
 status: To Do
 assignee: []
 created_date: '2026-12-23T10:53:39Z'
+updated_date: '2026-12-23T12:09:47Z'
+field_updated_at:
+  content: '2026-12-23T12:09:47.056Z'
 labels: []
 dependencies:
   - T-7
@@ -26,4 +29,6 @@ Los commits salen enormes porque el flujo los deja para el final. El usuario qui
 - [ ] #2 Cuando varios subagentes trabajan en paralelo, entonces cada entrega queda en commits separados
 - [ ] #3 Cuando la tarea llega a Review, entonces nada se fusiona hasta que el usuario la acepta
 - [ ] #4 Cuando el proyecto pide aprobar cada commit, entonces se pregunta en cada paso
+- [ ] #5 Cuando se empieza a implementar en la rama principal, entonces se crea antes la rama de la tarea
+- [ ] #6 Cuando se lee el flujo en el README, el hook, las skills o el documento de arquitectura, entonces todos dicen commits por paso y aprobación al fusionar
 <!-- AC:END -->
