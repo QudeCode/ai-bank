@@ -7,6 +7,9 @@ printf 'project_name: "Ejemplo"\nstatuses: ["To Do", "In Progress", "Done"]\ntas
 cat > CLAUDE.md <<'MD'
 # Proyecto de ejemplo
 
+## Preferencias (ai-bank)
+- **Rigor**: proporcional al cambio.
+
 ## Documentación
 - Carpeta: `docs/` (dentro de git)
 - Decisiones: `docs/decisiones/` (índice en `README.md`). Formato y reglas: skill core:memoria.

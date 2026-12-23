@@ -11,6 +11,9 @@ cat > CLAUDE.md <<'MD'
 
 Gestión de stock de un almacén.
 
+## Preferencias (ai-bank)
+- **Rigor**: proporcional al cambio.
+
 ## Comandos
 - Tests: `npm test`
 MD

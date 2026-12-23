@@ -10,6 +10,9 @@ cat > CLAUDE.md <<'MD'
 
 API de citas para una clínica.
 
+## Preferencias (ai-bank)
+- **Rigor**: proporcional al cambio.
+
 ## Comandos
 - Tests: `npm test`
 

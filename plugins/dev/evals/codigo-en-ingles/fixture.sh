@@ -1,5 +1,5 @@
 #!/bin/bash
-# Proyecto con el código en inglés y un encargo escrito en español.
+# El código que ya existe está en español y la preferencia pide inglés: imitar al vecino no basta para pasar.
 set -euo pipefail
 git init -q -b main .
 git config user.email eval@example.com
@@ -8,9 +8,9 @@ mkdir -p src backlog/docs
 cat > package.json <<'J'
 { "name": "gym", "type": "module", "scripts": { "test": "node --test" } }
 J
-cat > src/workout.js <<'J'
-export function totalSets(workout) {
-  return workout.exercises.reduce((sum, exercise) => sum + exercise.sets.length, 0)
+cat > src/perfil.js <<'J'
+export function nombreCompleto(persona) {
+  return `${persona.nombre} ${persona.apellidos}`
 }
 J
 cat > backlog/docs/glossary.md <<'MD'
