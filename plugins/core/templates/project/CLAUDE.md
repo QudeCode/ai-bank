@@ -26,7 +26,7 @@ Borra estos comentarios y las secciones que no apliquen.
 - No leer `.env*` (ya está en permissions.deny).
 
 ## Preferencias (ai-bank)
-<!-- Las elige el usuario con /core:preferencias; aquí van los valores por defecto. No cambies el título ni los nombres de las líneas. -->
+<!-- SIN ELEGIR: son los valores por defecto. Los elige el usuario con /core:preferencias, que quita esta marca. No cambies el título ni los nombres de las líneas. -->
 - **Código**: inglés (identificadores, comentarios, archivos, carpetas, rutas, tablas y columnas).
 - **Mensajes de commit**: inglés, con Conventional Commits.
 - **Backlog y documentación**: inglés, títulos y contenido.
