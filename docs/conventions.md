@@ -91,13 +91,20 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 
 - Es la fuente única de las plantillas y vive dentro de `core`, que es lo que se instala: `init-context` la lee en `${CLAUDE_PLUGIN_ROOT}/templates/project`. Sin enlaces simbólicos: git en Windows los guarda como ficheros de texto y la plantilla desaparece.
 - Las secciones van vacías, con un comentario breve de qué poner, y terminan con **Gotchas**.
-- `CLAUDE.md` del proyecto: corto (<200 líneas). Lleva los comandos, las reglas duras, las reglas sin excepción (candidatas a hook), git e idioma.
+- `CLAUDE.md` del proyecto: corto (<200 líneas). Lleva los comandos, las reglas duras, las reglas sin excepción (candidatas a hook) y las preferencias de trabajo.
 
 ## Memoria del proyecto
 
 Los agentes y skills del banco no inventan sitios para documentar: usan las capas de `core:memoria` (tarea, decisiones, hallazgos, glosario, documentos). Toda pieza que tome decisiones las contrasta con las vigentes, y toda pieza que descubra algo verificado lo propone como hallazgo.
 
 Las reglas del proyecto mandan sobre el método de los agentes: cada agente lo dice en su sección de contexto.
+
+## Preferencias del usuario
+
+- **Lo que depende del gusto o del proyecto se pregunta, no se supone** (`decision-19`): idiomas, commits y ramas, autonomía y rigor. Las preguntas y los valores por defecto viven en `core:preferencias`; el formato, en la plantilla de `CLAUDE.md`; lo elegido, solo en el `CLAUDE.md` del proyecto.
+- Las demás piezas **remiten** a la línea de «Preferencias (ai-bank)» y dicen qué hacer si falta. No repiten el valor por defecto.
+- Los nombres de las líneas son los mismos en la skill y en la plantilla: lo comprueba `scripts/comprobar.mjs`.
+- Una preferencia nueva solo si cambia lo que hacen los agentes y no tiene una respuesta válida para todos.
 
 ## Tablero (Backlog.md)
 
@@ -135,4 +142,4 @@ Solo hooks **informativos** (`decision-10`, que sustituye en parte a `decision-3
 
 ## Idioma
 
-Instrucciones en español, concisas y directas. Nombres de componentes en español y kebab-case, sin tildes.
+El del banco, no el de los proyectos. Instrucciones en español, concisas y directas. Nombres de componentes en español y kebab-case, sin tildes.

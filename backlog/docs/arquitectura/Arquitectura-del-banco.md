@@ -23,7 +23,7 @@ flowchart LR
 
 | Plugin | Agentes | Skills | Workflows |
 |---|---|---|---|
-| `core` | — | `orquestacion`, `backlog`, `memoria`, `init-context`, `retomar`, `traspaso`, `retro`, `promocionar` | — |
+| `core` | — | `orquestacion`, `backlog`, `memoria`, `init-context`, `preferencias`, `retomar`, `traspaso`, `retro`, `promocionar` | — |
 | `dev` | `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo`, `revisor-ux` | `diseno-codigo`, `modelo-dominio` | `revisar-plan`, `revisar-cambios`, `mejorar-arquitectura` |
 | `meta` | `arquitecto-agentes`, `guardian`, `investigador` | — | `auditar-proyecto` |
 | `stack-nestjs` | — | `nestjs-backend`, `prisma-datos`, `typeorm-datos` | — |

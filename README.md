@@ -81,8 +81,21 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
    ```
 
    Si el marketplace no aparece, añádelo a mano: `/plugin marketplace add QudeCode/ai-bank`. Para un repo privado necesitas credenciales de git ya guardadas (`gh auth login && gh auth setup-git`). Sin clave SSH de GitHub, exporta `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
-5. Rellena el contexto: `/core:init-context`. Analiza el repo, crea el tablero, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir. Si el proyecto ya tiene decisiones o planes en `docs/`, te propone migrarlos y no cambia nada sin preguntar: en ese caso, quita del `CLAUDE.md` copiado la sección «Seguimiento (Backlog.md)» hasta que lo decidas.
+5. Rellena el contexto: `/core:init-context`. Te pregunta cómo quieres trabajar (abajo, «Elegir cómo se trabaja»), analiza el repo, crea el tablero, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir. Si el proyecto ya tiene decisiones o planes en `docs/`, te propone migrarlos y no cambia nada sin preguntar: en ese caso, quita del `CLAUDE.md` copiado la sección «Seguimiento (Backlog.md)» hasta que lo decidas.
 6. Haz commit de `CLAUDE.md`, `backlog/` y `.claude/` (`settings.json` y `context/`).
+
+### Elegir cómo se trabaja
+
+`/core:preferencias` te pregunta y lo guarda en la sección «Preferencias (ai-bank)» del `CLAUDE.md`. Puedes aceptar los valores por defecto de una vez y cambiarlos cuando quieras.
+
+| Bloque | Por defecto |
+|---|---|
+| Idiomas | Código, archivos, commits y `backlog/` en inglés. El de la interfaz se pregunta |
+| Commits y ramas | Commits sin preguntar en la rama de la tarea; tú apruebas la fusión, sin squash |
+| Autonomía | Las dudas quedan en la tarea y se sigue con otra aprobada. Push, fusión, borrar datos y desplegar piden permiso |
+| Rigor de revisión | Proporcional al cambio. Alternativas: ahorro o estricto |
+
+Un proyecto que ya usa el banco conserva sus reglas hasta que la ejecutes. Cambiar el idioma no traduce el código ya escrito.
 
 ### Migrar un proyecto con `docs/`
 

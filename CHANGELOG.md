@@ -3,6 +3,26 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-23 · Preferencias por proyecto
+
+### core 0.7.0
+- **Skill nueva `core:preferencias`**: pregunta cómo quieres trabajar (idiomas, commits y ramas, autonomía y rigor de
+  revisión) y lo guarda en la sección «Preferencias (ai-bank)» del `CLAUDE.md`. `init-context` la usa antes de crear
+  el tablero.
+- Valores por defecto: código, commits y `backlog/` en inglés; commits sin preguntar en la rama de la tarea; la fusión
+  la apruebas tú.
+- Plantilla: esa sección sustituye a «Git» e «Idioma».
+- `orquestacion`: rigor proporcional, ahorro o estricto. Lo que exige `completo` no se rebaja nunca.
+- `backlog`: títulos y contenido en el idioma elegido.
+- Hook de inicio: si faltan las preferencias, lo sugiere en una línea.
+
+### dev 0.9.0
+- `arquitecto`, `implementador` y `revisor-codigo` aplican el idioma del código, aunque la petición esté en otro.
+- `modelo-dominio`: el glosario recoge el nombre de cada concepto en el código.
+
+**Para los proyectos existentes: nada cambia** hasta que ejecutes `/core:preferencias`. Mandan las reglas de su
+`CLAUDE.md`, y el código ya escrito no se traduce.
+
 ## 2026-12-23 · Ajustes tras la primera migración
 
 ### core 0.6.1
