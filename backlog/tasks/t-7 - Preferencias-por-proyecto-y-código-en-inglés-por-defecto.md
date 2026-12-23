@@ -5,9 +5,9 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:37Z'
-updated_date: '2026-12-23T10:54:15Z'
+updated_date: '2026-12-23T10:59:14Z'
 field_updated_at:
-  content: '2026-12-23T10:54:15.726Z'
+  content: '2026-12-23T10:59:14.396Z'
 labels: []
 dependencies: []
 decisions:
@@ -38,4 +38,6 @@ Los proyectos acaban con código en español porque el banco ni fija un idioma n
 
 <!-- SECTION:NOTES:BEGIN -->
 Plan aprobado por el usuario el 2026-12-23.
+
+Hecho en feat/preferencias: skill, plantilla, init-context, hook, idioma en agentes y tablero, rigor, evals y documentación. Comprobado: comprobar.mjs con versiones, claude plugin validate en el marketplace y los 5 plugins, migrador, y el hook en 4 situaciones por 3 orígenes (JSON válido, código 0). El comprobador falla si la skill y la plantilla dejan de coincidir. Pendiente: ejecutar los evals (consumen tokens, esperan al usuario) y revisión independiente.
 <!-- SECTION:NOTES:END -->
