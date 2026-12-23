@@ -3,6 +3,16 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-23 · Ajustes tras la primera migración
+
+### core 0.6.1
+- Hook de inicio: la regla de commits remite a la sección Git del `CLAUDE.md`. Antes decía siempre «nunca sin
+  aprobación» y contradecía a los proyectos que permiten hacerlos sin preguntar.
+- `backlog`: avisa de que los listados en texto se cortan en 50 elementos.
+- `init-context`: enlaza la guía para migrar un proyecto con `docs/`.
+
+En el repositorio del banco, `scripts/migrar-a-backlog.mjs` hace la parte mecánica de esa migración (guía en el README).
+
 ## 2026-12-23 · Backlog.md por defecto
 
 ### core 0.6.0

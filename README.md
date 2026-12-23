@@ -84,6 +84,22 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
 5. Rellena el contexto: `/core:init-context`. Analiza el repo, crea el tablero, completa `CLAUDE.md` y `.claude/context/*.md`, y te enseña el borrador antes de escribir. Si el proyecto ya tiene decisiones o planes en `docs/`, te propone migrarlos y no cambia nada sin preguntar: en ese caso, quita del `CLAUDE.md` copiado la sección «Seguimiento (Backlog.md)» hasta que lo decidas.
 6. Haz commit de `CLAUDE.md`, `backlog/` y `.claude/` (`settings.json` y `context/`).
 
+### Migrar un proyecto con `docs/`
+
+`scripts/migrar-a-backlog.mjs` pasa las decisiones (con su número, fecha, estado y sustituciones), un documento por hallazgo y el resto del Markdown a `backlog/`, y reescribe los enlaces y las rutas citadas. Necesita un `backlog/` ya creado con Backlog.md 2.x y el repo sin cambios pendientes.
+
+1. Ensaya en un clon, primero sin `--aplicar`: enseña a dónde va cada fichero y lo que no sabe resolver.
+
+   ```bash
+   node scripts/migrar-a-backlog.mjs <clon> --opciones <opciones.json>
+   node scripts/migrar-a-backlog.mjs <clon> --opciones <opciones.json> --aplicar
+   ```
+
+   Las opciones (qué se queda, qué sobra, destinos, títulos y estados) están explicadas en la cabecera del script. Con algún «Problema» en el informe no aplica nada; repasa también los avisos, los enlaces y las rutas sin destino. Cuando el clon esté bien, trae su commit a una rama del proyecto.
+2. Lo que el script no decide: lleva las notas y planes abiertos a su tarea, las preguntas pendientes a `backlog task ask`, y escribe criterios de aceptación en las tareas abiertas (márcalos como propuestos hasta que los aceptes).
+3. Añade `Review` a `statuses`, los permisos de la plantilla a `.claude/settings.json` y la sección «Seguimiento (Backlog.md)» al `CLAUDE.md`. Repasa las rutas de `.claude/context/`.
+4. Comprueba: mismas tareas y decisiones que antes, `backlog doctor` limpio, ningún enlace roto y la web (`backlog browser`).
+
 ### Frontend: Modern Web Guidance (una vez por ordenador)
 
 Al crear o modificar interfaz, la sesión principal y `dev:implementador` consultan la skill de Google [`modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance). Mandan las reglas y los componentes del proyecto. Necesita Node 22 o superior y red. Se instala para tu usuario y sirve en todos los proyectos:

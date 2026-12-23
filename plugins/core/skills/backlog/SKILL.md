@@ -86,6 +86,7 @@ Ve el tablero con `backlog browser` (web, solo en su ordenador) o `backlog board
 
 ## Gotchas
 
+- **Los listados en texto (`task`, `doc`, `decision` y `milestone list`, `search`) enseñan 50 elementos** y lo avisan solo en la última línea. No des algo por inexistente sin mirarla: añade `--max-count 500`, o usa `--count` para saber cuántos hay.
 - `InvalidBatchScriptArg`: el lanzador de Windows rechazó el texto. Nada se guardó: usa el envoltorio con `@file:`.
 - `-a` sobre una tarea ya asignada, aunque sea a ti, se rechaza y pide `--take-over`. Asigna solo al empezar y omite `-a` después.
 - `decision supersede <id> "Título nuevo"` crea la sustituta ya **aceptada** y anula la anterior en el acto, también con `-s proposed`: no lo uses para proponer.
