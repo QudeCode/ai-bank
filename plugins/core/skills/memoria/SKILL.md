@@ -21,7 +21,7 @@ Cada sesión empieza sin memoria. Lo que no esté escrito en el sitio adecuado s
 | Diseño, arquitectura, operación | `backlog/docs/<carpeta>/` | Coordinador |
 | Preferencias personales | auto memory de Claude (local, no va al proyecto) | Claude |
 
-Comandos: skill `core:backlog`. Los subagentes no escriben nada de esto: lo devuelven en su entrega. Para leer sin CLI: `Grep` sobre `backlog/decisions/` y `backlog/docs/`; la cabecera de cada fichero lleva su `id`, `status` y, si aplica, `superseded_by`.
+Idioma: el de la línea «Backlog y documentación» del `CLAUDE.md`; sin ella, el que ya use la documentación. Comandos: skill `core:backlog`. Los subagentes no escriben nada de esto: lo devuelven en su entrega. Para leer sin CLI: `Grep` sobre `backlog/decisions/` y `backlog/docs/`; la cabecera de cada fichero lleva su `id`, `status` y, si aplica, `superseded_by`.
 
 ## Decisiones
 
