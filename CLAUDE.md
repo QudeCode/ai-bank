@@ -12,10 +12,17 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 - Nada específico de un proyecto en el repo, tampoco en `backlog/`: ni nombres, rutas, clientes ni datos. Se habla de «un proyecto».
 - Un cambio en un plugin sube su `version` en `plugin.json` y lleva entrada en `CHANGELOG.md`. Fusionar en `main` lo publica a todos los proyectos.
 
-## Git
-- Rama principal: `main`. Se trabaja en ramas y se fusiona con pull request.
-- Commits y push: solo con aprobación explícita del usuario.
-- Formato: Conventional Commits en español (`feat: …`, `fix: …`, `docs: …`).
+## Preferencias (ai-bank)
+- **Código**: español, igual que los nombres de componentes (kebab-case y sin tildes). Pasarlo a inglés está aplazado (T-9).
+- **Mensajes de commit**: español, con Conventional Commits (`feat: …`, `fix: …`, `docs: …`).
+- **Backlog y documentación**: español.
+- **Commits**: sin preguntar, en la rama de la tarea y con las comprobaciones en verde. Los subagentes nunca hacen commit.
+- **Fusión**: a `main`, con pull request, cuando la aprueba el usuario. Commit de fusión, sin squash.
+- **Firma**: se permite `Co-Authored-By` de Claude.
+- **Ante una duda** que solo decide el usuario: pregunta en la tarea y sigue con otra ya aprobada e independiente.
+- **Encadenar tareas**: sí, si están aprobadas.
+- **Piden permiso siempre**: fusionar, push, reescribir el historial y borrar datos.
+- **Rigor**: proporcional al cambio.
 
 ## Seguimiento (Backlog.md)
 - El trabajo se lleva en el tablero (`backlog/`): una tarea por incremento. Reglas y comandos: skill `core:backlog`; si el plugin no está activo, lee `plugins/core/skills/backlog/SKILL.md`.
@@ -25,6 +32,3 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 ## Documentación
 - Decisiones: `backlog/decisions/` (A1-A10 son `decision-1` a `decision-10`). Arquitectura: `backlog/docs/arquitectura/`; si cambian las piezas o el flujo, se actualiza.
 - `docs/` es la documentación pública del banco y se queda ahí.
-
-## Idioma
-Español en todo. Nombres de componentes en kebab-case y sin tildes.
