@@ -1,13 +1,14 @@
 ---
 id: T-7
 title: Preferencias por proyecto y código en inglés por defecto
-status: In Progress
+status: Review
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:37Z'
-updated_date: '2026-12-23T12:09:47Z'
+updated_date: '2026-12-23T12:46:23Z'
 field_updated_at:
-  content: '2026-12-23T12:09:47.532Z'
+  content: '2026-12-23T12:46:23.893Z'
+  status: '2026-12-23T12:46:23.893Z'
 labels: []
 dependencies: []
 decisions:
@@ -17,6 +18,10 @@ ordinal: 7000
 workflow_history:
   - at: '2026-12-23T10:53:39Z'
     status: In Progress
+  - at: '2026-12-23T12:46:23Z'
+    from: In Progress
+    status: Review
+    checked: {ac: [1, 2, 3, 4, 5, 6]}
 ---
 
 ## Description
@@ -27,12 +32,12 @@ Los proyectos acaban con código en español porque el banco ni fija un idioma n
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cuando se inicializa un proyecto, entonces se pregunta por idiomas, commits y ramas, autonomía y rigor, con valores por defecto
-- [ ] #2 Cuando el usuario acepta los valores por defecto, entonces el CLAUDE.md queda con la sección Preferencias (ai-bank) completa
-- [ ] #3 Cuando el proyecto ya tiene reglas propias, entonces se respetan y los cambios se enseñan antes de escribir
-- [ ] #4 Cuando el idioma del código es inglés y se pide algo en español, entonces archivos e identificadores salen en inglés
-- [ ] #5 Cuando faltan las preferencias, entonces se preguntan con el primer mensaje del usuario antes de atender la petición, y se puede dejar para otro momento
-- [ ] #6 Cuando el proyecto ya tiene código, entonces la configuración recomendada sale de cómo está hecho y explica el motivo
+- [x] #1 Cuando se inicializa un proyecto, entonces se pregunta por idiomas, commits y ramas, autonomía y rigor, con valores por defecto
+- [x] #2 Cuando el usuario acepta los valores por defecto, entonces el CLAUDE.md queda con la sección Preferencias (ai-bank) completa
+- [x] #3 Cuando el proyecto ya tiene reglas propias, entonces se respetan y los cambios se enseñan antes de escribir
+- [x] #4 Cuando el idioma del código es inglés y se pide algo en español, entonces archivos e identificadores salen en inglés
+- [x] #5 Cuando faltan las preferencias, entonces se preguntan con el primer mensaje del usuario antes de atender la petición, y se puede dejar para otro momento
+- [x] #6 Cuando el proyecto ya tiene código, entonces la configuración recomendada sale de cómo está hecho y explica el motivo
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -45,4 +50,6 @@ Hecho en feat/preferencias: skill, plantilla, init-context, hook, idioma en agen
 Cambio pedido por el usuario el 2026-12-23: la encuesta pasa de sugerencia a primer paso y recomienda según el código. Comprobado: hook en 10 situaciones (también CRLF y plantilla sin elegir) y comprobar.mjs. Eval nuevo preferencias-recomendacion, sin ejecutar.
 
 Primera ronda de evals: 5 de 5 correctos (preferencias x3, codigo-en-ingles, init-context-settings), a mano con claude -p. La revisión independiente encontró 3 fallos que bloqueaban y varios menores; corregidos los de esta tarea y pasados a T-8 los del flujo de commits. Pendiente: segunda ronda de evals sobre lo corregido.
+
+Segunda ronda de evals: 8 de 8 correctos, a mano con claude -p (una ejecución cada uno). Evidencia por criterio: #1 init-context-settings; #2 preferencias-por-defecto; #3 preferencias-proyecto-existente; #4 codigo-en-ingles, con el código vecino en español; #5 preferencias-recomendacion, -cambio-suelto y -aplazadas; #6 preferencias-recomendacion. Después solo se añadió una frase sobre el idioma de la documentación, sin repetir evals. Sin probar: el cuestionario interactivo, que prueba el usuario. Publicar junto con T-8: hasta entonces varias guías describen el commit al aceptar.
 <!-- SECTION:NOTES:END -->
