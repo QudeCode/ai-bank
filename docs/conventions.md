@@ -101,7 +101,7 @@ Las reglas del proyecto mandan sobre el método de los agentes: cada agente lo d
 
 ## Preferencias del usuario
 
-- **Lo que depende del gusto o del proyecto se pregunta, no se supone** (`decision-19`): idiomas, commits y ramas, autonomía y rigor. Las preguntas y los valores por defecto viven en `core:preferencias`; el formato, en la plantilla de `CLAUDE.md`; lo elegido, solo en el `CLAUDE.md` del proyecto.
+- **Lo que depende del gusto o del proyecto se pregunta, no se supone** (`decision-19`): idiomas, commits y ramas, autonomía y rigor. Si no están elegidas, se preguntan antes de empezar a trabajar, con una recomendación basada en el código. Las preguntas y los valores por defecto viven en `core:preferencias`; el formato, en la plantilla de `CLAUDE.md`; lo elegido, solo en el `CLAUDE.md` del proyecto.
 - Las demás piezas **remiten** a la línea de «Preferencias (ai-bank)» y dicen qué hacer si falta. No repiten el valor por defecto.
 - Los nombres de las líneas son los mismos en la skill y en la plantilla: lo comprueba `scripts/comprobar.mjs`.
 - Una preferencia nueva solo si cambia lo que hacen los agentes y no tiene una respuesta válida para todos.

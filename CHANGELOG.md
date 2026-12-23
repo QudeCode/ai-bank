@@ -14,14 +14,18 @@ la más reciente arriba.
 - Plantilla: esa sección sustituye a «Git» e «Idioma».
 - `orquestacion`: rigor proporcional, ahorro o estricto. Lo que exige `completo` no se rebaja nunca.
 - `backlog`: títulos y contenido en el idioma elegido.
-- Hook de inicio: si faltan las preferencias, lo sugiere en una línea.
+- **Con código ya escrito, recomienda según cómo está hecho**: idioma de nombres, tablas y commits, forma de fusionar y
+  tamaño de los commits, con el motivo de cada recomendación.
+- Hook de inicio: si faltan las preferencias, Claude las pregunta con tu primer mensaje, antes de atender la petición.
+  Puedes dejarlo para otro momento. Las sesiones sin nadie que conteste no se paran.
 
 ### dev 0.9.0
-- `arquitecto`, `implementador` y `revisor-codigo` aplican el idioma del código, aunque la petición esté en otro.
+- `arquitecto`, `implementador` y `revisor-codigo` aplican el idioma del código, aunque la petición esté en otro. Si el
+  `CLAUDE.md` no fija ninguno, siguen el que ya use el código.
 - `modelo-dominio`: el glosario recoge el nombre de cada concepto en el código.
 
-**Para los proyectos existentes: nada cambia** hasta que ejecutes `/core:preferencias`. Mandan las reglas de su
-`CLAUDE.md`, y el código ya escrito no se traduce.
+**Para los proyectos existentes:** la primera sesión tras actualizar empieza con la encuesta. Hasta que contestes mandan
+las reglas de su `CLAUDE.md`, nada se escribe sin tu aprobación y el código ya escrito no se traduce.
 
 ## 2026-12-23 · Ajustes tras la primera migración
 

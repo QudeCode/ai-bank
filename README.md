@@ -86,7 +86,9 @@ Las preferencias personales siguen en la auto memory de Claude (local). Los agen
 
 ### Elegir cómo se trabaja
 
-`/core:preferencias` te pregunta y lo guarda en la sección «Preferencias (ai-bank)» del `CLAUDE.md`. Puedes aceptar los valores por defecto de una vez y cambiarlos cuando quieras.
+`/core:preferencias` te pregunta y lo guarda en la sección «Preferencias (ai-bank)» del `CLAUDE.md`. Puedes aceptar lo recomendado de una vez y cambiarlo cuando quieras.
+
+En un proyecto sin esa sección, por ejemplo al actualizar el banco, Claude hace la encuesta con tu primer mensaje, antes de atender la petición. Si ya hay código, recomienda según cómo está hecho y explica el motivo; los valores de la tabla son para proyectos nuevos.
 
 | Bloque | Por defecto |
 |---|---|
