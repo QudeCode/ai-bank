@@ -1,7 +1,7 @@
 {
   "name": "core",
-  "version": "0.6.1",
-  "description": "Base y gestión: orquestación de agentes, init-context, retro y promoción de mejoras al banco.",
+  "version": "0.7.0",
+  "description": "Base y gestión: orquestación de agentes, init-context, preferencias de trabajo, retro y promoción de mejoras al banco.",
   "author": { "name": "QudeCode" },
   "repository": "https://github.com/QudeCode/ai-bank",
   "keywords": ["orquestacion", "contexto", "retro"]
