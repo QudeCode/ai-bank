@@ -1,0 +1,29 @@
+---
+id: T-8
+title: Un commit por paso y aprobación al fusionar
+status: To Do
+assignee: []
+created_date: '2026-12-23T10:53:39Z'
+labels: []
+dependencies:
+  - T-7
+type: feature
+ordinal: 8000
+workflow_history:
+  - at: '2026-12-23T10:53:41Z'
+    status: To Do
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Los commits salen enormes porque el flujo los deja para el final. El usuario quiere seguir el desarrollo paso a paso en el historial.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Cuando un plan tiene varios pasos, entonces cada uno queda en su propio commit, con sus comprobaciones en verde
+- [ ] #2 Cuando varios subagentes trabajan en paralelo, entonces cada entrega queda en commits separados
+- [ ] #3 Cuando la tarea llega a Review, entonces nada se fusiona hasta que el usuario la acepta
+- [ ] #4 Cuando el proyecto pide aprobar cada commit, entonces se pregunta en cada paso
+<!-- AC:END -->
