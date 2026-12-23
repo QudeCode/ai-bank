@@ -85,7 +85,11 @@ Cada agente paga su propia lectura del código. Antes de delegar:
   - `completo`: toca autenticación, permisos, seguridad, migraciones o esquema de datos, el contrato entre capas, o crea un módulo;
   - `ligero`: hasta ~150 líneas en una sola capa y nada de lo anterior;
   - `normal`: el resto.
-- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja. Si el plan ya dice `Nivel: completo`, pásalo: el workflow se ahorra el agente que clasifica.
+- **Rigor elegido por el usuario** (línea «Rigor» de «Preferencias (ai-bank)» en el `CLAUDE.md`; sin ella, proporcional). Con ahorro o estricto, clasifica tú el cambio con la definición de arriba y pasa siempre `nivel`:
+  - *proporcional*: el nivel que salga;
+  - *ahorro*: lo `normal` se trata como `ligero`;
+  - *estricto*: lo `ligero` se trata como `normal`, también en los cambios pequeños.
+- Pasa `nivel` si ya conoces el cambio; si no, lo decide el workflow. Lo de `completo` nunca se rebaja, tampoco con ahorro. Si el plan ya dice `Nivel: completo`, pásalo: el workflow se ahorra el agente que clasifica.
 - **Cambio `ligero`**: basta un revisor directo (`dev:revisor-codigo` en `correccion`; para un plan, `dev:revisor-plan` en rol «adversario, incluyendo concrecion»), o el workflow con `nivel: "ligero"`.
 - **Un solo revisor sobre el código** (cambio pequeño, comprobar un arreglo): el workflow `dev:revisar-cambios` con `solo: ["correccion"]` (o `calidad`, `ux`, `verificador`). Prepara él el diff, ficheros nuevos incluidos, y no consolida con otro agente.
 - **Encargos con entradas**: pasa rutas, la tarea (o el plan) y su «Mapa del código» para que el agente no reexplore.
