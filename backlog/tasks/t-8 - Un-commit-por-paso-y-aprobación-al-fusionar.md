@@ -5,14 +5,16 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:39Z'
-updated_date: '2026-12-24T00:43:44Z'
+updated_date: '2026-12-24T00:46:00Z'
 field_updated_at:
-  content: '2026-12-24T00:43:44.973Z'
   status: '2026-12-24T00:43:44.973Z'
   assignee: '2026-12-24T00:43:44.973Z'
+  content: '2026-12-24T00:46:00.439Z'
 labels: []
 dependencies:
   - T-7
+decisions:
+  - decision-20
 type: feature
 ordinal: 8000
 workflow_history:
