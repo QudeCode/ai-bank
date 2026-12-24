@@ -81,12 +81,12 @@ El usuario sigue el desarrollo en el historial: cada commit debe poder leerse y 
 - **El tablero**: los cambios de la tarea van con el paso que describen. La aprobación del plan, el paso a `Review` y el cierre, en un commit pequeño propio. **Cada tarea se escribe desde su rama**: antes de anotarla, aceptarla o devolverla, comprueba `git branch --show-current` y cámbiate a la suya con el árbol limpio. Desde otra, el CLI cambia una copia vieja sin avisar o la rechaza. Si la siguiente tarea solo existe en la rama de otra sin fusionar, su rama parte de esa.
 - **En paralelo**: al recibir la entrega de cada `dev:implementador`, comprueba sus ficheros y guárdala en sus propios commits, uno por paso, antes de mezclarla con otra. Si una comprobación falla por lo que otro aún está escribiendo, espera a que acabe; los commits siguen siendo uno por entrega.
 - **Correcciones**, de la revisión o del usuario: commits nuevos, sin reescribir los anteriores (`--amend`, `rebase`, `squash`).
-- **Si el proyecto pide aprobar cada commit**: al acabar cada paso, enseña los ficheros, la comprobación y el mensaje, pregunta y no sigas con el siguiente hasta tener respuesta. Si autoriza los del plan al aprobarlo, pregunta solo por los que no estaban en él.
+- **Si el proyecto pide aprobar cada commit**: al acabar cada paso, enseña los ficheros, la comprobación y el mensaje, pregunta y no sigas con el siguiente hasta tener respuesta. Si autoriza los del plan al aprobarlo, pregunta solo por los que no estaban en él. Los cambios del tablero no se preguntan aparte: la aprobación del plan va en el commit del primer paso; el paso a `Review`, en el del cierre, que el «vale» final ya incluye.
 - **Tarea que depende de otra sin aceptar**: su rama parte de la rama de esa otra, que también es su `base` al revisar. Si la primera cambia, tráela con una fusión. Se aceptan y fusionan en orden: el «vale» de una no vale para la otra.
 - **Fusionar**, con el «vale»: pon `Done` y guárdalo en la rama de la tarea; si la principal avanzó, tráela a la rama y vuelve a verificar; después, fusiona como diga «Fusión» (por defecto `git merge --no-ff`, sin squash, para que se vean los pasos). El push se pregunta aparte. Si el proyecto fusiona con pull request, la pregunta nombra las tres cosas: push, pull request y fusión.
 - **Autoría**: si el proyecto prohíbe mencionar herramientas de IA, nada de atribuciones en commits, código ni ramas.
 
-En una sesión autónoma rige lo mismo: se llega hasta `Review`, con los commits en la rama y sin fusionar.
+En una sesión autónoma rige lo mismo, y nunca se fusiona. Con los commits autorizados, llega hasta `Review`. Si hay que pedir permiso para ellos, para al acabar el primer paso, sin commit, y deja la pregunta en la tarea y en tu mensaje final.
 
 ## Lanzar workflows
 
