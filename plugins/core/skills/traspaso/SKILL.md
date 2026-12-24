@@ -26,7 +26,7 @@ Sigue la skill `core:memoria`, que dice qué modo toca. **Estos pasos son para p
    - Las que solo afectan a esta tarea se quedan en sus preguntas y respuestas.
    - El resto, como propuesta, diciendo a cuál sustituiría si aplica, y enséñaselas al usuario. Solo cuando él lo diga pasan a aceptadas y se sustituye la anterior.
 5. **La documentación sigue al código**: comprueba si el trabajo de la sesión dejó desfasado algún documento (diagramas, glosario, `CLAUDE.md`, contexto, decisiones). Actualízalo o apúntalo como pendiente en la tarea.
-6. **Reescribe las notas de la tarea**: hecho, pendiente, siguiente paso, sin commit, rama; conserva la aprobación del plan y la evidencia. Es el estado actual, no un diario. Las preguntas abiertas se registran como preguntas de la tarea, no en las notas. Guarda la tarea en un commit pequeño propio, según la política de commits del proyecto.
+6. **Reescribe las notas de la tarea**: hecho, pendiente, siguiente paso, sin commit, rama; conserva la aprobación del plan y la evidencia. Es el estado actual, no un diario. Las preguntas abiertas se registran como preguntas de la tarea, no en las notas. Guarda la tarea, los hallazgos, las decisiones y los documentos en un commit pequeño propio, en la rama de la tarea y según la política de commits del proyecto. Si ya está fusionada, no hagas commit en la principal: enseña los cambios y pregunta dónde guardarlos.
    La tarea se queda en el estado que le toca: `In Progress` si está a medias, `Review` si espera al usuario. **Traspasar no es cerrar**: no la pases a `Done`.
 7. **Resumen al usuario**:
    - tarea actualizada, su estado y lo que espera de él;

@@ -29,7 +29,7 @@ No delegues:
 
 Si el `CLAUDE.md` del proyecto tiene la sección «Seguimiento (Backlog.md)», cada feature es una tarea y todo su recorrido queda en ella: plan, criterios, preguntas, evidencia y resultado. Es lo que el usuario revisa. Carga la skill `core:backlog` antes del paso 1: ahí están los estados y los comandos. Solo tú escribes en el tablero.
 
-Si no la tiene, trabaja en modo `docs/`: antes del paso 1, lee «Pasos · Flujo de una feature» de [modo-docs](../memoria/references/modo-docs.md), que dice qué cambia en los pasos 0, 2-4 y 6-8, y no ejecutes `backlog`. Propón migrar una vez, sin insistir.
+Si no la tiene, trabaja en modo `docs/`: antes del paso 1, lee «Pasos · Flujo de una feature» de [modo-docs](../memoria/references/modo-docs.md), que dice qué cambia en los pasos 0 y 2-8, y no ejecutes `backlog`. Propón migrar una vez, sin insistir.
 
 ## Guiar al usuario
 
@@ -73,17 +73,22 @@ El usuario habla solo contigo y no tiene por qué conocer el banco. Que lo aprov
 
 El usuario sigue el desarrollo en el historial: cada commit debe poder leerse y entenderse solo. Mandan las líneas «Commits», «Fusión», «Firma» y «Mensajes de commit» de «Preferencias (ai-bank)» o la política de git del `CLAUDE.md`. **Si no autorizan los commits sin preguntar, o la sección sigue `SIN ELEGIR`, pide permiso para cada uno.** Los subagentes nunca hacen commit.
 
-- **Rama**: no se implementa en la principal, tampoco un cambio pequeño, salvo que el `CLAUDE.md` lo diga. Tras aprobar el plan, créala desde la principal al día, con el nombre del plan o `<tipo>/<tarea>-<slug>`. Si el árbol tenía cambios que no son tuyos, no los incluyas ni los descartes: dilo.
+- **Rama**: no se implementa en la principal, tampoco un cambio pequeño, salvo que el `CLAUDE.md` lo diga. Tras aprobar el plan, créala desde la principal al día, con el nombre del plan o `<tipo>/<tarea>-<slug>`. Un cambio pequeño sin plan ni tarea: `<tipo>/<slug>`, normalmente un solo commit, y al final solo se pregunta la fusión. Si el árbol tenía cambios que no son tuyos, no los incluyas ni los descartes: dilo.
 - **Un commit por paso**, al terminarlo y no al final de la tarea: con sus tests y con las comprobaciones de lo tocado en verde. No empieces un paso con el anterior sin guardar. Si algo no pasa y no puedes arreglarlo, no lo guardes como terminado ni acumules más encima: anótalo en la tarea y para o pregunta.
-- **Rutas concretas** en `git add`, nunca `-A` ni `.`, y repasa `git diff --cached --stat` antes de guardar. Sin `--no-verify`.
+- **Rutas concretas** en `git add`, nunca `-A` ni `.`, y repasa `git diff --cached --stat` antes de guardar. Si el índice tiene algo que no es del paso, o un fichero del paso ya traía cambios ajenos, no hagas el commit: di cuáles y pregunta. Sin `--no-verify`.
 - **Aparte**: lo generado (lockfiles, migraciones automáticas) y los cambios mecánicos amplios (renombrar, mover, formatear) van en su propio commit.
 - **Tamaño**: por encima de unas 300 líneas o 15 archivos, sin contar lo generado, divide el commit o explica el motivo en su mensaje. Es un aviso, no un bloqueo.
 - **El tablero**: los cambios de la tarea van con el paso que describen. La aprobación del plan, el paso a `Review` y el cierre, en un commit pequeño propio. **Cada tarea se escribe desde su rama**: antes de anotarla, aceptarla o devolverla, comprueba `git branch --show-current` y cámbiate a la suya con el árbol limpio. Desde otra, el CLI cambia una copia vieja sin avisar o la rechaza. Si la siguiente tarea solo existe en la rama de otra sin fusionar, su rama parte de esa.
 - **En paralelo**: al recibir la entrega de cada `dev:implementador`, comprueba sus ficheros y guárdala en sus propios commits, uno por paso, antes de mezclarla con otra. Si una comprobación falla por lo que otro aún está escribiendo, espera a que acabe; los commits siguen siendo uno por entrega.
 - **Correcciones**, de la revisión o del usuario: commits nuevos, sin reescribir los anteriores (`--amend`, `rebase`, `squash`).
 - **Si el proyecto pide aprobar cada commit**: al acabar cada paso, enseña los ficheros, la comprobación y el mensaje, pregunta y no sigas con el siguiente hasta tener respuesta. Si autoriza los del plan al aprobarlo, pregunta solo por los que no estaban en él. Los cambios del tablero no se preguntan aparte: la aprobación del plan va en el commit del primer paso; el paso a `Review`, en el del cierre, que el «vale» final ya incluye.
-- **Tarea que depende de otra sin aceptar**: su rama parte de la rama de esa otra, que también es su `base` al revisar. Si la primera cambia, tráela con una fusión. Se aceptan y fusionan en orden: el «vale» de una no vale para la otra.
-- **Fusionar**, con el «vale»: pon `Done` y guárdalo en la rama de la tarea; si la principal avanzó, tráela a la rama y vuelve a verificar; después, fusiona como diga «Fusión» (por defecto `git merge --no-ff`, sin squash, para que se vean los pasos). El push se pregunta aparte. Si el proyecto fusiona con pull request, la pregunta nombra las tres cosas: push, pull request y fusión.
+- **Tarea que depende de otra sin aceptar**: su rama parte de la rama de esa otra, que también es su `base` al revisar. Si la primera cambia, tráela con una fusión. Se aceptan y fusionan en orden: el «vale» de una no vale para la otra. Con squash o rebase, fusionar la primera puede dar conflictos en la segunda con cambios ya aceptados: avisa antes de resolverlos.
+- **Fusionar**, con el «vale» y en este orden:
+  1. `git fetch` si hay remoto. Si la principal avanzó, tráela a la rama y vuelve a verificar. Si algo falla o resolver un conflicto cambia el código, no fusiones: enséñalo y vuelve a preguntar.
+  2. Pon `Done` y guárdalo en la rama de la tarea.
+  3. Cámbiate a la principal y fusiona como diga «Fusión»: por defecto `git merge --no-ff <rama>`, sin squash, para que se vean los pasos. Si dice squash o rebase, el «vale» lo autoriza solo para esa fusión.
+
+  El push se pregunta aparte. Si el proyecto fusiona con pull request, la pregunta nombra las tres cosas: push, pull request y fusión.
 - **Autoría**: si el proyecto prohíbe mencionar herramientas de IA, nada de atribuciones en commits, código ni ramas.
 
 En una sesión autónoma rige lo mismo, y nunca se fusiona. Con los commits autorizados, llega hasta `Review`. Si hay que pedir permiso para ellos, para al acabar el primer paso, sin commit, y deja la pregunta en la tarea y en tu mensaje final.
