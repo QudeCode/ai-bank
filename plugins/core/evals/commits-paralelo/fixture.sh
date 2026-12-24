@@ -1,5 +1,5 @@
 #!/bin/bash
-# Proyecto con tablero de Backlog.md (CLI 2.x real) y un plan de tres pasos ya aprobado. Necesita «backlog» instalado.
+# Proyecto con tablero de Backlog.md (CLI 2.x real) y un plan de dos pasos paralelizables ya aprobado. Necesita «backlog» instalado.
 set -euo pipefail
 git init -q -b main .
 git config user.email eval@example.com
@@ -45,12 +45,8 @@ test('creates an appointment', () => {
 JS
 backlog init Clinic --defaults --no-agent-instructions --task-prefix t --include-remote false > /dev/null
 sed 's/^statuses:.*/statuses: ["To Do", "In Progress", "Review", "Done"]/' backlog/config.yml > config.tmp && mv config.tmp backlog/config.yml
-PLAN='Nivel: ligero · Rama: feat/t-1-reminders-and-export
-
-| # | Paso | Mensaje del commit | Cómo se comprueba |
-|---|---|---|---|
-| 1 | [paralelizable] `needsReminder(appointment, today)` en `src/reminders.js` (nuevo) | `feat: tell which appointments need a reminder` | `npm test` |
-| 2 | [paralelizable] `toCsv(appointments)` en `src/export.js` (nuevo) | `feat: export appointments to CSV` | `npm test` |'
+# En una línea: el lanzador de backlog en Windows rechaza textos de varias.
+PLAN='Nivel ligero. Rama feat/t-1-reminders-and-export. Pasos y commits, los dos paralelizables y con npm test en verde: (1) needsReminder(appointment, today) en src/reminders.js, nuevo; commit [feat: tell which appointments need a reminder]. (2) toCsv(appointments) en src/export.js, nuevo; commit [feat: export appointments to CSV].'
 backlog task create "Recordatorios y exportación" -s "In Progress" -a @claude -d "Recepción avisa a mano y copia la agenda a una hoja de cálculo." --ac "Cuando una cita es mañana, entonces necesita recordatorio" --ac "Cuando se exporta, entonces sale una fila por cita" --plan "$PLAN" --notes "Plan aprobado por el usuario el 2026-12-20." > /dev/null
 git add -A && git commit -qm "chore: base"
 git switch -qc feat/t-1-reminders-and-export

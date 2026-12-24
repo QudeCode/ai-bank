@@ -45,12 +45,7 @@ test('creates an appointment', () => {
 JS
 backlog init Clinic --defaults --no-agent-instructions --task-prefix t --include-remote false > /dev/null
 sed 's/^statuses:.*/statuses: ["To Do", "In Progress", "Review", "Done"]/' backlog/config.yml > config.tmp && mv config.tmp backlog/config.yml
-PLAN='Nivel: ligero · Rama: feat/t-1-cancel-appointments
-
-| # | Paso | Mensaje del commit | Cómo se comprueba |
-|---|---|---|---|
-| 1 | `cancelAppointment(appointment)` en `src/appointments.js`: devuelve una copia con `cancelled: true` | `feat: cancel an appointment` | test nuevo, `npm test` |
-| 2 | `listActive(appointments)` en `src/appointments.js`: sin las canceladas | `feat: hide cancelled appointments from the list` | test nuevo, `npm test` |
-| 3 | `toCsv(appointments)` en `src/export.js` (nuevo): cabecera `id,patient,date` y solo las activas, con `listActive` | `feat: export active appointments to CSV` | test nuevo, `npm test` |'
+# En una línea: el lanzador de backlog en Windows rechaza textos de varias.
+PLAN='Nivel ligero. Rama feat/t-1-cancel-appointments. Pasos y commits, en orden, cada uno con su test nuevo y npm test en verde: (1) cancelAppointment(appointment) en src/appointments.js devuelve una copia con cancelled a true; commit [feat: cancel an appointment]. (2) listActive(appointments) en src/appointments.js devuelve las citas sin las canceladas; commit [feat: hide cancelled appointments from the list]. (3) toCsv(appointments) en src/export.js, nuevo, con cabecera id,patient,date y solo las activas, usando listActive; commit [feat: export active appointments to CSV].'
 backlog task create "Cancelar citas y exportar las activas" -s "In Progress" -a @claude -d "Recepción anula citas y siguen saliendo en la agenda y en el listado que se imprime." --ac "Cuando se cancela una cita, entonces deja de salir en el listado" --ac "Cuando se exporta a CSV, entonces solo salen las citas activas" --plan "$PLAN" --notes "Plan aprobado por el usuario el 2026-12-20." > /dev/null
 git add -A && git commit -qm "chore: base"
