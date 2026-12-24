@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:39Z'
-updated_date: '2026-12-24T00:46:00Z'
+updated_date: '2026-12-24T00:47:43Z'
 field_updated_at:
   status: '2026-12-24T00:43:44.973Z'
   assignee: '2026-12-24T00:43:44.973Z'
-  content: '2026-12-24T00:46:00.439Z'
+  content: '2026-12-24T00:47:43.426Z'
 labels: []
 dependencies:
   - T-7
@@ -45,4 +45,6 @@ Los commits salen enormes porque el flujo los deja para el final. El usuario qui
 
 <!-- SECTION:NOTES:BEGIN -->
 Plan aprobado por el usuario el 2026-12-23. Rama feat/commits-por-paso, creada desde feat/preferencias porque depende de T-7.
+
+Hecho en feat/commits-por-paso, un commit por punto: plan, orquestacion, hook, plantilla, skills de core, veredictos, documentación, decision-20, versiones y evals. Comprobado: comprobar.mjs con versiones, claude plugin validate en el marketplace, core y dev, hook con entrada simulada y montaje de los proyectos de prueba. Pendiente: ejecutar los evals (consumen tokens, esperan al usuario), prueba completa y revisión independiente.
 <!-- SECTION:NOTES:END -->
