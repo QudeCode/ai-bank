@@ -73,7 +73,7 @@ El usuario habla solo contigo y no tiene por qué conocer el banco. Que lo aprov
 
 El usuario sigue el desarrollo en el historial: cada commit debe poder leerse y entenderse solo. Mandan las líneas «Commits», «Fusión», «Firma» y «Mensajes de commit» de «Preferencias (ai-bank)» o la política de git del `CLAUDE.md`. **Si no autorizan los commits sin preguntar, o la sección sigue `SIN ELEGIR`, pide permiso para cada uno.** Los subagentes nunca hacen commit.
 
-- **Rama**: nunca se implementa en la principal, tampoco un cambio pequeño. Tras aprobar el plan, créala desde la principal al día, con el nombre del plan o `<tipo>/<tarea>-<slug>`. Si el árbol tenía cambios que no son tuyos, no los incluyas ni los descartes: dilo.
+- **Rama**: no se implementa en la principal, tampoco un cambio pequeño, salvo que el `CLAUDE.md` lo diga. Tras aprobar el plan, créala desde la principal al día, con el nombre del plan o `<tipo>/<tarea>-<slug>`. Si el árbol tenía cambios que no son tuyos, no los incluyas ni los descartes: dilo.
 - **Un commit por paso**, al terminarlo y no al final de la tarea: con sus tests y con las comprobaciones de lo tocado en verde. No empieces un paso con el anterior sin guardar. Si algo no pasa y no puedes arreglarlo, no lo guardes como terminado ni acumules más encima: anótalo en la tarea y para o pregunta.
 - **Rutas concretas** en `git add`, nunca `-A` ni `.`, y repasa `git diff --cached --stat` antes de guardar. Sin `--no-verify`.
 - **Aparte**: lo generado (lockfiles, migraciones automáticas) y los cambios mecánicos amplios (renombrar, mover, formatear) van en su propio commit.
@@ -88,11 +88,9 @@ El usuario sigue el desarrollo en el historial: cada commit debe poder leerse y 
 
 En una sesión autónoma rige lo mismo: se llega hasta `Review`, con los commits en la rama y sin fusionar.
 
-## Workflows
+## Lanzar workflows
 
 Un workflow no puede pararse a preguntar: úsalo para tramos automáticos (revisar, auditar), no para lo que necesita aprobación.
-
-Cómo lanzarlos:
 
 - Con la herramienta `Workflow` y el nombre del plugin: `{ name: "dev:revisar-plan", args: { tarea: "<ruta>" } }`.
 - Aparecen en la lista de `Skill`, pero `Skill` no los ejecuta: solo devuelve la instrucción («Invoke: Workflow(…)»). Si llamaste a `Skill`, sigue con `Workflow`; no repitas `Skill`.
