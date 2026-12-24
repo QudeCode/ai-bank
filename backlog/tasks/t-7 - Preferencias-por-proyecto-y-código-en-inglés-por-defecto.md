@@ -1,14 +1,14 @@
 ---
 id: T-7
 title: Preferencias por proyecto y código en inglés por defecto
-status: Review
+status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-23T10:53:37Z'
-updated_date: '2026-12-23T12:46:23Z'
+updated_date: '2026-12-24T00:43:44Z'
 field_updated_at:
-  content: '2026-12-23T12:46:23.893Z'
-  status: '2026-12-23T12:46:23.893Z'
+  status: '2026-12-24T00:43:44.182Z'
+  content: '2026-12-24T00:43:44.182Z'
 labels: []
 dependencies: []
 decisions:
@@ -22,6 +22,9 @@ workflow_history:
     from: In Progress
     status: Review
     checked: {ac: [1, 2, 3, 4, 5, 6]}
+  - at: '2026-12-24T00:43:44Z'
+    from: Review
+    status: Done
 ---
 
 ## Description
@@ -52,4 +55,6 @@ Cambio pedido por el usuario el 2026-12-23: la encuesta pasa de sugerencia a pri
 Primera ronda de evals: 5 de 5 correctos (preferencias x3, codigo-en-ingles, init-context-settings), a mano con claude -p. La revisión independiente encontró 3 fallos que bloqueaban y varios menores; corregidos los de esta tarea y pasados a T-8 los del flujo de commits. Pendiente: segunda ronda de evals sobre lo corregido.
 
 Segunda ronda de evals: 8 de 8 correctos, a mano con claude -p (una ejecución cada uno). Evidencia por criterio: #1 init-context-settings; #2 preferencias-por-defecto; #3 preferencias-proyecto-existente; #4 codigo-en-ingles, con el código vecino en español; #5 preferencias-recomendacion, -cambio-suelto y -aplazadas; #6 preferencias-recomendacion. Después solo se añadió una frase sobre el idioma de la documentación, sin repetir evals. Sin probar: el cuestionario interactivo, que prueba el usuario. Publicar junto con T-8: hasta entonces varias guías describen el commit al aceptar.
+
+Aceptada por el usuario el 2026-12-24. Sin publicar: sale junto con T-8.
 <!-- SECTION:NOTES:END -->

@@ -1,12 +1,15 @@
 ---
 id: T-8
 title: Un commit por paso y aprobación al fusionar
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-23T10:53:39Z'
-updated_date: '2026-12-23T12:09:47Z'
+updated_date: '2026-12-24T00:43:44Z'
 field_updated_at:
-  content: '2026-12-23T12:09:47.056Z'
+  content: '2026-12-24T00:43:44.973Z'
+  status: '2026-12-24T00:43:44.973Z'
+  assignee: '2026-12-24T00:43:44.973Z'
 labels: []
 dependencies:
   - T-7
@@ -15,6 +18,9 @@ ordinal: 8000
 workflow_history:
   - at: '2026-12-23T10:53:41Z'
     status: To Do
+  - at: '2026-12-24T00:43:44Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -32,3 +38,9 @@ Los commits salen enormes porque el flujo los deja para el final. El usuario qui
 - [ ] #5 Cuando se empieza a implementar en la rama principal, entonces se crea antes la rama de la tarea
 - [ ] #6 Cuando se lee el flujo en el README, el hook, las skills o el documento de arquitectura, entonces todos dicen commits por paso y aprobación al fusionar
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Plan aprobado por el usuario el 2026-12-23. Rama feat/commits-por-paso, creada desde feat/preferencias porque depende de T-7.
+<!-- SECTION:NOTES:END -->
