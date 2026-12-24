@@ -85,7 +85,7 @@ El banco rinde por tarea, no a cualquier precio: el gasto sigue al tamaño y al 
 - `prompt.md` (frontmatter con `max_turns` y `allowed_tools`) y `graders/`, con al menos un grader barato (`regex`, `tool_used`, `file_exists`) más un `llm` con PASS y FAIL concretos si hace falta juicio.
 - Los ficheros de partida, con `case.yaml` + `fixture.sh` (se ejecuta con `--scaffold`).
 - `claude plugin eval plugins/<p> --runs 1 --scaffold --no-publish --allow-tools Write Edit` antes de subir la versión (las herramientas de escritura solo si algún caso las necesita).
-- Los casos que usan Bash (los `tablero-*` y `retomar-*` de `core`, que además necesitan `backlog` 2.x instalado) van aparte, con `--case` y `--allow-tools Write Edit Bash`. Exigen un sandbox que Windows no siempre tiene: si el evaluador se niega, ejecuta el `fixture.sh` en una carpeta desechable, lanza ahí el prompt con `claude -p --plugin-dir` y compara a mano con los graders.
+- Los casos que usan Bash (los `tablero-*`, `commits-*` y `retomar-*` de `core`, que además necesitan `backlog` 2.x instalado) van aparte, con `--case` y `--allow-tools Write Edit Bash`. Exigen un sandbox que Windows no siempre tiene: si el evaluador se niega, ejecuta el `fixture.sh` en una carpeta desechable, lanza ahí el prompt con `claude -p --plugin-dir` y compara a mano con los graders.
 
 ## Plantillas (`plugins/core/templates/project/`)
 
@@ -114,7 +114,7 @@ Las reglas del proyecto mandan sobre el método de los agentes: cada agente lo d
 - **`Done` es del usuario**: ninguna pieza cierra una tarea por su cuenta. Lo sostienen las instrucciones, los evals y que el CLI rechaza `Done` con criterios abiertos; saltárselo con `--force` pide permiso. No se pide permiso en cada `Done` porque el usuario ya lo ha dado al aceptar.
 - **Dos modos mientras dure la migración**: con la sección «Seguimiento (Backlog.md)» en `CLAUDE.md`, tablero; sin ella, `docs/`. Lo propio del modo `docs/` va en `core:memoria`, references/modo-docs.md, no repartido.
 - Un proyecto migra solo si el usuario lo decide.
-- Subir la versión probada de Backlog.md obliga a actualizar `core:backlog`, `core:init-context`, `plugins/core/scripts/backlog.mjs` y el README, y a pasar los evals `tablero-*`.
+- Subir la versión probada de Backlog.md obliga a actualizar `core:backlog`, `core:init-context`, `plugins/core/scripts/backlog.mjs` y el README, y a pasar los evals `tablero-*` y `commits-*`.
 
 ## Imposición
 

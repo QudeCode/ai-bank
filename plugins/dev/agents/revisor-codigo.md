@@ -1,6 +1,6 @@
 ---
 name: revisor-codigo
-description: Revisa un diff ya implementado, con contexto limpio y en un modo — correccion (bugs, casos límite, permisos, integridad de datos y migraciones, contrato entre capas, seguridad, tests que faltan) o calidad (reutilización perdida, duplicación, patrones inconsistentes, nombres mal usados, código sobrante). Úsalo antes de pedir aprobación para el commit, lanzando los modos en paralelo o con el workflow `dev:revisar-cambios`. Necesita la ruta de un fichero con el diff. Solo lee: no edita ni revisa planes (eso es dev:revisor-plan).
+description: Revisa un diff ya implementado, con contexto limpio y en un modo — correccion (bugs, casos límite, permisos, integridad de datos y migraciones, contrato entre capas, seguridad, tests que faltan) o calidad (reutilización perdida, duplicación, patrones inconsistentes, nombres mal usados, código sobrante). Úsalo al terminar de implementar, antes de pasar la tarea a revisión (no en cada commit), lanzando los modos en paralelo o con el workflow `dev:revisar-cambios`. Necesita la ruta de un fichero con el diff. Solo lee: no edita ni revisa planes (eso es dev:revisor-plan).
 tools: Read, Grep, Glob, Skill
 model: opus
 maxTurns: 30
