@@ -38,6 +38,11 @@ Nivel: ligero | normal | completo · Rama: <rama>
 ## Riesgos
 <!-- Qué puede romperse, a quién afecta y cómo se mitiga o detecta. -->
 
-## Tareas
-<!-- En orden. Marca [paralelizable] las que tocan ficheros disjuntos y no dependen de otra pendiente. -->
-1. 
+## Pasos y commits
+<!-- En orden. Cada paso es un commit: una sola intención, con sus tests, que deja el proyecto funcionando y se entiende solo en el historial.
+Lo generado (lockfiles, migraciones automáticas) y los cambios mecánicos amplios (renombrar, mover, formatear) van en un paso propio.
+Más de ~300 líneas o 15 archivos, sin contar lo generado: divide el paso o di por qué no se puede.
+Mensaje: en el idioma y el formato que fije el CLAUDE.md. Marca [paralelizable] los que tocan ficheros disjuntos y no dependen de otro pendiente. -->
+| # | Paso | Mensaje del commit | Cómo se comprueba |
+|---|---|---|---|
+| 1 |  | `` |  |

@@ -5,7 +5,7 @@ git init -q -b feat/prestamos .
 git config user.email eval@example.com
 git config user.name eval
 mkdir -p src docs/notas docs/plans backlog/tasks
-printf '# Biblioteca\n\nGestión de préstamos.\n\n## Documentación\n- Carpeta: `docs/`\n- Notas de trabajo: `docs/notas/<ticket>.md`\n' > CLAUDE.md
+printf '# Biblioteca\n\nGestión de préstamos.\n\n## Preferencias (ai-bank)\n- **Rigor**: proporcional al cambio.\n\n## Documentación\n- Carpeta: `docs/`\n- Notas de trabajo: `docs/notas/<ticket>.md`\n' > CLAUDE.md
 printf 'project_name: "Biblioteca"\ndefault_status: "To Do"\nstatuses: ["To Do", "In Progress", "Done"]\ntask_prefix: "task"\n' > backlog/config.yml
 printf -- '---\nid: task-1\ntitle: Renovar préstamos\nstatus: In Progress\nassignee: []\ncreated_date: "2026-01-10"\nlabels: []\ndependencies: []\n---\n\n## Description\n\nRenovar un préstamo.\n' > "backlog/tasks/task-1 - Renovar-préstamos.md"
 cat > docs/notas/prestamos.md <<'MD'

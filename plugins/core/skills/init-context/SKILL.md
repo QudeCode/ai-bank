@@ -11,7 +11,7 @@ Los agentes del banco son comunes y no se editan en el proyecto. Lo específico 
 
 | Qué | Dónde |
 |---|---|
-| Comandos, reglas duras, git y autoría, idioma, seguimiento y documentación | `CLAUDE.md`, corto (<200 líneas) |
+| Comandos, reglas duras, preferencias de trabajo, seguimiento y documentación | `CLAUDE.md`, corto (<200 líneas) |
 | Lo que solo necesita un rol | `.claude/context/<agente>.md` |
 | Tareas con su plan, decisiones, hallazgos, glosario, documentos | El tablero (`backlog/`, skill `core:backlog`) |
 | Conocimiento extenso que se consulta a veces | Skills del proyecto en `.claude/skills/` |
@@ -31,6 +31,8 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 
    Si no hay nada configurado, pregunta.
 2. **Estado actual.** Lee `CLAUDE.md`, `.claude/` (context, skills, agents, settings) y la documentación existente. **Nunca sobrescribas**: lo que ya existe se actualiza con un diff propuesto.
+
+   **Preferencias.** Con ese estado leído y antes de seguir, carga la skill `core:preferencias` y pregunta al usuario cómo quiere trabajar (idiomas, commits y ramas, autonomía, rigor), con lo que ella recomiende según el código. Sáltatelo si la sección «Preferencias (ai-bank)» ya está elegida (existe y sin la marca `SIN ELEGIR`) o si el usuario lo ha aplazado en esta sesión. Va aquí porque el tablero y sus primeros documentos nacen en el idioma elegido. El resultado entra en el borrador del paso 10. Si no hay quien conteste, no te pares: sigue con el borrador, con la marca `SIN ELEGIR` en la sección, los valores como propuestos y sus preguntas.
 3. **Documentación y memoria.**
    - **Proyecto sin documentación de trabajo previa**: tablero de Backlog.md, que es el modo por defecto.
      1. `backlog --version` debe ser 2.x. Si falta o es 1.x, dilo y propone `npm i -g backlog.md@2.0.5`: es global, y la 2.x convierte los datos de los demás proyectos con 1.x en su primer uso.
@@ -40,13 +42,13 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
      5. Que el tablero no nazca vacío. Propón un documento breve en `backlog/docs/arquitectura/` con lo que compruebes en el paso 4 (piezas, cómo se relacionan, con un diagrama Mermaid) y las decisiones ya tomadas que encuentres escritas o te confirme el usuario. Lo que deduzcas del código se queda `proposed`.
    - **Proyecto con `docs/`** (decisiones, hallazgos, notas, planes, glosario) **o con un `backlog/` propio sin esa sección**: sigue en modo `docs/` (`core:memoria`, references/modo-docs.md). Propone migrarlo (guía: «Migrar un proyecto con `docs/`» en https://github.com/QudeCode/ai-bank; el script no viene con el plugin, hay que clonar ese repositorio), di qué implica y **pregunta antes**: ni añadas la sección, ni renombres ni muevas nada por tu cuenta. Una migración a medias deja decisiones vigentes en dos sitios.
    - **Hay `docs/` con decisiones o planes y también la sección, pero no tablero**: es la plantilla recién copiada, no una migración. Pregunta si migrar o seguir con `docs/`; si sigue, propone quitar la sección.
-   - **En modo `docs/`**, no lleves nada del tablero: quita del borrador los permisos de `backlog` (paso 9), declara en «Documentación» la carpeta `docs/` y sus rutas, y adapta «Modo de trabajo» (paso 1 sin tarea; sin `Review` ni `Done`; commit según la política del proyecto).
+   - **En modo `docs/`**, no lleves nada del tablero: quita del borrador los permisos de `backlog` (paso 9), declara en «Documentación» la carpeta `docs/` y sus rutas, y adapta «Modo de trabajo» (paso 1 sin tarea; sin `Review` ni `Done`; los commits por paso y la fusión, igual).
    - La carpeta de documentación puede estar fuera de git a propósito: respétalo.
 4. **Analiza el repo**, leyendo solo lo necesario:
    - `README*`, manifiestos y scripts;
    - CI y config de lint, formato y tests;
    - `git log --oneline -40` y la rama principal;
-   - las convenciones de commit (formato y política de autoría);
+   - las convenciones de commit que ya se siguen, para proponerlas en las preferencias;
    - dónde están las piezas reutilizables.
 5. **Reglas que mandan sobre el banco.** Busca en `CLAUDE.md` reglas que contradigan el método por defecto de los agentes (p. ej. «sin tests», «sin atribución de IA», un idioma, una plataforma fuera de alcance). Reflejalas en los contextos de los agentes afectados (implementador, revisor-codigo, revisor-plan, verificador) para que no las incumplan.
 6. **Skills duplicadas.** Si `.claude/skills/` (o `.agents/skills/`) contiene skills que cubren lo mismo que el banco (diseño de código, refactor, clean code, glosario y ADR, mejora de arquitectura), propone quitarlas a favor de los equivalentes del banco:
@@ -71,6 +73,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
    Si hay un `.claude/settings.local.json` que contradice las reglas duras del `CLAUDE.md`, señálalo.
 10. **Enseña el borrador** antes de escribir:
    - una tabla por fichero, nuevo o diff;
+   - la sección «Preferencias (ai-bank)» con lo elegido;
    - las migraciones de documentación propuestas;
    - las skills que propones quitar;
    - las preguntas, numeradas;
@@ -78,7 +81,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 
    Escribe solo lo aprobado: primero `CLAUDE.md` y la documentación, y todas las escrituras en `.claude/` juntas al final.
 11. **Cierre.** Lista lo que queda `PENDIENTE` y termina con el **modo de trabajo**, que es lo que el usuario necesita para aprovechar el banco:
-   - en 3-5 líneas, el flujo de `core:orquestacion` («Guiar al usuario»): tarea y plan con `dev:arquitecto` → revisión del plan → su aprobación → implementar → verificar y revisar → la prueba en `Review` y la acepta, con el commit (en modo `docs/`, aprueba el commit) → `/core:traspaso` al pausar y `/core:retro` al cerrar;
+   - en 3-5 líneas, el flujo de `core:orquestacion` («Guiar al usuario»): tarea y plan con `dev:arquitecto` → revisión del plan → su aprobación → implementar en una rama, con un commit por paso → verificar y revisar → la prueba en `Review` y la acepta, con la fusión (en modo `docs/`, aprueba la fusión) → `/core:traspaso` al pausar y `/core:retro` al cerrar;
    - con tablero: que lo abre con `backlog browser`, que lo que espera su decisión sale en «Waiting for you» y lo terminado en `Review`;
    - que puede pedir las cosas en lenguaje normal: tú le dirás en qué paso estáis y qué necesitas;
    - si faltan plugins por instalar (agentes `dev:*` no disponibles), los comandos exactos.

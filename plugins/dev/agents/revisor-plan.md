@@ -47,6 +47,7 @@ Lee `.claude/context/revisor-plan.md`: reglas del proyecto contra las que se rev
   - nombres, columnas, rutas, campos y props están escritos tal cual;
   - las restricciones y migraciones están especificadas;
   - cada decisión está tomada;
+  - cada paso se sostiene solo: una intención, su mensaje de commit, cómo se comprueba, y no deja roto el proyecto hasta el siguiente. Un paso que mezcla varias intenciones o que saldría enorme sin motivo es Conviene;
   - la definición de hecho (o cada criterio de aceptación) es comprobable y entre todos cubren el objetivo.
 
 Si el encargo no dice el rol, haz **adversario**. Si el encargo pide un rol «incluyendo concrecion», cubre los dos y deduplica.

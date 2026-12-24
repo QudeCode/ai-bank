@@ -1,8 +1,10 @@
 ---
+superseded_by: decision-20
+updated_date: '2026-12-24T00:45:59Z'
 id: decision-12
 title: Solo el usuario da una tarea por hecha
 date: '2026-12-23T01:47:40Z'
-status: accepted
+status: superseded
 ---
 ## Context
 

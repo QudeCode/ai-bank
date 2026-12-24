@@ -33,13 +33,15 @@ Disciplina activa: cuestionar términos, inventar escenarios límite y apuntar e
 
 **Pedido**:
 <Qué es, en una o dos frases.>
+_En el código_: Order
 _Evitar_: compra, transacción
 ```
 
 - Opina: si hay varias palabras para lo mismo, elige una y lista las demás en *Evitar*.
+- **En el código**: el nombre único del concepto, en el idioma del código que fija el `CLAUDE.md`. Imprescindible si se habla en un idioma y se programa en otro: sin él, *serie* acaba siendo `set`, `series` y `round`. Si coinciden, omite la línea.
 - Define qué **es**, no qué hace.
 - Solo términos propios de este dominio. Los conceptos generales de programación no van.
-- Sin detalles de implementación: es un glosario, no una especificación.
+- Sin más detalles de implementación: es un glosario, no una especificación.
 
 ## ADR
 

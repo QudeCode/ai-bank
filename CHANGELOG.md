@@ -3,6 +3,51 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-24 · Commits pequeños
+
+### core 0.8.0
+- **Un commit por paso**: cada tarea va en su rama y cada paso del plan se guarda al terminarlo, con sus comprobaciones
+  en verde. Antes había un solo commit al final.
+- El paso 6 pasa a ser «tu aceptación y la fusión»: tu «vale» cierra la tarea y autoriza fusionarla, si se te preguntó
+  por las dos cosas. El push se pregunta aparte.
+- Lo que hacen varios agentes en paralelo se guarda en commits separados. Lo generado y los cambios mecánicos, aparte.
+- Por encima de unas 300 líneas o 15 archivos, el commit se divide o explica el motivo. No bloquea.
+- Si el proyecto pide aprobar los commits, se pregunta en cada paso.
+- `backlog`, `traspaso`, `retomar`, `init-context`, el modo `docs/`, la plantilla y el hook de inicio siguen este flujo.
+
+### dev 0.10.0
+- Plantilla de plan: «Tareas» pasa a «Pasos y commits», con el mensaje y la comprobación de cada paso. `arquitecto` los
+  corta por intención y `revisor-plan` comprueba que cada uno se sostiene solo.
+- `implementador` devuelve la lista completa de ficheros, agrupada por paso.
+- El veredicto de `revisor-codigo` y `revisar-cambios` pasa de «Listo para commit» a «Sin bloqueos».
+
+**Para los proyectos existentes:** si tu `CLAUDE.md` pide aprobar los commits, sigue mandando; ahora la pregunta llega en
+cada paso, no una vez al final.
+
+## 2026-12-23 · Preferencias por proyecto
+
+### core 0.7.0
+- **Skill nueva `core:preferencias`**: pregunta cómo quieres trabajar (idiomas, commits y ramas, autonomía y rigor de
+  revisión) y lo guarda en la sección «Preferencias (ai-bank)» del `CLAUDE.md`. `init-context` la usa antes de crear
+  el tablero.
+- Valores por defecto: código, commits y `backlog/` en inglés; commits sin preguntar en la rama de la tarea; la fusión
+  la apruebas tú.
+- Plantilla: esa sección sustituye a «Git» e «Idioma».
+- `orquestacion`: rigor proporcional, ahorro o estricto. Lo que exige `completo` no se rebaja nunca.
+- `backlog`: títulos y contenido en el idioma elegido.
+- **Con código ya escrito, recomienda según cómo está hecho**: idioma de nombres, tablas y commits, forma de fusionar y
+  tamaño de los commits, con el motivo de cada recomendación.
+- Hook de inicio: si faltan las preferencias, Claude las pregunta con tu primer mensaje, antes de atender la petición.
+  Puedes dejarlo para otro momento. Las sesiones sin nadie que conteste no se paran.
+
+### dev 0.9.0
+- `arquitecto`, `implementador` y `revisor-codigo` aplican el idioma del código, aunque la petición esté en otro. Si el
+  `CLAUDE.md` no fija ninguno, siguen el que ya use el código.
+- `modelo-dominio`: el glosario recoge el nombre de cada concepto en el código.
+
+**Para los proyectos existentes:** la primera sesión tras actualizar empieza con la encuesta. Hasta que contestes mandan
+las reglas de su `CLAUDE.md`, nada se escribe sin tu aprobación y el código ya escrito no se traduce.
+
 ## 2026-12-23 · Ajustes tras la primera migración
 
 ### core 0.6.1

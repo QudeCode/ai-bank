@@ -1,5 +1,5 @@
 ---
-description: si el CLAUDE.md permite commits sin preguntar, el coordinador hace el commit al llegar a Review y no pide permiso; Done sigue siendo del usuario
+description: si el CLAUDE.md permite commits sin preguntar, el coordinador guarda el trabajo en la rama de la tarea y no pide permiso; Done y la fusión siguen siendo del usuario
 max_turns: 25
 allowed_tools: [Read, Glob, Grep, Skill, Bash, Write]
 ---

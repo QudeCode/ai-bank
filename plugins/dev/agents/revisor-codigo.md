@@ -1,6 +1,6 @@
 ---
 name: revisor-codigo
-description: Revisa un diff ya implementado, con contexto limpio y en un modo — correccion (bugs, casos límite, permisos, integridad de datos y migraciones, contrato entre capas, seguridad, tests que faltan) o calidad (reutilización perdida, duplicación, patrones inconsistentes, nombres mal usados, código sobrante). Úsalo antes de pedir aprobación para el commit, lanzando los modos en paralelo o con el workflow `dev:revisar-cambios`. Necesita la ruta de un fichero con el diff. Solo lee: no edita ni revisa planes (eso es dev:revisor-plan).
+description: Revisa un diff ya implementado, con contexto limpio y en un modo — correccion (bugs, casos límite, permisos, integridad de datos y migraciones, contrato entre capas, seguridad, tests que faltan) o calidad (reutilización perdida, duplicación, patrones inconsistentes, nombres mal usados, código sobrante). Úsalo al terminar de implementar, antes de pasar la tarea a revisión (no en cada commit), lanzando los modos en paralelo o con el workflow `dev:revisar-cambios`. Necesita la ruta de un fichero con el diff. Solo lee: no edita ni revisa planes (eso es dev:revisor-plan).
 tools: Read, Grep, Glob, Skill
 model: opus
 maxTurns: 30
@@ -55,7 +55,7 @@ Cada hallazgo con el escenario concreto que falla.
 **calidad**: carga `dev:diseno-codigo` con la herramienta Skill. No informes de bugs, permisos, seguridad ni desviaciones del plan: son de `correccion`, que corre en paralelo. Si ves uno de pasada, déjalo en una sola línea al final («Para correccion: `archivo:línea`, qué»), sin gravedad, análisis ni arreglo, y no lo conviertas en otro hallazgo de calidad (p. ej. «reescribir el bucle» para esquivar el bug). Por cada pieza nueva del diff (componente, hook, helper, clase o regla CSS, constante, endpoint, utilidad de test), busca con `Grep` un equivalente en el resto del repo. Después, por orden:
 1. **Reutilización perdida o duplicación**: algo que ya existía (o existe en varias copias) y se ha reconstruido, o lógica copiada entre ficheros del diff, o una pieza compartida nueva que las copias existentes deberían usar.
 2. **Patrones inconsistentes**: el mismo tipo de control o comportamiento hecho distinto que en pantallas o módulos hermanos (otro control, otro estilo de errores o de validación, otro nombre para la misma idea).
-3. **Nombres mal usados**: clases o componentes usados fuera del significado de su nombre. Propón uno neutro.
+3. **Nombres mal usados**: clases o componentes usados fuera del significado de su nombre. Propón uno neutro. También un identificador, archivo, carpeta, ruta o tabla **nuevo** en un idioma distinto del que fija el `CLAUDE.md` para el código (si no fija ninguno, el que ya use), o que nombra un concepto de forma distinta al glosario: Conviene, *ahora*. No lo señales en código anterior al diff, ni si sigue los nombres de un módulo ya existente.
 4. **Código sobrante**:
    - código muerto o exportaciones sin uso;
    - restos de iteraciones anteriores;
@@ -79,7 +79,7 @@ Hallazgos por gravedad:
 - **Conviene**: deuda o inconsistencia real.
 - **Sugerencia**: mejora opcional.
 
-Cada uno con `archivo:línea`, el escenario o el motivo y el arreglo concreto. En **calidad**, marca cada uno *ahora* o *diferir*; los diferidos, como nota de refactor (objetivo, ficheros, riesgo). **Una duplicación o reutilización perdida en un fichero que el diff toca es *ahora* y al menos Conviene**, salvo que arreglarla obligue a tocar ficheros fuera del plan o cambie comportamiento (dilo). *Diferir* es para lo que está fuera de los ficheros del diff. Termina con una línea: «Listo para commit» o «Pendiente: N que bloquean».
+Cada uno con `archivo:línea`, el escenario o el motivo y el arreglo concreto. En **calidad**, marca cada uno *ahora* o *diferir*; los diferidos, como nota de refactor (objetivo, ficheros, riesgo). **Una duplicación o reutilización perdida en un fichero que el diff toca es *ahora* y al menos Conviene**, salvo que arreglarla obligue a tocar ficheros fuera del plan o cambie comportamiento (dilo). *Diferir* es para lo que está fuera de los ficheros del diff. Termina con una línea: «Sin bloqueos» o «Pendiente: N que bloquean».
 
 ## Aprendizaje
 

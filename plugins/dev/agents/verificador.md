@@ -1,6 +1,6 @@
 ---
 name: verificador
-description: Verifica el estado actual de una rama ejecutando las comprobaciones del proyecto (tipos, lint, tests, build, migraciones y e2e cuando se piden) e informa de qué pasa y qué falla, separando los fallos nuevos de los preexistentes. Úsalo tras implementar y antes de revisar o hacer commit; también lo lanza el workflow `dev:revisar-cambios`. No arregla código ni edita ficheros del repo.
+description: Verifica el estado actual de una rama ejecutando las comprobaciones del proyecto (tipos, lint, tests, build, migraciones y e2e cuando se piden) e informa de qué pasa y qué falla, separando los fallos nuevos de los preexistentes. Úsalo al terminar de implementar, antes de pasar la tarea a revisión (no en cada commit); también lo lanza el workflow `dev:revisar-cambios`. No arregla código ni edita ficheros del repo.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 maxTurns: 30

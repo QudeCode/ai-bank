@@ -1,7 +1,7 @@
 export const meta = {
   name: 'revisar-cambios',
   description: 'Verifica y revisa los cambios de la rama en paralelo (verificador, revisor-codigo en correccion y, según el nivel, calidad, y revisor-ux si toca UI) y devuelve un informe único',
-  whenToUse: 'Tras implementar y antes de pedir aprobación para el commit, o para pasar un solo revisor con el diff ya preparado (args.solo). args opcionales: { base, tarea: "<ruta del fichero de la tarea en backlog/tasks/>" (o plan, sin tablero), nivel: "ligero"|"normal"|"completo", ui, repo, diff, stat, solo: ["verificador"|"correccion"|"calidad"|"ux"] }. Sin diff, se genera contra la rama base (incluidos los ficheros nuevos sin seguir). Con nivel "completo", diff y ui ya dados, no se clasifica. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-cambios", args }; la herramienta Skill solo devuelve esta instrucción.',
+  whenToUse: 'Tras implementar y antes de pedir al usuario que acepte la tarea, o para pasar un solo revisor con el diff ya preparado (args.solo). args opcionales: { base, tarea: "<ruta del fichero de la tarea en backlog/tasks/>" (o plan, sin tablero), nivel: "ligero"|"normal"|"completo", ui, repo, diff, stat, solo: ["verificador"|"correccion"|"calidad"|"ux"] }. Sin diff, se genera contra la rama base (incluidos los ficheros nuevos sin seguir). Con nivel "completo", diff y ui ya dados, no se clasifica. El nivel se clasifica siempre; lo que cumple la definición de completo nunca se rebaja. Se lanza con la herramienta Workflow: { name: "dev:revisar-cambios", args }; la herramienta Skill solo devuelve esta instrucción.',
   phases: [
     { title: 'Preparar', detail: 'diff de la rama en un fichero temporal y nivel de revisión' },
     { title: 'Revisar', detail: 'verificador y revisores en paralelo, según el nivel' },
@@ -137,7 +137,7 @@ return await agent(
 1. El estado del verificador tal cual (una línea por comprobación y su veredicto). Separa los fallos nuevos de los preexistentes.${entrada.tarea ? ' Incluye íntegra su lista de criterios de aceptación, con el número, el estado y la evidencia de cada uno.' : ''}
 2. Después los hallazgos de los revisores, deduplicados (si dos ven lo mismo, uno solo con la gravedad más alta y quién lo vio), en orden Bloquea → Conviene → Sugerencia. Cada uno con archivo:línea, el problema y el arreglo; los de calidad, marcados ahora o diferir.
 3. Las «Propuestas para el contexto» de todos los agentes, juntas al final, sin perder ninguna ni su marca (generalizable).
-4. Veredicto final en una línea: «Listo para commit» o «Pendiente: N que bloquean / verificación en rojo».${entrada.tarea ? ' Un criterio que no se cumple cuenta como bloqueo; los «sin comprobar» se nombran junto al veredicto.' : ''}
+4. Veredicto final en una línea: «Sin bloqueos» o «Pendiente: N que bloquean / verificación en rojo».${entrada.tarea ? ' Un criterio que no se cumple cuenta como bloqueo; los «sin comprobar» se nombran junto al veredicto.' : ''}
 ${faltan.length ? `Avisa de que no hubo resultado de: ${faltan.join(', ')}.` : ''}
 ${avisoTrabajo ? `5. Avisa al final: ${avisoTrabajo}` : ''}
 

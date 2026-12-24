@@ -10,7 +10,7 @@ Sigue la skill `core:memoria`, que dice qué modo toca. **Estos pasos son para p
 
 ## Pasos
 
-1. **Qué trabajo es.** `$ARGUMENTS` si lo hay; si no, lo que esté en `In Progress`, y la rama actual (`git branch --show-current`). Mira también:
+1. **Qué trabajo es.** `$ARGUMENTS` si lo hay; si no, lo que esté en `In Progress`, y la rama actual (`git branch --show-current`). Míralo con `backlog task list`, que lee todas las ramas: el aviso de inicio solo ve la abierta. Si el trabajo está en otra rama, dilo y cámbiate a ella con el árbol limpio. Mira también:
    - lo que espera al usuario en `Review`: recuérdaselo antes de abrir trabajo nuevo;
    - las preguntas abiertas y si alguna ya tiene respuesta;
    - si hay varias candidatas, pregunta cuál;
@@ -21,7 +21,7 @@ Sigue la skill `core:memoria`, que dice qué modo toca. **Estos pasos son para p
    - las decisiones y hallazgos posteriores a su última actualización.
 3. **Contrasta con git**:
    - `git status --short`;
-   - `git log --oneline` desde esa fecha (o los 10 últimos);
+   - `git log --oneline <base>..<rama de la tarea>` (la base es la principal o la rama de la que parte), para saber qué pasos del plan ya tienen su commit; sin rama propia, desde esa fecha (o los 10 últimos);
    - `git stash list`.
 
    Señala en qué no coincide git con la tarea: commits que no recoge, ficheros «sin commit» que ya no lo están, cambios no explicados, tareas que el usuario movió en el tablero.

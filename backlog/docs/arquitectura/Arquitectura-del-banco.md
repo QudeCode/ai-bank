@@ -23,7 +23,7 @@ flowchart LR
 
 | Plugin | Agentes | Skills | Workflows |
 |---|---|---|---|
-| `core` | — | `orquestacion`, `backlog`, `memoria`, `init-context`, `retomar`, `traspaso`, `retro`, `promocionar` | — |
+| `core` | — | `orquestacion`, `backlog`, `memoria`, `init-context`, `preferencias`, `retomar`, `traspaso`, `retro`, `promocionar` | — |
 | `dev` | `arquitecto`, `revisor-plan`, `implementador`, `verificador`, `revisor-codigo`, `revisor-ux` | `diseno-codigo`, `modelo-dominio` | `revisar-plan`, `revisar-cambios`, `mejorar-arquitectura` |
 | `meta` | `arquitecto-agentes`, `guardian`, `investigador` | — | `auditar-proyecto` |
 | `stack-nestjs` | — | `nestjs-backend`, `prisma-datos`, `typeorm-datos` | — |
@@ -36,9 +36,9 @@ flowchart LR
 ```mermaid
 flowchart TB
   A[To Do] --> B[Plan: arquitecto] --> C[Revisión del plan: revisor-plan] --> D{Apruebas}
-  D --> E[Implementar: sesión principal] --> F[Verificar y revisar: verificador y revisores] --> G[Review]
+  D --> R[Rama de la tarea] --> E[Implementar: un commit por paso] --> F[Verificar y revisar: verificador y revisores] --> G[Review]
   G --> H{Aceptas}
-  H -- sí --> I[Done y commit]
+  H -- sí --> I[Done y fusión]
   H -- no --> E
 ```
 

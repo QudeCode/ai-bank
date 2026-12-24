@@ -57,11 +57,11 @@ Cada aceptada pasa al tablero del banco (`core:backlog`): una tarea que enlaza e
    - **minor**: comportamiento nuevo o componente nuevo.
    - **major**: renombrar o quitar. Añade también la entrada en `renames` de `marketplace.json`.
 6. Entrega: marca los criterios con la evidencia (salida de los evals), pasa la tarea a `Review` y espera la aceptación del usuario.
-7. Commit al aceptarla: `<plugin>: <cambio> (cierra #N)`. Haz push solo si el usuario lo pide.
+7. Commits y fusión: según las preferencias del `CLAUDE.md` del banco, con `cierra #N` en el mensaje. Push y fusión, solo con aprobación.
 
 ## 4. Cierra
 
-- Aceptadas: se cierran con el commit.
+- Aceptadas: se cierran al fusionar.
 - Rechazadas o en espera: propone un comentario con el motivo y publícalo solo con confirmación.
 - Recuerda cómo llega a los proyectos: `/plugin marketplace update ai-bank`, o la actualización automática si está activa.
 
