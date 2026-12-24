@@ -48,15 +48,15 @@ backlog task create "Cancelar citas" -d "Recepción anula citas por teléfono y 
 |---|---|
 | Empezar | `backlog task edit T-1 -s "In Progress" -a @claude`. Una sola en curso, salvo trabajo en paralelo aprobado |
 | Plan | Carga el plan (`--plan`) y los criterios (`--acceptance-criteria "…"` por cada uno: sustituye la lista). Su ruta: `backlog task view T-1 --json` → `task.path` |
-| Plan aprobado | `--append-notes "Plan aprobado por el usuario el AAAA-MM-DD"`. Sin aprobación no se implementa |
-| Implementar | `--append-notes` en los hitos y `--add-modified-file <ruta>` por fichero |
+| Plan aprobado | `--append-notes "Plan aprobado por el usuario el AAAA-MM-DD"`. Sin aprobación no se implementa. Después, la rama de la tarea |
+| Implementar | Al acabar cada paso, `--append-notes` con lo hecho y `--add-modified-file <ruta>` por fichero, y su commit con todo dentro |
 | Verificar | `--check-ac N` **solo con evidencia** (comando y resultado, o comportamiento observado). La evidencia va a las notas |
 | Entregar | `--final-summary` (qué cambió, cómo se verificó, riesgos, cómo probarlo) y `-s Review` |
-| El usuario acepta | `-s Done` |
+| El usuario acepta | `-s Done`, su commit en la rama y, si también aprobó la fusión, fusionar |
 | El usuario devuelve | `--comment "<lo que pidió>" --comment-author @usuario`, desmarca los criterios afectados (`--uncheck-ac N`) y `-s "In Progress"` |
 
 - **`Done` es del usuario.** Pasa a `Done` cuando él acepta el trabajo en `Review`, o cuando mueve la tarjeta. Nunca antes, aunque todo esté en verde, y nunca con `--force` por tu cuenta.
-- Si en `Review` le pides el commit, un «vale» autoriza **las dos cosas**: pon `Done` y haz el commit, para que el cambio de estado vaya dentro. Si el proyecto permite commits sin preguntar, el commit se hace al llegar a `Review` y el «vale» solo cierra.
+- En `Review`, pregunta a la vez por la aceptación y la fusión: un «vale» autoriza **las dos cosas**. Los commits ya están hechos, uno por paso; cómo se guardan y se fusionan, en `core:orquestacion` («Rama y commits»).
 - Las tareas terminadas se quedan en el tablero. `backlog cleanup` y borrar, solo si el usuario lo pide.
 
 ## Dudas que solo decide el usuario

@@ -42,7 +42,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
      5. Que el tablero no nazca vacío. Propón un documento breve en `backlog/docs/arquitectura/` con lo que compruebes en el paso 4 (piezas, cómo se relacionan, con un diagrama Mermaid) y las decisiones ya tomadas que encuentres escritas o te confirme el usuario. Lo que deduzcas del código se queda `proposed`.
    - **Proyecto con `docs/`** (decisiones, hallazgos, notas, planes, glosario) **o con un `backlog/` propio sin esa sección**: sigue en modo `docs/` (`core:memoria`, references/modo-docs.md). Propone migrarlo (guía: «Migrar un proyecto con `docs/`» en https://github.com/QudeCode/ai-bank; el script no viene con el plugin, hay que clonar ese repositorio), di qué implica y **pregunta antes**: ni añadas la sección, ni renombres ni muevas nada por tu cuenta. Una migración a medias deja decisiones vigentes en dos sitios.
    - **Hay `docs/` con decisiones o planes y también la sección, pero no tablero**: es la plantilla recién copiada, no una migración. Pregunta si migrar o seguir con `docs/`; si sigue, propone quitar la sección.
-   - **En modo `docs/`**, no lleves nada del tablero: quita del borrador los permisos de `backlog` (paso 9), declara en «Documentación» la carpeta `docs/` y sus rutas, y adapta «Modo de trabajo» (paso 1 sin tarea; sin `Review` ni `Done`; commit según la política del proyecto).
+   - **En modo `docs/`**, no lleves nada del tablero: quita del borrador los permisos de `backlog` (paso 9), declara en «Documentación» la carpeta `docs/` y sus rutas, y adapta «Modo de trabajo» (paso 1 sin tarea; sin `Review` ni `Done`; los commits por paso y la fusión, igual).
    - La carpeta de documentación puede estar fuera de git a propósito: respétalo.
 4. **Analiza el repo**, leyendo solo lo necesario:
    - `README*`, manifiestos y scripts;
@@ -81,7 +81,7 @@ Plantillas (si no puedes leerlas, dilo en el borrador y usa los mínimos de abaj
 
    Escribe solo lo aprobado: primero `CLAUDE.md` y la documentación, y todas las escrituras en `.claude/` juntas al final.
 11. **Cierre.** Lista lo que queda `PENDIENTE` y termina con el **modo de trabajo**, que es lo que el usuario necesita para aprovechar el banco:
-   - en 3-5 líneas, el flujo de `core:orquestacion` («Guiar al usuario»): tarea y plan con `dev:arquitecto` → revisión del plan → su aprobación → implementar → verificar y revisar → la prueba en `Review` y la acepta, con el commit (en modo `docs/`, aprueba el commit) → `/core:traspaso` al pausar y `/core:retro` al cerrar;
+   - en 3-5 líneas, el flujo de `core:orquestacion` («Guiar al usuario»): tarea y plan con `dev:arquitecto` → revisión del plan → su aprobación → implementar en una rama, con un commit por paso → verificar y revisar → la prueba en `Review` y la acepta, con la fusión (en modo `docs/`, aprueba la fusión) → `/core:traspaso` al pausar y `/core:retro` al cerrar;
    - con tablero: que lo abre con `backlog browser`, que lo que espera su decisión sale en «Waiting for you» y lo terminado en `Review`;
    - que puede pedir las cosas en lenguaje normal: tú le dirás en qué paso estáis y qué necesitas;
    - si faltan plugins por instalar (agentes `dev:*` no disponibles), los comandos exactos.

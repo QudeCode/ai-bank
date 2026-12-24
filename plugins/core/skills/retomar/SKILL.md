@@ -21,7 +21,7 @@ Sigue la skill `core:memoria`, que dice qué modo toca. **Estos pasos son para p
    - las decisiones y hallazgos posteriores a su última actualización.
 3. **Contrasta con git**:
    - `git status --short`;
-   - `git log --oneline` desde esa fecha (o los 10 últimos);
+   - `git log --oneline <principal>..HEAD` en la rama de la tarea, para saber qué pasos del plan ya tienen su commit; sin rama propia, desde esa fecha (o los 10 últimos);
    - `git stash list`.
 
    Señala en qué no coincide git con la tarea: commits que no recoge, ficheros «sin commit» que ya no lo están, cambios no explicados, tareas que el usuario movió en el tablero.

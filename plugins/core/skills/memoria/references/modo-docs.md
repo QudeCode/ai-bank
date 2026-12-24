@@ -50,7 +50,8 @@ Es el de `core:orquestacion`, con estas diferencias:
 - **Plan**: `dev:arquitecto` escribe el fichero directamente, en la ruta que diga el contexto del proyecto o en `<docs>/plans/<slug>.md`, con su definición de hecho. No hay tarea ni criterios que cargar.
 - **Workflows**: `{ plan: "<ruta>", nivel }` en lugar de `tarea`.
 - **Dudas del usuario**: en el chat y, si quedan abiertas, en «Preguntas abiertas» de la nota.
-- **Tras verificar** no hay `Review` ni `Done`: enseña el resultado y haz el commit según la política del `CLAUDE.md`. Si permite commits sin preguntar, no preguntes.
+- **Rama y commits**: igual que con tablero, un commit por paso del plan en su propia rama. Lo que allí va a la tarea, aquí va a la nota.
+- **Tras verificar** no hay `Review` ni `Done`: enseña el resultado y pregunta si lo acepta y lo fusionas.
 
 ## Pasos · Retomar
 
