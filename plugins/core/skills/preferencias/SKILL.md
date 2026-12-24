@@ -18,7 +18,7 @@ Fuente única de las preguntas y sus valores por defecto, que valen para un proy
 | | **Mensajes de commit** | Inglés | Español |
 | | **Backlog y documentación** | Inglés: títulos y contenido | Español · solo los títulos en inglés |
 | | **Interfaz** | Ninguno: pregúntalo. Propón el que ya use la interfaz. Sin interfaz, quita la línea | Español · inglés · varios idiomas |
-| Commits y ramas | **Commits** | Sin preguntar, en la rama de la tarea y con la verificación en verde | Preguntar en cada commit · autorizar los del plan al aprobarlo |
+| Commits y ramas | **Commits** | Sin preguntar, uno por paso del plan, en la rama de la tarea y con la verificación en verde | Preguntar en cada commit · autorizar los del plan al aprobarlo |
 | | **Fusión** | A la rama principal real del repositorio. La aprueba el usuario. Commit de fusión (`--no-ff`), sin squash | Squash · rebase |
 | | **Firma** | Se permite `Co-Authored-By` de Claude | Sin ninguna mención a herramientas de IA |
 | Autonomía | **Ante una duda** | Preguntar en la tarea y seguir con otra aprobada e independiente | Parar y esperar · elegir la opción conservadora y anotarla |

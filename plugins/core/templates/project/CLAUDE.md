@@ -31,7 +31,7 @@ Borra estos comentarios y las secciones que no apliquen.
 - **Mensajes de commit**: inglés, con Conventional Commits.
 - **Backlog y documentación**: inglés, títulos y contenido.
 - **Interfaz**: <!-- PENDIENTE: idioma de los textos que ve el usuario final. Sin interfaz, borra la línea. -->
-- **Commits**: sin preguntar, en la rama de la tarea y con la verificación en verde. Los subagentes nunca hacen commit.
+- **Commits**: sin preguntar, uno por paso del plan, en la rama de la tarea y con la verificación en verde. Los subagentes nunca hacen commit.
 - **Fusión**: a `main`, cuando la aprueba el usuario. Commit de fusión (`--no-ff`), sin squash.
 - **Firma**: se permite `Co-Authored-By` de Claude.
 - **Ante una duda** que solo decide el usuario: pregunta en la tarea y sigue con otra ya aprobada e independiente.
@@ -57,10 +57,10 @@ Borra estos comentarios y las secciones que no apliquen.
 La sesión principal es el **coordinador**: habla con el usuario, planifica, delega revisiones y hace los commits. Flujo de una feature (detalle en la skill `core:orquestacion`, cárgala antes de actuar):
 1. Tarea en el tablero y plan como contrato con `dev:arquitecto`; las decisiones del usuario, con opción recomendada.
 2. Revisión del plan: `/dev:revisar-plan` (4 revisores con ojos limpios). Enseña al usuario la tabla de objeciones y cómo se resolvió cada una.
-3. Aprobación del usuario del plan y los criterios de aceptación.
-4. Implementar (sesión principal; `dev:implementador` solo para trabajo en paralelo).
+3. Aprobación del usuario del plan, sus pasos y los criterios de aceptación.
+4. Implementar en la rama de la tarea, con un commit por paso (sesión principal; `dev:implementador` solo para trabajo en paralelo).
 5. `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX. Arreglar, volver a verificar y pasar la tarea a `Review`.
-6. Enseñar qué cambió, cómo se verificó y cómo probarlo; `Done` solo cuando el usuario acepta. Commits y fusión, según «Preferencias (ai-bank)».
+6. Enseñar qué cambió, cómo se verificó y cómo probarlo; `Done` y la fusión, solo cuando el usuario acepta. Cómo, según «Preferencias (ai-bank)».
 7. Al pausar: `/core:traspaso`; al volver: `/core:retomar`; al cerrar: `/core:retro`.
 
 Guía al usuario en cada respuesta: en qué paso estás, qué encontraron los agentes y qué necesitas de él. Cambios pequeños: sin plan, con un revisor directo.

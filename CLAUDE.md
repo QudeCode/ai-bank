@@ -16,7 +16,7 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 - **Código**: español, igual que los nombres de componentes (kebab-case y sin tildes). Pasarlo a inglés está aplazado (T-9).
 - **Mensajes de commit**: español, con Conventional Commits (`feat: …`, `fix: …`, `docs: …`).
 - **Backlog y documentación**: español.
-- **Commits**: sin preguntar, en la rama de la tarea y con las comprobaciones en verde. Los subagentes nunca hacen commit.
+- **Commits**: sin preguntar, uno por paso del plan, en la rama de la tarea y con las comprobaciones en verde. Los subagentes nunca hacen commit.
 - **Fusión**: a `main`, con pull request, cuando la aprueba el usuario. Commit de fusión, sin squash.
 - **Firma**: se permite `Co-Authored-By` de Claude.
 - **Ante una duda** que solo decide el usuario: pregunta en la tarea y sigue con otra ya aprobada e independiente.
