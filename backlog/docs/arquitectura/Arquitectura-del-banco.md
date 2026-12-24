@@ -36,9 +36,9 @@ flowchart LR
 ```mermaid
 flowchart TB
   A[To Do] --> B[Plan: arquitecto] --> C[Revisión del plan: revisor-plan] --> D{Apruebas}
-  D --> E[Implementar: sesión principal] --> F[Verificar y revisar: verificador y revisores] --> G[Review]
+  D --> R[Rama de la tarea] --> E[Implementar: un commit por paso] --> F[Verificar y revisar: verificador y revisores] --> G[Review]
   G --> H{Aceptas}
-  H -- sí --> I[Done y commit]
+  H -- sí --> I[Done y fusión]
   H -- no --> E
 ```
 

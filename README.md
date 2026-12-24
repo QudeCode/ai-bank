@@ -21,8 +21,9 @@ Banco personal de agentes, skills y workflows para Claude Code, distribuido como
 Flujo de una feature (detalle en la skill `core:orquestacion`):
 
 ```
-/core:retomar → tarea + dev:arquitecto (plan como contrato) → /dev:revisar-plan → aprobación → implementar (sesión principal;
-dev:implementador solo en paralelo) → /dev:revisar-cambios → Review → la aceptas (Done y commit) → /core:traspaso | /core:retro
+/core:retomar → tarea + dev:arquitecto (plan como contrato) → /dev:revisar-plan → aprobación → implementar en una rama, un commit por paso
+(sesión principal; dev:implementador solo en paralelo) → /dev:revisar-cambios → Review → la aceptas (Done y fusión) →
+/core:traspaso | /core:retro
 ```
 
 ## Seguimiento con Backlog.md
@@ -93,7 +94,7 @@ En un proyecto sin esa sección, por ejemplo al actualizar el banco, Claude hace
 | Bloque | Por defecto |
 |---|---|
 | Idiomas | Código, archivos, commits y `backlog/` en inglés. El de la interfaz se pregunta |
-| Commits y ramas | Commits sin preguntar en la rama de la tarea; tú apruebas la fusión, sin squash |
+| Commits y ramas | Un commit por paso del plan, sin preguntar, en la rama de la tarea; tú apruebas la fusión, sin squash |
 | Autonomía | Las dudas quedan en la tarea y se sigue con otra aprobada. Push, fusión, borrar datos y desplegar piden permiso |
 | Rigor de revisión | Proporcional al cambio. Alternativas: ahorro o estricto |
 
@@ -137,7 +138,7 @@ Sin ella, los agentes siguen trabajando y avisan de que falta.
 
   ```
   ai-bank activo (core, dev, meta). Modo de trabajo: 1 plan → 2 revisión del plan → 3 tu aprobación →
-  4 implementar → 5 verificar y revisar → 6 tu aceptación y el commit → 7 cierre (traspaso/retro).
+  4 implementar → 5 verificar y revisar → 6 tu aceptación y la fusión → 7 cierre (traspaso/retro).
   Dime qué quieres hacer en lenguaje normal: yo te iré diciendo en qué paso estamos y qué necesito de ti.
   ```
 
@@ -151,10 +152,10 @@ No hace falta conocer los agentes: hablas con la sesión principal (el **coordin
 |---|---|---|
 | 1 Plan | Se crea la tarea y `dev:arquitecto` escribe el plan y los criterios de aceptación | Respondes las preguntas que solo tú puedes decidir |
 | 2 Revisión del plan | `/dev:revisar-plan`: 4 revisores buscan huecos (explicar, adversario, reutilización, concreción) | Ves la tabla de objeciones y cómo se resolvió cada una |
-| 3 Aprobación | — | Apruebas el plan y los criterios |
-| 4 Implementar | La sesión principal (o `dev:implementador` en paralelo) | — |
+| 3 Aprobación | — | Apruebas el plan, sus pasos y los criterios |
+| 4 Implementar | La sesión principal (o `dev:implementador` en paralelo), en la rama de la tarea y con un commit por paso | Si quieres, sigues los commits en Git Graph o `git log --graph` |
 | 5 Verificar y revisar | `/dev:revisar-cambios`: verificador + revisores de corrección, calidad y UX. La tarea pasa a `Review` | Ves qué cambió, cómo se verificó y qué dijeron los revisores |
-| 6 Aceptación y commit | Con tu «vale», la tarea pasa a `Done` y se hace el commit | Lo pruebas y lo aceptas, o dices qué cambiar |
+| 6 Aceptación y fusión | Con tu «vale», la tarea pasa a `Done` y su rama se fusiona. El push se pregunta aparte | Lo pruebas y lo aceptas, o dices qué cambiar |
 | 7 Cierre | «Lo dejo aquí» → `/core:traspaso`; «sigamos con…» → `/core:retomar`; al terminar, `/core:retro` | — |
 
 Los cambios pequeños se saltan el plan y pasan un revisor directo; el coordinador lo dice. «Sigue» o «vale» autorizan solo el paso que te propuso.

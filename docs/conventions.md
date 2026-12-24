@@ -110,6 +110,7 @@ Las reglas del proyecto mandan sobre el método de los agentes: cada agente lo d
 
 - **Los comandos de `backlog` viven solo en `core:backlog`** (y la puesta en marcha, en `core:init-context`). Las demás piezas dicen qué se registra y la enlazan: así, cambiar de versión o de herramienta toca un sitio.
 - **Solo escribe el coordinador.** Un agente que produce algo para el tablero (criterios, evidencia, hallazgos, decisiones) lo devuelve en su entrega. Los workflows reciben la ruta de la tarea y la leen.
+- **Un commit por paso y aprobación al fusionar** (`decision-20`): las reglas viven en `core:orquestacion` («Rama y commits») y las demás piezas la enlazan. Los agentes no hacen commits: devuelven la lista completa de ficheros para que los guarde el coordinador.
 - **`Done` es del usuario**: ninguna pieza cierra una tarea por su cuenta. Lo sostienen las instrucciones, los evals y que el CLI rechaza `Done` con criterios abiertos; saltárselo con `--force` pide permiso. No se pide permiso en cada `Done` porque el usuario ya lo ha dado al aceptar.
 - **Dos modos mientras dure la migración**: con la sección «Seguimiento (Backlog.md)» en `CLAUDE.md`, tablero; sin ella, `docs/`. Lo propio del modo `docs/` va en `core:memoria`, references/modo-docs.md, no repartido.
 - Un proyecto migra solo si el usuario lo decide.
