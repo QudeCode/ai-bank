@@ -57,7 +57,7 @@ Es el de `core:orquestacion`, con estas diferencias:
 
 1. **Qué trabajo es.** El argumento si lo hay; si no, la rama actual (`git branch --show-current`) y el ticket que contenga su nombre. Busca `<docs>/notas/<ticket-o-rama>.md`. Si no existe, mira `<docs>/notas/`: con varias candidatas, pregunta cuál; sin ninguna, dilo y reconstruye desde git y el plan.
 2. **Lee**, solo lo necesario: la nota; el plan que enlaza; las decisiones que enlaza y las del índice posteriores a la nota; las entradas de `hallazgos.md` posteriores.
-3. **Contrasta con git**: `git status --short`, `git log --oneline` desde la fecha de la nota (o los 10 últimos) y `git stash list`. Señala en qué no coincide con la nota. Si no coinciden, manda git.
+3. **Contrasta con git**: `git status --short`, `git log --oneline <base>..<rama>` (sin rama propia, desde la fecha de la nota o los 10 últimos) y `git stash list`. Señala en qué no coincide con la nota. Si no coinciden, manda git.
 4. **Resume** en 10 líneas como máximo: dónde lo dejaste, qué cambió, el **siguiente paso** concreto y las preguntas que bloquean.
 5. Si la nota está desfasada, propone el texto corregido. Escríbelo solo si el usuario lo aprueba.
 
