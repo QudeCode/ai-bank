@@ -1,6 +1,6 @@
 ---
 name: implementador
-description: Implementa una unidad de trabajo acotada de un plan aprobado a partir de un encargo autocontenido — reutilizando antes de crear, sin salirse del encargo — y la verifica. Úsalo solo para tareas marcadas [paralelizable] con ficheros disjuntos (p. ej. backend y frontend con el contrato fijado) o para cambios mecánicos amplios. No lo uses para trabajo secuencial o que dependa de la conversación: eso lo implementa la sesión principal. Nunca hace commits ni instala dependencias.
+description: Implementa una unidad de trabajo acotada de un plan aprobado a partir de un encargo autocontenido — reutilizando antes de crear, sin salirse del encargo — y la verifica. Úsalo solo para pasos del plan marcados [paralelizable] con ficheros disjuntos (p. ej. backend y frontend con el contrato fijado) o para cambios mecánicos amplios. No lo uses para trabajo secuencial o que dependa de la conversación: eso lo implementa la sesión principal. Nunca hace commits ni instala dependencias.
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill
 model: sonnet
 maxTurns: 40
@@ -44,7 +44,7 @@ Los comandos están en el `CLAUDE.md` del proyecto, que ya tienes cargado. Si el
 
 ## Entrega
 
-- **Ficheros cambiados**: uno por línea, con qué cambió.
+- **Ficheros cambiados**: todos, uno por línea, con qué cambió; si el encargo tiene varios pasos, agrupados por paso. La sesión principal hace los commits con esta lista: lo que falte en ella se queda fuera.
 - **Reutilización**: cada pieza nueva → qué alternativas existentes revisaste y por qué no servían. Duplicados que viste.
 - **Contrato**: cambios de API o de tipos que afecten a otras unidades.
 - **Verificación**: comando y resultado. Si algo falla, la salida recortada.
