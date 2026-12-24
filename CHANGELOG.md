@@ -3,6 +3,27 @@
 Qué recibe un proyecto cuando `autoUpdate` instala una versión nueva. Una entrada por versión de plugin,
 la más reciente arriba.
 
+## 2026-12-24 · Commits pequeños
+
+### core 0.8.0
+- **Un commit por paso**: cada tarea va en su rama y cada paso del plan se guarda al terminarlo, con sus comprobaciones
+  en verde. Antes había un solo commit al final.
+- El paso 6 pasa a ser «tu aceptación y la fusión»: tu «vale» cierra la tarea y autoriza fusionarla, si se te preguntó
+  por las dos cosas. El push se pregunta aparte.
+- Lo que hacen varios agentes en paralelo se guarda en commits separados. Lo generado y los cambios mecánicos, aparte.
+- Por encima de unas 300 líneas o 15 archivos, el commit se divide o explica el motivo. No bloquea.
+- Si el proyecto pide aprobar los commits, se pregunta en cada paso.
+- `backlog`, `traspaso`, `retomar`, `init-context`, el modo `docs/`, la plantilla y el hook de inicio siguen este flujo.
+
+### dev 0.10.0
+- Plantilla de plan: «Tareas» pasa a «Pasos y commits», con el mensaje y la comprobación de cada paso. `arquitecto` los
+  corta por intención y `revisor-plan` comprueba que cada uno se sostiene solo.
+- `implementador` devuelve la lista completa de ficheros, agrupada por paso.
+- El veredicto de `revisor-codigo` y `revisar-cambios` pasa de «Listo para commit» a «Sin bloqueos».
+
+**Para los proyectos existentes:** si tu `CLAUDE.md` pide aprobar los commits, sigue mandando; ahora la pregunta llega en
+cada paso, no una vez al final.
+
 ## 2026-12-23 · Preferencias por proyecto
 
 ### core 0.7.0
